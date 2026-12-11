@@ -44,6 +44,19 @@ r02.29|c2.02|hul|||wing fin||
 r02.30|c2.02|tiv|||tail rudder||
 r02.31|c2.02|pos||sharp|tooth||
 r02.32|c2.02|gap||sharp|claw||
+r02.33|c2.02|cut|||grass||
+r02.34|c2.02|fur|||dog||
+r02.35|c2.02|fin|||cat||
+r02.36|c2.02|jet|||mouse rodent||
+r02.37|c2.02|bul|||cow bull||
+r02.38|c2.02|jur|||goat||
+r02.39|c2.02|cas|||sheep||
+r02.40|c2.02|huv|||horse pony||
+r02.41|c2.02|bun|||chicken hen||
+r02.42|c2.02|peg|||pig boar||
+r02.43|c2.02|yov|||octopus squid||
+r02.44|c2.02|rul|||slug snail||
+r02.45|c2.02|gov|||whale dolphin||
 r03.01|c2.03|ral|1|fuzzy,flow|move|move, motion, travel, go, shift, kinetic displacement|tp: tawa; 3.0: pim
 r03.02|c2.03|lur|1|fuzzy,flow|arrive|arrive, come, become, emerge, happen, summon|tp: kama; 3.0: mog
 r03.03|c2.03|mol|1|fuzzy,soft,inward|stay|stay, wait, endure, remain, keep, protect, conserve|tp: awen; 3.0: wog
@@ -75,6 +88,7 @@ r04.10|c2.04|nem|||ball||
 r04.11|c2.04|lin|||wheel||
 r04.12|c2.04|lut|1|fuzzy,low|money|money, currency, wealth, trade medium, resource store|tp: mani; 3.0: gan
 r04.13|c2.04|sip||high|arch||
+r04.14|c2.04|zet|||machine||
 r05.01|c2.05|ran|1|fuzzy,high|see|see, look, watch, observe, examine, visual perception|tp: lukin; 3.0: som
 r05.02|c2.05|wev|1|fuzzy,high,flow|hear|hear, listen, auditory perception, attend to sound|tp: kute; 3.0: tun
 r05.03|c2.05|lel|1|fuzzy,flow,breath|sound|sound, noise, voice, resonance, acoustic vibration|tp: kalama; 3.0: sul
