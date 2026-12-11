@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Bootstrap Sound Assignment Script
-- Grammar words: c004 (role) & c005 (valence) -> VN; all other grammar -> CV
+- Syllable shapes (CV, VN, CVN) are read per category from data/01-categories.psv.
 - Root words: CVN (excluding x, which is reserved for CVx and xVN derivations)
 - Only fills empty `spelling` cells in-place.
 - Accepts excluded spellings via `--exclude word1,word2` or `--exclude-file path`.
@@ -10,6 +10,7 @@ Bootstrap Sound Assignment Script
 import argparse
 import csv
 import os
+from pathlib import Path
 import random
 import re
 from typing import List, Dict, Set
@@ -32,7 +33,7 @@ LOW_CONS = set("bgdmw")
 INWARD_CONS = set("mn")
 BREATH_CONS = set("hfswp")
 
-VN_CATEGORIES = {"c1.04", "c1.05"}
+VALID_SHAPES = {"CV", "VN", "CVN"}
 
 
 def parse_tags(tag_str: str) -> Set[str]:
@@ -205,14 +206,24 @@ def pick_weighted(candidates: List[str], weights: List[float]) -> str:
 
 
 def main():
+    base_dir = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(
         description="Assign sounds to empty spelling cells in grammar and root PSV files."
     )
     parser.add_argument(
-        "--grammar", default="data/02-grammar.psv", help="Path to grammar PSV file"
+        "--categories",
+        default=str(base_dir / "data" / "01-categories.psv"),
+        help="Path to categories PSV file",
     )
     parser.add_argument(
-        "--roots", default="data/03-roots.psv", help="Path to roots PSV file"
+        "--grammar",
+        default=str(base_dir / "data" / "02-grammar.psv"),
+        help="Path to grammar PSV file",
+    )
+    parser.add_argument(
+        "--roots",
+        default=str(base_dir / "data" / "03-roots.psv"),
+        help="Path to roots PSV file",
     )
     parser.add_argument(
         "--exclude",
@@ -245,6 +256,14 @@ def main():
                 if w and not w.startswith("#"):
                     excluded.add(w)
 
+    _, c_rows = load_psv(args.categories)
+    shape_by_cat: Dict[str, str] = {}
+    for crow in c_rows:
+        cid = (crow.get("id") or "").strip().lower()
+        cshape = (crow.get("shape") or "").strip().upper()
+        if cid and cshape in VALID_SHAPES:
+            shape_by_cat[cid] = cshape
+
     g_fields, g_rows = load_psv(args.grammar)
     r_fields, r_rows = load_psv(args.roots)
 
@@ -272,15 +291,17 @@ def main():
             continue
         cat = (row.get("category") or "").strip().lower()
         tags = parse_tags(row.get("tags", ""))
-        shape = "VN" if cat in VN_CATEGORIES else "CV"
-        pool = [
-            w for w in (all_vn if shape == "VN" else all_cv) if w not in used_spellings
-        ]
+        shape = shape_by_cat.get(cat, "CV")
+        base_pool = all_vn if shape == "VN" else (all_cvn if shape == "CVN" else all_cv)
+        pool = [w for w in base_pool if w not in used_spellings]
         if not pool:
             raise RuntimeError(
                 f"No remaining {shape} slots for grammar element {row.get('id')}!"
             )
-        weights = [score_grammar(w, shape, tags) for w in pool]
+        if shape == "CVN":
+            weights = [score_cvn(w[0], w[1], w[2], tags) for w in pool]
+        else:
+            weights = [score_grammar(w, shape, tags) for w in pool]
         chosen = pick_weighted(pool, weights)
         row["spelling"] = chosen
         used_spellings.add(chosen)
