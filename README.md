@@ -89,7 +89,7 @@ Roots have no built-in noun, verb, or adjective class. A word's grammatical func
 
 ### The 8 Ontological Domain Lenses
 
-Inspired by Bantu noun classes and philosophical thesauri, the lexicon is organized into 8 conceptual domains: **matter, biology, motion, artifact, sense, mind, society, and form**. Each domain has an optional `CV` **lens** postfix that projects any root's core image-schema into a new realm—acting as a built-in, systematic metaphor engine (e.g., shifting physical *bitter* into the `mind` lens to yield *resentment*, or shifting a concrete noun into the `form` lens to yield its abstract quality).
+Inspired by Bantu noun classes and philosophical thesauri, the lexicon is organized into 8 conceptual domains: **natural-world, biology, motion, artifact, sense, mind, society, and form**. Each domain has an optional `CV` **lens** postfix that projects any root's core image-schema into a new realm—acting as a built-in, systematic metaphor engine (e.g., shifting physical *bitter* into the `mind` lens to yield *resentment*, or shifting a concrete noun into the `form` lens to yield its abstract quality).
 
 ### Neutrality & Anti-Markedness
 
@@ -481,7 +481,7 @@ most categories are syntactically uniform—every member shares the same shape, 
 
 the 8 lexical domains form a balanced `4 x 2` conceptual grid:
 
-- outer and physical world (`c2.01–c2.04`): `matter`, `biology`, `motion`, `artifact`.
+- outer and physical world (`c2.01–c2.04`): `natural-world`, `biology`, `motion`, `artifact`.
 - inner, social, and abstract world (`c2.05–c2.08`): `sense`, `mind`, `society`, `form`.
 
 every `cvc` root is assigned one default home domain, and the 8 `c1.12` postfixes allow any root to be projected cleanly across the remaining 7 domains.
