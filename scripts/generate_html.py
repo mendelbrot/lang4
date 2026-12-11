@@ -178,6 +178,8 @@ def main() -> None:
     md = MarkdownIt("commonmark", {"html": True})
 
     def render_glyph(spelling: str) -> Markup:
+        if not spelling:
+            return Markup("")
         if spelling not in available_glyphs:
             if "_PAKALA" in available_glyphs:
                 safe = html.escape(spelling, quote=True)
@@ -191,6 +193,20 @@ def main() -> None:
             f'<svg viewBox="0 0 100 100" role="img" aria-label="{safe}">'
             f'<use href="#glyph-{safe}"/></svg>'
         )
+
+    def render_sp(word_id: str) -> str:
+        key = word_id.strip()
+        starred = key.startswith("*")
+        base_id = key[1:] if starred else key
+        word = words_by_id.get(base_id)
+        if not word:
+            raise KeyError(f"Unknown word id {word_id!r} in sp() macro")
+        sp = word.get("spelling", "")
+        if not sp:
+            return ""
+        if starred:
+            return x_transform_grammar(sp, base_id)
+        return sp
 
     def render_script_line(line: str, interactive: bool) -> str:
         parts: List[str] = []
@@ -253,6 +269,7 @@ def main() -> None:
 
     env.globals["glyph"] = render_glyph
     env.globals["script"] = render_script
+    env.globals["sp"] = render_sp
 
     def render_markdown(md_source: str) -> str:
         """Render Jinja expressions inside Markdown, then convert Markdown to HTML."""

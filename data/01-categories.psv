@@ -1,21 +1,21 @@
-id|type|name|notes
-c1.01|grammar|case|case, semantic roles (word-final VC on nouns)
-c1.02|grammar|valency|verb transitivity, voice (word-final VC on verbs)
-c1.03|grammar|tense-aspect|temporal flow, tense, internal event structure (verb/clause suffix)
-c1.04|grammar|modality|desire, ability, obligation, necessity (verb/clause suffix)
-c1.05|grammar|evidential|information source (verb/clause suffix)
-c1.06|grammar|mood|speech acts, questions, commands, interactionals (clause/standalone)
-c1.07|grammar|reference|pronouns, demonstratives, discourse pointers
-c1.08|grammar|quantity|numerals (base-6) and grammatical quantifiers
-c1.09|grammar|connector|word-building linkers and possessive infixes (2-place: X-op-Y)
-c1.10|grammar|degree|scale, grading, and polarity postfixes (1-place: X-op)
-c1.11|grammar|derivation|phase, configuration, participant, and framing postfixes (1-place: X-op)
-c1.12|grammar|domain|the 8 ontological domain-shifting postfixes (1-place: X-op)
-c2.01|domain|matter|physical world, materials, elements, weather
-c2.02|domain|biology|living organisms, anatomy, bodily functions
-c2.03|domain|motion|motion, mechanics, physical forces, actions
-c2.04|domain|artifact|artifacts, tools, technology, built spaces
-c2.05|domain|sense|perception, sensory qualities, textures, evaluation
-c2.06|domain|mind|cognition, emotion, volition, internal states
-c2.07|domain|society|society, kinship, culture, communication, art
-c2.08|domain|form|space, geometry, time, quantity, abstract relations
+id|type|shape|name|notes
+c1.01|grammar|VN|case|case, semantic roles (word-final VC on nouns)
+c1.02|grammar|VN|valency|verb transitivity, voice (word-final VC on verbs)
+c1.03|grammar|CV|tense-aspect|temporal flow, tense, internal event structure (verb/clause suffix)
+c1.04|grammar|CV|modality|desire, ability, obligation, necessity (verb/clause suffix)
+c1.05|grammar|CV|evidential|information source (verb/clause suffix)
+c1.06|grammar|CV|mood|speech acts, questions, commands, interactionals (clause/standalone)
+c1.07|grammar|CV|reference|pronouns, demonstratives, discourse pointers
+c1.08|grammar|CV|quantity|numerals (base-6) and grammatical quantifiers
+c1.09|grammar|CV|connector|word-building linkers and possessive infixes (2-place: X-op-Y)
+c1.10|grammar|CV|degree|scale, grading, and polarity postfixes (1-place: X-op)
+c1.11|grammar|CV|derivation|phase, configuration, participant, and framing postfixes (1-place: X-op)
+c1.12|grammar|CV|domain|the 8 ontological domain-shifting postfixes (1-place: X-op)
+c2.01|domain|CVN|natural-world|physical world, materials, elements, weather
+c2.02|domain|CVN|biology|living organisms, anatomy, bodily functions
+c2.03|domain|CVN|motion|motion, mechanics, physical forces, actions
+c2.04|domain|CVN|artifact|artifacts, tools, technology, built spaces
+c2.05|domain|CVN|sense|perception, sensory qualities, textures, evaluation
+c2.06|domain|CVN|mind|cognition, emotion, volition, internal states
+c2.07|domain|CVN|society|society, kinship, culture, communication, art
+c2.08|domain|CVN|form|space, geometry, time, quantity, abstract relations

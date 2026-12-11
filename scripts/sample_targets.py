@@ -11,7 +11,7 @@ RANDOM_SEED = 42  # Change or set to None for a different random draw each run
 
 # Map SIL top-level and sub-level prefixes to c12 - c19
 SIL_TO_CATEGORY = [
-    # c12: matter (physical world, materials, elements, weather)
+    # c12: natural-world (physical world, materials, elements, weather)
     (("1.1", "1.2", "1.3", "1.4", "1.7"), "c12"),
     # c13: biology (living organisms, anatomy, bodily functions)
     (("1.5", "1.6", "2.1", "2.2", "2.5", "2.6"), "c13"),
