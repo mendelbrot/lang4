@@ -1,0 +1,11 @@
+{
+  "name": "zirkekpemim-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build:erd": "mmdc -i notes/erd.mmd -o notes/erd.png -s 4"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^12.2.0"
+  }
+}

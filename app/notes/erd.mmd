@@ -1,0 +1,148 @@
+erDiagram
+    categories {
+        uuid id PK
+        text slug UK
+        text name
+        enum_syllable_shape shape
+        int sort_order
+        text intro_md "replaces definitions/categories/*.md"
+    }
+
+    words {
+        uuid id PK
+        uuid category_id FK "primary structural home"
+        text legacy_code UK "optional e.g. g01.01, r01.02"
+        text spelling UK "nullable until coined"
+        text short_gloss
+        text definition
+        text expanded_md "replaces definitions/words/*.md"
+        text notes
+        int rank "1 | 2 | 3"
+        enum_sound_feature_array sound_tags "array of enum_sound_feature"
+        int sort_order
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    groups {
+        uuid id PK
+        uuid category_id FK "category this group belongs to"
+        text slug UK
+        text name
+        enum_group_kind kind
+        text description_md
+        int sort_order
+    }
+
+    word_groups {
+        uuid word_id PK,FK
+        uuid group_id PK,FK
+        int sort_order
+        text notes
+    }
+
+    relation_types {
+        uuid id PK
+        text slug UK "taxonomical, part_whole, etc."
+        text name
+        text forward_label "e.g. is a type of / is part of"
+        text reverse_label "e.g. has subtype / contains"
+        boolean is_symmetric
+        text description
+    }
+
+    word_relations {
+        uuid id PK
+        uuid source_word_id FK
+        uuid target_word_id FK
+        uuid relation_type_id FK
+        text notes
+        timestamptz created_at
+    }
+
+    complementary_pairs {
+        uuid id PK
+        uuid word_a_id FK,UK
+        uuid word_b_id FK,UK
+        text axis_label "optional e.g. direction, phase"
+        boolean enforce_phonology "auto-check or sync transform"
+        text notes
+    }
+
+    examples {
+        uuid id PK
+        text legacy_code UK "e.g. e0001"
+        jsonb formula_tokens "word_ids + x_derived + punct"
+        text english
+        text tokipona
+        text ithkuil
+        text notes
+    }
+
+    word_examples {
+        uuid id PK
+        uuid word_id FK
+        uuid example_id FK
+        text highlight "e.g. case.nominative.agent"
+    }
+
+    phonemes {
+        uuid id PK
+        enum_phoneme_position position
+        text character
+        text_array stroke_segments "replaces 00-display.psv, regex-checked"
+        uuid complement_phoneme_id FK,UK "nullable=ineligible; self-ref=fixed point"
+        enum_sound_feature_array sound_features "array of enum_sound_feature"
+    }
+
+    pages {
+        uuid id PK
+        text slug UK
+        text title
+        text body_md "replaces site-content/pages/*.md"
+        int sort_order
+    }
+
+    enum_syllable_shape {
+        enum V
+        enum CV
+        enum VN
+        enum CVN
+    }
+
+    enum_group_kind {
+        enum semantic
+        enum functional
+        enum thematic
+    }
+
+    enum_phoneme_position {
+        enum onset
+        enum vowel
+        enum coda
+    }
+
+    enum_sound_feature {
+        enum fuzzy
+        enum soft
+        enum sharp
+        enum high
+        enum low
+        enum flow
+        enum inward
+        enum breath
+        enum sym
+    }
+
+    categories ||--o{ words : "primary category"
+    categories ||--o{ groups : "contains"
+    words ||--o{ word_groups : "belongs to"
+    groups ||--o{ word_groups : "contains"
+    words ||--o{ word_relations : "source"
+    words ||--o{ word_relations : "target"
+    relation_types ||--o{ word_relations : "classifies"
+    words |o--o| complementary_pairs : "word_a"
+    words |o--o| complementary_pairs : "word_b"
+    words ||--o{ word_examples : "illustrated by"
+    examples ||--o{ word_examples : "illustrates"
+    phonemes |o--o| phonemes : "complements"
