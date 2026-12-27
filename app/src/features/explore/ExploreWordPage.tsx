@@ -3,7 +3,7 @@ import { useLexicon } from '../../lib/lexicon'
 import { parseFormulaTokens, renderRomanizedFormula } from '../../lib/tokens'
 import { Glyph } from '../../components/Glyph'
 import { ScriptLine } from '../../components/ScriptLine'
-import { MarkdownRenderer } from '../../components/MarkdownRenderer'
+import { ExpandableMarkdown } from '../../components/ExpandableMarkdown'
 import { PageNav } from '../../components/PageNav'
 import { ExploreNavFab } from './ExploreNavFab'
 
@@ -44,8 +44,12 @@ export function ExploreWordPage() {
   const derivationTokens = parseFormulaTokens(word.derivation)
 
   return (
-    <main className="app-shell space-y-6">
-      <PageNav />
+    <main className="app-shell">
+      <PageNav className="mb-5" />
+      <h1 className="mb-4 text-[2rem] font-medium">
+        word: {word.spelling ?? word.definition[0] ?? '—'}
+      </h1>
+      <div className="space-y-6">
       {/* Main word box */}
       <section className="rounded-[6px] border border-fg overflow-hidden">
         <div className="grid grid-cols-[72px_minmax(84px,auto)_1fr] items-stretch border-b border-fg">
@@ -98,8 +102,8 @@ export function ExploreWordPage() {
 
         {/* Expanded markdown definition */}
         {word.expanded_md.trim() && (
-          <div className="border-t border-fg px-3 py-3">
-            <MarkdownRenderer source={word.expanded_md} />
+          <div className="border-t border-fg">
+            <ExpandableMarkdown source={word.expanded_md} framed={false} />
           </div>
         )}
       </section>
@@ -197,6 +201,7 @@ export function ExploreWordPage() {
         </section>
       )}
 
+      </div>
       <PageNav className="mt-8" />
       <ExploreNavFab context={{ kind: 'word', wordId: word.id }} />
     </main>

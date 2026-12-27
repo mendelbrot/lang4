@@ -122,6 +122,7 @@ code {
 
 /* Subtle hover & active surface derived from --bg and --fg */
 .surface-hover {
+  background-clip: padding-box;
   transition: background-color 120ms ease;
 }
 
@@ -143,6 +144,7 @@ code {
 
 .surface-active {
   background-color: var(--bg-hover);
+  background-clip: padding-box;
 }
 
 .surface-active svg {
@@ -243,5 +245,5 @@ details[open] > .toc-summary .toc-name::before {
 .fab-explore-nav {
   top: 50%;
   transform: translateY(-50%);
-  right: max(16px, calc((100% - var(--page-max-width)) / 2 + 16px));
+  right: max(32px, calc((100% - var(--page-max-width)) / 2 + 32px));
 }

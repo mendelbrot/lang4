@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { useLexicon } from '../../lib/lexicon'
 import { Glyph } from '../../components/Glyph'
-import { MarkdownRenderer } from '../../components/MarkdownRenderer'
+import { ExpandableMarkdown } from '../../components/ExpandableMarkdown'
 import { PageNav } from '../../components/PageNav'
 import { ExploreNavFab } from './ExploreNavFab'
 
@@ -33,14 +33,12 @@ export function ExploreGroupPage() {
   return (
     <main className="app-shell">
       <PageNav className="mb-5" />
-      <h1 className="mb-4 pb-1.5 text-[2rem] font-medium border-b border-fg">
-        {group.name}
+      <h1 className="mb-4 text-[2rem] font-medium">
+        group: {group.name}
       </h1>
 
       {group.description_md.trim() && (
-        <div className="mb-5 rounded-[6px] border border-fg px-3.5 py-3">
-          <MarkdownRenderer source={group.description_md} />
-        </div>
+        <ExpandableMarkdown source={group.description_md} className="mb-5" />
       )}
 
       <div className="flex flex-wrap gap-2.5">

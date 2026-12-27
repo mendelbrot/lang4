@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { ArrowRight } from 'lucide-react'
 import { useLexicon } from '../../lib/lexicon'
 import { PageNav } from '../../components/PageNav'
 import { ExploreNavFab } from './ExploreNavFab'
@@ -30,15 +31,15 @@ export function ExploreRootPage() {
               key={cat.id}
               className="rounded-[6px] border border-fg overflow-hidden"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-fg px-3 py-2.5">
+              <Link
+                to={`/explore/category/${cat.slug}`}
+                className={`flex items-center justify-between gap-3 px-3 py-2.5 surface-hover ${
+                  groups.length > 0 ? 'border-b border-fg' : ''
+                }`}
+              >
                 <h2 className="text-base font-semibold truncate">{cat.name}</h2>
-                <Link
-                  to={`/explore/category/${cat.slug}`}
-                  className="shrink-0 rounded-[6px] border border-fg px-2.5 py-1 text-xs font-semibold surface-hover"
-                >
-                  all words
-                </Link>
-              </div>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
 
               {groups.length > 0 && (
                 <div className="px-3 py-2.5 flex flex-wrap gap-2">
