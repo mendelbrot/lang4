@@ -5,7 +5,7 @@ erDiagram
         text name
         enum_syllable_shape shape
         int sort_order
-        text intro_md "replaces definitions/categories/*.md"
+        text description_md "replaces definitions/categories/*.md"
         timestamptz created_at
         timestamptz updated_at
     }
@@ -17,6 +17,7 @@ erDiagram
         text_array definition
         text expanded_md "replaces definitions/words/*.md"
         text origins
+        jsonb derivation "nullable token array; NULL = semantic prime"
         enum_sound_feature_array sound_tags "array of enum_sound_feature"
         int sort_order
         timestamptz created_at
@@ -43,11 +44,13 @@ erDiagram
 
     relation_types {
         uuid id PK
-        text slug UK "taxonomical, part_whole, etc."
+        text slug UK "taxonomical, part_whole, x_transform, complement"
         text name
-        text forward_label "e.g. is a type of / is part of"
-        text reverse_label "e.g. has subtype / contains"
+        text forward_label "e.g. is a type of / x-derives to"
+        text reverse_label "e.g. has subtype / x-derived from"
         boolean is_symmetric
+        boolean is_one_to_one "true for x_transform and complement"
+        enum_spelling_rule spelling_rule "NOT NULL, default none"
         text description
         timestamptz created_at
         timestamptz updated_at
@@ -64,8 +67,7 @@ erDiagram
 
     examples {
         uuid id PK
-        text legacy_code UK "e.g. e0001"
-        jsonb formula_tokens "word_ids + x_derived + punct"
+        jsonb formula_tokens "tagged token array (word_id | special | literal)"
         text english
         text tokipona
         text ithkuil
@@ -126,6 +128,12 @@ erDiagram
         enum inward
         enum breath
         enum sym
+    }
+
+    enum_spelling_rule {
+        enum none
+        enum x_transform
+        enum complement
     }
 
     categories ||--o{ words : "contains"
