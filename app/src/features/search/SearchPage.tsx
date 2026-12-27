@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
+import { X } from 'lucide-react'
 import { useLexicon } from '../../lib/lexicon'
 import { Glyph } from '../../components/Glyph'
+import { PageNav } from '../../components/PageNav'
 
 export function SearchPage() {
   const { snapshot, loading, error } = useLexicon()
@@ -29,31 +31,48 @@ export function SearchPage() {
     <div className="app-shell--search">
       {/* Stationary header + dual search inputs outside the scroll area */}
       <div className="shrink-0 pb-3 border-b border-fg">
-        <div className="mb-3 flex items-center justify-between text-sm">
-          <Link to="/">home</Link>
-          <span className="opacity-75">
-            {loading ? 'loading...' : `${filteredWords.length} words`}
-          </span>
-          <Link to="/explore">explore</Link>
-        </div>
+        <PageNav className="mb-4" />
 
-        <div className="grid grid-cols-2 gap-2">
-          <input
-            type="search"
-            value={spellingQuery}
-            onChange={(e) => setSpellingQuery(e.target.value)}
-            placeholder="spelling..."
-            aria-label="search by spelling"
-            className="w-full rounded-[6px] border border-fg bg-bg px-3 py-2 text-sm text-fg placeholder:opacity-50 focus:outline-none"
-          />
-          <input
-            type="search"
-            value={definitionQuery}
-            onChange={(e) => setDefinitionQuery(e.target.value)}
-            placeholder="definition..."
-            aria-label="search by definition"
-            className="w-full rounded-[6px] border border-fg bg-bg px-3 py-2 text-sm text-fg placeholder:opacity-50 focus:outline-none"
-          />
+        <div className="grid grid-cols-[140px_1fr] gap-3">
+          <div className="flex items-center rounded-[6px] border border-fg bg-bg overflow-hidden">
+            <input
+              type="text"
+              value={spellingQuery}
+              onChange={(e) => setSpellingQuery(e.target.value)}
+              aria-label="search by spelling"
+              className="w-full min-w-0 bg-bg px-2.5 py-2 text-sm text-fg focus:outline-none"
+            />
+            {spellingQuery && (
+              <button
+                type="button"
+                onClick={() => setSpellingQuery('')}
+                aria-label="clear spelling search"
+                className="inline-flex h-full shrink-0 items-center justify-center px-2 cursor-pointer icon-btn"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center rounded-[6px] border border-fg bg-bg overflow-hidden">
+            <input
+              type="text"
+              value={definitionQuery}
+              onChange={(e) => setDefinitionQuery(e.target.value)}
+              aria-label="search by definition"
+              className="w-full min-w-0 bg-bg px-2.5 py-2 text-sm text-fg focus:outline-none"
+            />
+            {definitionQuery && (
+              <button
+                type="button"
+                onClick={() => setDefinitionQuery('')}
+                aria-label="clear definition search"
+                className="inline-flex h-full shrink-0 items-center justify-center px-2 cursor-pointer icon-btn"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -70,13 +89,13 @@ export function SearchPage() {
             <li key={w.id} className="border-b border-fg">
               <Link
                 to={`/explore/word/${w.id}`}
-                className="grid grid-cols-[120px_1fr] items-center gap-3 px-2 py-2.5 no-underline invert-hover"
+                className="grid grid-cols-[140px_1fr] items-center gap-3 px-2 py-2.5 surface-hover"
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   {w.spelling ? (
                     <Glyph spelling={w.spelling} className="w-8 h-8" />
                   ) : (
-                    <span className="inline-flex w-8 h-8 items-center justify-center rounded-[4px] border border-fg text-xs opacity-50">
+                    <span className="inline-flex w-8 h-8 items-center justify-center rounded-[4px] border border-fg text-xs text-fg-muted">
                       —
                     </span>
                   )}
@@ -91,11 +110,12 @@ export function SearchPage() {
             </li>
           ))}
           {!loading && filteredWords.length === 0 && (
-            <li className="py-8 text-center text-sm opacity-75">
+            <li className="py-8 text-center text-sm text-fg-muted">
               no matching words
             </li>
           )}
         </ul>
+        <PageNav className="mt-8" />
       </div>
     </div>
   )

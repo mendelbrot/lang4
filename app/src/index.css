@@ -3,14 +3,29 @@
 :root {
   color-scheme: dark;
   --page-max-width: 625px;
+
+  /* Strict 6-color palette */
   --color-black: #000000;
   --color-white: #ffffff;
   --color-error: #f2b8b5;
   --color-success: #a5d6a7;
   --color-warning: #ffe082;
   --color-info: #90caf9;
+
   --bg: var(--color-black);
   --fg: var(--color-white);
+
+  /* Two perceptual shading transformations (weaker / stronger) */
+  --shade-weak: 18%;
+  --shade-strong: 48%;
+
+  /* Semantic aliases derived strictly from --bg, --fg, and the two shades */
+  --bg-hover: color-mix(in oklab, var(--fg) var(--shade-weak), var(--bg));
+  --bg-active: color-mix(in oklab, var(--fg) var(--shade-strong), var(--bg));
+  --fg-hover: color-mix(in oklab, var(--bg) var(--shade-weak), var(--fg));
+  --fg-muted: color-mix(in oklab, var(--bg) var(--shade-strong), var(--fg));
+  --border-muted: var(--fg-muted);
+
   --glyph-bg: var(--bg);
   --glyph-fg: var(--fg);
 }
@@ -19,13 +34,13 @@
   color-scheme: light;
   --bg: var(--color-white);
   --fg: var(--color-black);
-  --glyph-bg: var(--bg);
-  --glyph-fg: var(--fg);
 }
 
 @theme {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
+  --color-fg-hover: var(--fg-hover);
+  --color-fg-muted: var(--fg-muted);
   --color-error: #f2b8b5;
   --color-success: #a5d6a7;
   --color-warning: #ffe082;
@@ -63,12 +78,40 @@ body {
 
 a {
   color: var(--fg);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
-a:hover {
-  opacity: 0.75;
+/* Underlined text links (prose & page header/footer nav) */
+.text-link,
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 120ms ease;
+}
+
+.text-link:hover,
+.prose a:hover {
+  color: var(--fg-hover);
+}
+
+.text-link:active,
+.prose a:active {
+  color: var(--fg-muted);
+}
+
+/* Icon buttons: shade the icon itself on hover/press (no background fill) */
+.icon-btn {
+  color: var(--fg);
+  background-color: transparent;
+  transition: color 120ms ease;
+}
+
+.icon-btn:hover {
+  color: var(--fg-hover);
+}
+
+.icon-btn:active {
+  color: var(--fg-muted);
 }
 
 code {
@@ -77,16 +120,33 @@ code {
   padding: 1px 4px;
 }
 
-/* Hover inversion using strictly the 2 theme colors (no grays) */
-.invert-hover:hover {
-  background-color: var(--fg);
-  color: var(--bg);
-  opacity: 1;
+/* Subtle hover & active surface derived from --bg and --fg */
+.surface-hover {
+  transition: background-color 120ms ease;
 }
 
-.invert-hover:hover svg {
-  --glyph-bg: var(--fg);
-  --glyph-fg: var(--bg);
+.surface-hover:hover {
+  background-color: var(--bg-hover);
+}
+
+.surface-hover:active {
+  background-color: var(--bg-active);
+}
+
+.surface-hover:hover svg {
+  --glyph-bg: var(--bg-hover);
+}
+
+.surface-hover:active svg {
+  --glyph-bg: var(--bg-active);
+}
+
+.surface-active {
+  background-color: var(--bg-hover);
+}
+
+.surface-active svg {
+  --glyph-bg: var(--bg-hover);
 }
 
 /* Collapsible details (+ / -) matching static site */
@@ -153,7 +213,7 @@ details[open] > .toc-summary .toc-name::before {
   margin: 16px 0 6px;
 }
 
-/* Floating circle buttons */
+/* Floating circle buttons (transparent interior, shaded border via --border-muted) */
 .fab-circle {
   position: fixed;
   z-index: 500;
@@ -162,16 +222,17 @@ details[open] > .toc-summary .toc-name::before {
   padding: 0;
   background-color: transparent;
   color: var(--fg);
-  border: 1px solid var(--fg);
+  border: 1px solid var(--border-muted);
   border-radius: 50%;
-  opacity: 0.5;
   cursor: pointer;
   appearance: none;
+  transition: border-color 120ms ease;
 }
 
 .fab-circle:hover,
-.fab-circle:focus-visible {
-  opacity: 1;
+.fab-circle:focus-visible,
+.fab-circle:active {
+  border-color: var(--fg);
 }
 
 .fab-theme {

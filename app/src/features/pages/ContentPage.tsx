@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { useLexicon } from '../../lib/lexicon'
 import { MarkdownRenderer } from '../../components/MarkdownRenderer'
+import { PageNav } from '../../components/PageNav'
 
 export function ContentPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -15,7 +16,8 @@ export function ContentPage() {
   if (loading && !page) {
     return (
       <main className="app-shell">
-        <p className="text-sm opacity-75">loading...</p>
+        <PageNav className="mb-5" />
+        <p className="text-sm text-fg-muted">loading...</p>
       </main>
     )
   }
@@ -23,38 +25,26 @@ export function ContentPage() {
   if (!page) {
     return (
       <main className="app-shell space-y-4">
-        <Link to="/" className="text-sm">
-          home
-        </Link>
+        <PageNav />
         <p className="text-error">Page not found.</p>
+        <Link to="/" className="text-link text-[0.95rem]">
+          return home
+        </Link>
       </main>
     )
   }
 
-  const navBar = (
-    <nav className="flex items-center justify-between gap-3 rounded-[6px] border border-fg px-3 py-2 text-sm">
-      <Link to="/">home</Link>
-      {prev ? (
-        <Link to={`/page/${prev.slug}`}>prev: {prev.title}</Link>
-      ) : (
-        <span className="opacity-35">prev</span>
-      )}
-      {next ? (
-        <Link to={`/page/${next.slug}`}>next: {next.title}</Link>
-      ) : (
-        <span className="opacity-35">next</span>
-      )}
-    </nav>
-  )
+  const prevLink = prev ? { to: `/page/${prev.slug}`, label: prev.title } : null
+  const nextLink = next ? { to: `/page/${next.slug}`, label: next.title } : null
 
   return (
     <main className="app-shell">
-      <div className="mb-5">{navBar}</div>
+      <PageNav showPrevNext prev={prevLink} next={nextLink} className="mb-5" />
       <h1 className="mb-4 pb-1.5 text-[2rem] font-medium border-b border-fg">
         {page.title}
       </h1>
       <MarkdownRenderer source={page.body_md} />
-      <div className="mt-8">{navBar}</div>
+      <PageNav showPrevNext prev={prevLink} next={nextLink} className="mt-8" />
     </main>
   )
 }

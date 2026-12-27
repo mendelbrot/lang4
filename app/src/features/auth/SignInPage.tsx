@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { useAuth } from './AuthContext'
+import { PageNav } from '../../components/PageNav'
 
 export function SignInPage() {
   const { user, signIn, signOut } = useAuth()
@@ -19,13 +19,8 @@ export function SignInPage() {
   }
 
   return (
-    <main className="app-shell space-y-6">
-      <div className="flex items-center justify-between rounded-[6px] border border-fg px-3 py-2 text-sm">
-        <Link to="/">home</Link>
-        <span className="font-mono text-xs opacity-75">
-          {user ? 'edit mode' : 'explore mode'}
-        </span>
-      </div>
+    <main className="app-shell">
+      <PageNav className="mb-5" />
 
       {user ? (
         <div className="space-y-4">
@@ -36,7 +31,7 @@ export function SignInPage() {
           <button
             type="button"
             onClick={() => signOut()}
-            className="rounded-[6px] border border-fg px-4 py-2 text-sm font-semibold cursor-pointer invert-hover"
+            className="rounded-[6px] border border-fg px-4 py-2 text-sm font-semibold cursor-pointer surface-hover"
           >
             sign out
           </button>
@@ -76,12 +71,14 @@ export function SignInPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-[6px] border border-fg px-4 py-2 text-sm font-semibold cursor-pointer invert-hover disabled:opacity-35"
+            className="rounded-[6px] border border-fg px-4 py-2 text-sm font-semibold cursor-pointer surface-hover disabled:text-fg-muted disabled:border-fg-muted"
           >
             {submitting ? 'signing in...' : 'sign in'}
           </button>
         </form>
       )}
+
+      <PageNav className="mt-8" />
     </main>
   )
 }

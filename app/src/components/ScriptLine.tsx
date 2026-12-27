@@ -83,8 +83,8 @@ export function ScriptLine({
                 <button
                   type="button"
                   onClick={() => setSelectedIdx(isOpen ? null : idx)}
-                  className={`inline-flex items-center justify-center rounded-[6px] p-0.5 cursor-pointer invert-hover ${
-                    isOpen ? 'bg-fg text-bg' : ''
+                  className={`inline-flex items-center justify-center rounded-[6px] p-0.5 cursor-pointer surface-hover ${
+                    isOpen ? 'surface-active' : ''
                   }`}
                 >
                   <Glyph spelling={spelling} className={glyphClassName} />

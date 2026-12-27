@@ -70,7 +70,7 @@ export function MarkdownRenderer({ source, className = '' }: MarkdownRendererPro
               return (
                 <Link
                   to={`/explore/word/${word.id}`}
-                  className="inline-flex items-center gap-1 rounded-[4px] border border-fg px-1.5 py-0.5 text-sm no-underline invert-hover align-baseline"
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-fg px-1.5 py-0.5 text-sm !no-underline surface-hover align-baseline"
                   title={word.definition.join(', ')}
                 >
                   {showGlyph && word.spelling && (

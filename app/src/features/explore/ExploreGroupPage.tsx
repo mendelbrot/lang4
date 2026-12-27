@@ -2,18 +2,19 @@ import { Link, useParams } from 'react-router'
 import { useLexicon } from '../../lib/lexicon'
 import { Glyph } from '../../components/Glyph'
 import { MarkdownRenderer } from '../../components/MarkdownRenderer'
+import { PageNav } from '../../components/PageNav'
 import { ExploreNavFab } from './ExploreNavFab'
 
 export function ExploreGroupPage() {
   const { slug } = useParams<{ slug: string }>()
-  const { groupsBySlug, categoriesById, wordsByGroupId, loading } = useLexicon()
+  const { groupsBySlug, wordsByGroupId, loading } = useLexicon()
 
   const group = slug ? groupsBySlug.get(slug) : undefined
 
   if (loading && !group) {
     return (
       <main className="app-shell">
-        <p className="text-sm opacity-75">loading...</p>
+        <p className="text-sm text-fg-muted">loading...</p>
       </main>
     )
   }
@@ -27,23 +28,11 @@ export function ExploreGroupPage() {
     )
   }
 
-  const parentCat = categoriesById.get(group.category_id)
   const words = wordsByGroupId.get(group.id) ?? []
 
   return (
     <main className="app-shell">
-      <div className="mb-1 flex items-baseline justify-between gap-2 text-xs font-mono opacity-75">
-        <span>
-          group
-          {parentCat && (
-            <>
-              {' · '}
-              <Link to={`/explore/category/${parentCat.slug}`}>{parentCat.name}</Link>
-            </>
-          )}
-        </span>
-        <span>{words.length} words</span>
-      </div>
+      <PageNav className="mb-5" />
       <h1 className="mb-4 pb-1.5 text-[2rem] font-medium border-b border-fg">
         {group.name}
       </h1>
@@ -59,12 +48,12 @@ export function ExploreGroupPage() {
           <Link
             key={w.id}
             to={`/explore/word/${w.id}`}
-            className="flex flex-col items-center w-[84px] rounded-[6px] border border-fg p-1.5 text-center no-underline invert-hover"
+            className="flex flex-col items-center w-[84px] rounded-[6px] border border-fg p-1.5 text-center surface-hover"
           >
             {w.spelling ? (
               <Glyph spelling={w.spelling} className="w-[52px] h-[52px]" />
             ) : (
-              <span className="flex w-[52px] h-[52px] items-center justify-center text-sm opacity-50">
+              <span className="flex w-[52px] h-[52px] items-center justify-center text-sm text-fg-muted">
                 —
               </span>
             )}
@@ -78,6 +67,7 @@ export function ExploreGroupPage() {
         ))}
       </div>
 
+      <PageNav className="mt-8" />
       <ExploreNavFab context={{ kind: 'group', groupId: group.id }} />
     </main>
   )

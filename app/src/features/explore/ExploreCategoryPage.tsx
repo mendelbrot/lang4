@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { useLexicon } from '../../lib/lexicon'
 import { Glyph } from '../../components/Glyph'
 import { MarkdownRenderer } from '../../components/MarkdownRenderer'
+import { PageNav } from '../../components/PageNav'
 import { ExploreNavFab } from './ExploreNavFab'
 
 export function ExploreCategoryPage() {
@@ -18,7 +19,7 @@ export function ExploreCategoryPage() {
   if (loading && !category) {
     return (
       <main className="app-shell">
-        <p className="text-sm opacity-75">loading...</p>
+        <p className="text-sm text-fg-muted">loading...</p>
       </main>
     )
   }
@@ -37,10 +38,7 @@ export function ExploreCategoryPage() {
 
   return (
     <main className="app-shell">
-      <div className="mb-1 flex items-baseline justify-between gap-2 text-xs font-mono opacity-75">
-        <span>category · {category.shape}</span>
-        <span>{words.length} words</span>
-      </div>
+      <PageNav className="mb-5" />
       <h1 className="mb-4 pb-1.5 text-[2rem] font-medium border-b border-fg">
         {category.name}
       </h1>
@@ -57,7 +55,7 @@ export function ExploreCategoryPage() {
             <Link
               key={g.id}
               to={`/explore/group/${g.slug}`}
-              className="rounded-[6px] border border-fg px-2.5 py-1 text-sm no-underline invert-hover"
+              className="rounded-[6px] border border-fg px-2.5 py-1 text-sm surface-hover"
             >
               {g.name}
             </Link>
@@ -70,12 +68,12 @@ export function ExploreCategoryPage() {
           <Link
             key={w.id}
             to={`/explore/word/${w.id}`}
-            className="flex flex-col items-center w-[84px] rounded-[6px] border border-fg p-1.5 text-center no-underline invert-hover"
+            className="flex flex-col items-center w-[84px] rounded-[6px] border border-fg p-1.5 text-center surface-hover"
           >
             {w.spelling ? (
               <Glyph spelling={w.spelling} className="w-[52px] h-[52px]" />
             ) : (
-              <span className="flex w-[52px] h-[52px] items-center justify-center text-sm opacity-50">
+              <span className="flex w-[52px] h-[52px] items-center justify-center text-sm text-fg-muted">
                 —
               </span>
             )}
@@ -89,6 +87,7 @@ export function ExploreCategoryPage() {
         ))}
       </div>
 
+      <PageNav className="mt-8" />
       <ExploreNavFab context={{ kind: 'category', categoryId: category.id }} />
     </main>
   )

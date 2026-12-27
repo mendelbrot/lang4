@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { ArrowLeft, ArrowRight, Home, X } from 'lucide-react'
 import { useLexicon } from '../../lib/lexicon'
 
 export type ExploreContext =
@@ -53,7 +54,7 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
               key={c.id}
               type="button"
               onClick={() => go(`/explore/category/${c.slug}`)}
-              className="rounded-[6px] border border-fg px-2.5 py-2 text-left text-sm cursor-pointer invert-hover"
+              className="rounded-[6px] border border-fg px-2.5 py-2 text-left text-sm cursor-pointer surface-hover"
             >
               {c.name}
             </button>
@@ -74,7 +75,7 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
             <button
               type="button"
               onClick={() => go(`/explore/category/${prevCat.slug}`)}
-              className="rounded-[6px] border border-fg px-3 py-2 text-sm cursor-pointer invert-hover"
+              className="rounded-[6px] border border-fg px-3 py-2 text-sm cursor-pointer surface-hover"
             >
               prev: {prevCat.name}
             </button>
@@ -83,7 +84,7 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
             <button
               type="button"
               onClick={() => go(`/explore/category/${nextCat.slug}`)}
-              className="rounded-[6px] border border-fg px-3 py-2 text-sm cursor-pointer invert-hover"
+              className="rounded-[6px] border border-fg px-3 py-2 text-sm cursor-pointer surface-hover"
             >
               next: {nextCat.name}
             </button>
@@ -100,7 +101,7 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
                   key={g.id}
                   type="button"
                   onClick={() => go(`/explore/group/${g.slug}`)}
-                  className="rounded-[6px] border border-fg px-2.5 py-2 text-left text-sm cursor-pointer invert-hover"
+                  className="rounded-[6px] border border-fg px-2.5 py-2 text-left text-sm cursor-pointer surface-hover"
                 >
                   {g.name}
                 </button>
@@ -122,7 +123,7 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
             <button
               type="button"
               onClick={() => go(`/explore/category/${parentCat.slug}`)}
-              className="rounded-[6px] border border-fg px-3 py-2 text-sm cursor-pointer invert-hover"
+              className="rounded-[6px] border border-fg px-3 py-2 text-sm cursor-pointer surface-hover"
             >
               all words in {parentCat.name}
             </button>
@@ -137,8 +138,8 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
                   key={g.id}
                   type="button"
                   onClick={() => go(`/explore/group/${g.slug}`)}
-                  className={`rounded-[6px] border border-fg px-2.5 py-2 text-left text-sm cursor-pointer invert-hover ${
-                    g.id === context.groupId ? 'bg-fg text-bg' : ''
+                  className={`rounded-[6px] border border-fg px-2.5 py-2 text-left text-sm cursor-pointer surface-hover ${
+                    g.id === context.groupId ? 'surface-active font-semibold' : ''
                   }`}
                 >
                   {g.name}
@@ -162,7 +163,7 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
             <button
               type="button"
               onClick={() => go(`/explore/category/${cat.slug}`)}
-              className="rounded-[6px] border border-fg px-3 py-2 text-sm cursor-pointer invert-hover"
+              className="rounded-[6px] border border-fg px-3 py-2 text-sm cursor-pointer surface-hover"
             >
               {cat.name}
             </button>
@@ -177,7 +178,7 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
                   key={g.id}
                   type="button"
                   onClick={() => go(`/explore/group/${g.slug}`)}
-                  className="rounded-[6px] border border-fg px-3 py-2 text-sm cursor-pointer invert-hover"
+                  className="rounded-[6px] border border-fg px-3 py-2 text-sm cursor-pointer surface-hover"
                 >
                   {g.name}
                 </button>
@@ -194,9 +195,9 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
                   key={`${r.relation.id}-${r.direction}`}
                   type="button"
                   onClick={() => go(`/explore/word/${r.otherWord.id}`)}
-                  className="rounded-[6px] border border-fg px-3 py-1.5 text-sm cursor-pointer invert-hover"
+                  className="rounded-[6px] border border-fg px-3 py-1.5 text-sm cursor-pointer surface-hover"
                 >
-                  <span className="opacity-75">{r.label}: </span>
+                  <span>{r.label}: </span>
                   <span className="font-mono font-bold">
                     {r.otherWord.spelling ?? r.otherWord.definition[0] ?? '—'}
                   </span>
@@ -237,9 +238,11 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
                   setOpen(false)
                   navigate(-1)
                 }}
-                className="h-12 rounded-[6px] border border-fg bg-bg px-3.5 text-sm cursor-pointer invert-hover"
+                aria-label="back"
+                title="back"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-fg cursor-pointer icon-btn"
               >
-                back
+                <ArrowLeft className="h-5 w-5" />
               </button>
               <button
                 type="button"
@@ -247,21 +250,25 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
                   setOpen(false)
                   navigate(1)
                 }}
-                className="h-12 rounded-[6px] border border-fg bg-bg px-3.5 text-sm cursor-pointer invert-hover"
+                aria-label="forward"
+                title="forward"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-fg cursor-pointer icon-btn"
               >
-                forward
+                <ArrowRight className="h-5 w-5" />
               </button>
               <Link
                 to="/"
                 onClick={() => setOpen(false)}
-                className="h-12 inline-flex items-center rounded-[6px] border border-fg bg-bg px-3.5 text-sm no-underline invert-hover"
+                aria-label="home"
+                title="home"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-fg icon-btn"
               >
-                home
+                <Home className="h-5 w-5" />
               </Link>
               <Link
                 to="/explore"
                 onClick={() => setOpen(false)}
-                className="h-12 inline-flex items-center rounded-[6px] border border-fg bg-bg px-3.5 text-sm no-underline invert-hover"
+                className="inline-flex h-12 items-center rounded-[6px] border border-fg bg-bg px-3.5 text-sm surface-hover"
               >
                 explore
               </Link>
@@ -271,10 +278,10 @@ export function ExploreNavFab({ context }: ExploreNavFabProps) {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="fixed top-4 right-[max(16px,calc((100%-625px)/2+16px))] w-12 h-12 flex items-center justify-center rounded-[6px] border border-fg bg-bg text-2xl leading-none cursor-pointer invert-hover"
+              className="fixed top-4 right-[max(16px,calc((100%-625px)/2+16px))] inline-flex w-12 h-12 items-center justify-center rounded-[6px] border border-fg cursor-pointer icon-btn"
               aria-label="close navigation"
             >
-              &times;
+              <X className="h-5 w-5" />
             </button>
 
             {contextSection}

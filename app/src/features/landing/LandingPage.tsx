@@ -6,8 +6,6 @@ export function LandingPage() {
   const { snapshot, loading, error } = useLexicon()
 
   const pages = snapshot?.pages ?? []
-  const wordCount = snapshot?.words.length ?? 0
-  const categoryCount = snapshot?.categories.length ?? 0
 
   return (
     <main className="app-shell">
@@ -27,23 +25,22 @@ export function LandingPage() {
       <ul className="m-0 p-0 list-none border-t border-fg">
         <li className="border-b border-fg">
           <details>
-            <summary className="toc-summary flex items-baseline justify-between gap-3 px-2 py-2.5 cursor-pointer invert-hover">
+            <summary className="toc-summary flex items-baseline justify-between gap-3 px-2 py-2.5 cursor-pointer surface-hover">
               <span className="toc-name font-semibold">pages</span>
-              <span className="text-sm opacity-75">{pages.length}</span>
             </summary>
             <ul className="m-0 px-2 py-2.5 list-none border-t border-fg grid grid-cols-1 sm:grid-cols-2 gap-2">
               {pages.map((p) => (
                 <li key={p.id}>
                   <Link
                     to={`/page/${p.slug}`}
-                    className="block rounded-[6px] px-2.5 py-2 font-semibold no-underline invert-hover"
+                    className="block rounded-[6px] px-2.5 py-2 font-semibold surface-hover"
                   >
                     {p.title}
                   </Link>
                 </li>
               ))}
               {!loading && pages.length === 0 && (
-                <li className="px-2.5 py-1 text-sm opacity-75">no pages yet</li>
+                <li className="px-2.5 py-1 text-sm text-fg-muted">no pages yet</li>
               )}
             </ul>
           </details>
@@ -52,32 +49,27 @@ export function LandingPage() {
         <li className="border-b border-fg">
           <Link
             to="/search"
-            className="flex items-baseline justify-between gap-3 px-2 py-2.5 no-underline invert-hover"
+            className="flex items-baseline justify-between gap-3 px-2 py-2.5 surface-hover"
           >
             <span className="font-semibold">search</span>
-            <span className="text-sm opacity-75">{wordCount}</span>
           </Link>
         </li>
 
         <li className="border-b border-fg">
           <Link
             to="/explore"
-            className="flex items-baseline justify-between gap-3 px-2 py-2.5 no-underline invert-hover"
+            className="flex items-baseline justify-between gap-3 px-2 py-2.5 surface-hover"
           >
             <span className="font-semibold">explore</span>
-            <span className="text-sm opacity-75">
-              {wordCount} / {categoryCount}
-            </span>
           </Link>
         </li>
 
         <li className="border-b border-fg">
           <Link
             to="/export"
-            className="flex items-baseline justify-between gap-3 px-2 py-2.5 no-underline invert-hover"
+            className="flex items-baseline justify-between gap-3 px-2 py-2.5 surface-hover"
           >
             <span className="font-semibold">export</span>
-            <span className="text-sm opacity-75">plain text</span>
           </Link>
         </li>
       </ul>
