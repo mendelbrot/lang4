@@ -1,0 +1,281 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react'
+import { supabase } from './supabase'
+import type { Tables } from './database.types'
+
+export interface LexiconSnapshot {
+  phonemes: Tables<'phonemes'>[]
+  categories: Tables<'categories'>[]
+  groups: Tables<'groups'>[]
+  word_groups: Tables<'word_groups'>[]
+  words: Tables<'words'>[]
+  relation_types: Tables<'relation_types'>[]
+  word_relations: Tables<'word_relations'>[]
+  examples: Tables<'examples'>[]
+  word_examples: Tables<'word_examples'>[]
+  pages: Tables<'pages'>[]
+}
+
+export interface WordRelationView {
+  relation: Tables<'word_relations'>
+  relationType: Tables<'relation_types'>
+  otherWord: Tables<'words'>
+  direction: 'forward' | 'reverse'
+  label: string
+}
+
+export interface LexiconContextValue {
+  snapshot: LexiconSnapshot | null
+  loading: boolean
+  error: string | null
+  reload: () => Promise<void>
+  wordsById: Map<string, Tables<'words'>>
+  wordsBySpelling: Map<string, Tables<'words'>>
+  categoriesById: Map<string, Tables<'categories'>>
+  categoriesBySlug: Map<string, Tables<'categories'>>
+  groupsById: Map<string, Tables<'groups'>>
+  groupsBySlug: Map<string, Tables<'groups'>>
+  groupsByCategoryId: Map<string, Tables<'groups'>[]>
+  wordsByCategoryId: Map<string, Tables<'words'>[]>
+  wordsByGroupId: Map<string, Tables<'words'>[]>
+  groupsByWordId: Map<string, Tables<'groups'>[]>
+  relationTypesById: Map<string, Tables<'relation_types'>>
+  relationsByWordId: Map<string, WordRelationView[]>
+  examplesById: Map<string, Tables<'examples'>>
+  examplesByWordId: Map<string, { example: Tables<'examples'>; highlights: string[] }[]>
+  phonemesByKey: Map<string, Tables<'phonemes'>>
+  vowels: Set<string>
+  pagesBySlug: Map<string, Tables<'pages'>>
+}
+
+const LexiconContext = createContext<LexiconContextValue | null>(null)
+
+export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
+  const [
+    phonemes,
+    categories,
+    groups,
+    word_groups,
+    words,
+    relation_types,
+    word_relations,
+    examples,
+    word_examples,
+    pages,
+  ] = await Promise.all([
+    supabase.from('phonemes').select('*').order('position').order('character'),
+    supabase.from('categories').select('*').order('sort_order').order('name'),
+    supabase.from('groups').select('*').order('sort_order').order('name'),
+    supabase.from('word_groups').select('*'),
+    supabase.from('words').select('*').order('sort_order').order('spelling'),
+    supabase.from('relation_types').select('*').order('name'),
+    supabase.from('word_relations').select('*'),
+    supabase.from('examples').select('*').order('created_at'),
+    supabase.from('word_examples').select('*'),
+    supabase.from('pages').select('*').order('sort_order').order('title'),
+  ])
+
+  const firstError =
+    phonemes.error ||
+    categories.error ||
+    groups.error ||
+    word_groups.error ||
+    words.error ||
+    relation_types.error ||
+    word_relations.error ||
+    examples.error ||
+    word_examples.error ||
+    pages.error
+
+  if (firstError) {
+    throw new Error(firstError.message)
+  }
+
+  return {
+    phonemes: phonemes.data ?? [],
+    categories: categories.data ?? [],
+    groups: groups.data ?? [],
+    word_groups: word_groups.data ?? [],
+    words: words.data ?? [],
+    relation_types: relation_types.data ?? [],
+    word_relations: word_relations.data ?? [],
+    examples: examples.data ?? [],
+    word_examples: word_examples.data ?? [],
+    pages: pages.data ?? [],
+  }
+}
+
+export function LexiconProvider({ children }: { children: ReactNode }) {
+  const [snapshot, setSnapshot] = useState<LexiconSnapshot | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const reload = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const data = await fetchLexiconSnapshot()
+      setSnapshot(data)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load lexicon')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    reload()
+  }, [reload])
+
+  const value = useMemo<LexiconContextValue>(() => {
+    const wordsById = new Map<string, Tables<'words'>>()
+    const wordsBySpelling = new Map<string, Tables<'words'>>()
+    const categoriesById = new Map<string, Tables<'categories'>>()
+    const categoriesBySlug = new Map<string, Tables<'categories'>>()
+    const groupsById = new Map<string, Tables<'groups'>>()
+    const groupsBySlug = new Map<string, Tables<'groups'>>()
+    const groupsByCategoryId = new Map<string, Tables<'groups'>[]>()
+    const wordsByCategoryId = new Map<string, Tables<'words'>[]>()
+    const wordsByGroupId = new Map<string, Tables<'words'>[]>()
+    const groupsByWordId = new Map<string, Tables<'groups'>[]>()
+    const relationTypesById = new Map<string, Tables<'relation_types'>>()
+    const relationsByWordId = new Map<string, WordRelationView[]>()
+    const examplesById = new Map<string, Tables<'examples'>>()
+    const examplesByWordId = new Map<
+      string,
+      { example: Tables<'examples'>; highlights: string[] }[]
+    >()
+    const phonemesByKey = new Map<string, Tables<'phonemes'>>()
+    const vowels = new Set<string>()
+    const pagesBySlug = new Map<string, Tables<'pages'>>()
+
+    if (snapshot) {
+      for (const p of snapshot.phonemes) {
+        phonemesByKey.set(`${p.position}:${p.character}`, p)
+        if (p.position === 'vowel') vowels.add(p.character)
+      }
+      for (const c of snapshot.categories) {
+        categoriesById.set(c.id, c)
+        categoriesBySlug.set(c.slug, c)
+        groupsByCategoryId.set(c.id, [])
+        wordsByCategoryId.set(c.id, [])
+      }
+      for (const g of snapshot.groups) {
+        groupsById.set(g.id, g)
+        groupsBySlug.set(g.slug, g)
+        wordsByGroupId.set(g.id, [])
+        const catGroups = groupsByCategoryId.get(g.category_id)
+        if (catGroups) catGroups.push(g)
+      }
+      for (const w of snapshot.words) {
+        wordsById.set(w.id, w)
+        if (w.spelling) wordsBySpelling.set(w.spelling.toLowerCase(), w)
+        const catWords = wordsByCategoryId.get(w.category_id)
+        if (catWords) catWords.push(w)
+        groupsByWordId.set(w.id, [])
+        relationsByWordId.set(w.id, [])
+        examplesByWordId.set(w.id, [])
+      }
+      for (const wg of snapshot.word_groups) {
+        const w = wordsById.get(wg.word_id)
+        const g = groupsById.get(wg.group_id)
+        if (w && g) {
+          wordsByGroupId.get(g.id)?.push(w)
+          groupsByWordId.get(w.id)?.push(g)
+        }
+      }
+      for (const rt of snapshot.relation_types) {
+        relationTypesById.set(rt.id, rt)
+      }
+      for (const rel of snapshot.word_relations) {
+        const rt = relationTypesById.get(rel.relation_type_id)
+        const src = wordsById.get(rel.source_word_id)
+        const tgt = wordsById.get(rel.target_word_id)
+        if (!rt || !src || !tgt) continue
+
+        relationsByWordId.get(src.id)?.push({
+          relation: rel,
+          relationType: rt,
+          otherWord: tgt,
+          direction: 'forward',
+          label: rt.forward_label,
+        })
+        relationsByWordId.get(tgt.id)?.push({
+          relation: rel,
+          relationType: rt,
+          otherWord: src,
+          direction: 'reverse',
+          label: rt.is_symmetric ? rt.forward_label : rt.reverse_label,
+        })
+      }
+      for (const ex of snapshot.examples) {
+        examplesById.set(ex.id, ex)
+      }
+      const exMapPerWord = new Map<string, Map<string, string[]>>()
+      for (const we of snapshot.word_examples) {
+        let byEx = exMapPerWord.get(we.word_id)
+        if (!byEx) {
+          byEx = new Map()
+          exMapPerWord.set(we.word_id, byEx)
+        }
+        const hls = byEx.get(we.example_id) ?? []
+        if (we.highlight && !hls.includes(we.highlight)) {
+          hls.push(we.highlight)
+        }
+        byEx.set(we.example_id, hls)
+      }
+      for (const [wid, byEx] of exMapPerWord) {
+        const list = examplesByWordId.get(wid) ?? []
+        for (const [eid, highlights] of byEx) {
+          const ex = examplesById.get(eid)
+          if (ex) list.push({ example: ex, highlights })
+        }
+        examplesByWordId.set(wid, list)
+      }
+      for (const pg of snapshot.pages) {
+        pagesBySlug.set(pg.slug, pg)
+      }
+    }
+
+    return {
+      snapshot,
+      loading,
+      error,
+      reload,
+      wordsById,
+      wordsBySpelling,
+      categoriesById,
+      categoriesBySlug,
+      groupsById,
+      groupsBySlug,
+      groupsByCategoryId,
+      wordsByCategoryId,
+      wordsByGroupId,
+      groupsByWordId,
+      relationTypesById,
+      relationsByWordId,
+      examplesById,
+      examplesByWordId,
+      phonemesByKey,
+      vowels,
+      pagesBySlug,
+    }
+  }, [snapshot, loading, error, reload])
+
+  return (
+    <LexiconContext.Provider value={value}>{children}</LexiconContext.Provider>
+  )
+}
+
+export function useLexicon(): LexiconContextValue {
+  const ctx = useContext(LexiconContext)
+  if (!ctx) throw new Error('useLexicon must be used within LexiconProvider')
+  return ctx
+}
