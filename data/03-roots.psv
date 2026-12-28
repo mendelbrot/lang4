@@ -7,14 +7,15 @@ r01.05|c2.01|nuv|1|fuzzy,breath,flow|air|air, wind, gas, atmosphere, invisible a
 r01.06|c2.01|yiv|1|fuzzy,breath,high|fire|fire, heat source, chemical reaction, cooking element|tp: seli; 3.0: rag/pan
 r01.07|c2.01|sam|1|fuzzy,low,soft|earth|earth, land, soil, ground, world, territory, outdoors|tp: ma; 3.0: gad
 r01.08|c2.01|yaf|1|fuzzy,high,flow|sun|sun, light, brightness, glow, radiance, light source|tp: suno; 3.0: lab/dal
-r01.09|c2.01|mun|1|fuzzy,inward,soft|night sky|night sky object, moon, star, celestial body|tp: mun; 3.0: mab
-r01.10|c2.01|wat|1|fuzzy,inward,low|bump|bump, hill, mountain, protuberance, nose, button|tp: nena; 3.0: meg
-r01.11|c2.01|ruv|1|fuzzy,flow,low|hole|hole, pit, cave, doorway, window, orifice, loop|tp: lupa; 3.0: fuv
-r01.12|c2.01|yok|1|fuzzy,soft,inward|grain|grain, cereal, bread, pasta, rice, staple food|tp: pan; 3.0: yav
-r01.13|c2.01|ler|1|fuzzy,soft,flow|medicine|medicine, cure, remedy, medical treatment, balm|tp: misikeke (ku); 3.0: mis
-r01.14|c2.01|til||high|star||
-r01.15|c2.01|rep||high,soft|moon||
-r01.16|c2.01|rek||high,sharp|lightning spark||
+r01.09|c2.01|wat|1|fuzzy,inward,low|bump|bump, hill, mountain, protuberance, nose, button|tp: nena; 3.0: meg
+r01.10|c2.01|ruv|1|fuzzy,flow,low|hole|hole, pit, cave, doorway, window, orifice, loop|tp: lupa; 3.0: fuv
+r01.11|c2.01|yok|1|fuzzy,soft,inward|grain|grain, cereal, bread, pasta, rice, staple food|tp: pan; 3.0: yav
+r01.12|c2.01|ler|1|fuzzy,soft,flow|medicine|medicine, cure, remedy, medical treatment, balm|tp: misikeke (ku); 3.0: mis
+r01.13|c2.01|til||high|star||
+r01.14|c2.01|rep||high,soft|moon||
+r01.15|c2.01|rek||high,sharp|lightning spark||
+r01.16|c2.01||||sand||
+r01.17|c2.01||||mountain||
 r02.01|c2.02|zil|1|fuzzy,soft|body|body, physical form, torso, organism, physical state|tp: sijelo; 3.0: yel
 r02.02|c2.02|nev|1|fuzzy,soft,flow|plant|plant, vegetation, herb, grass, leaf, foliage|tp: kasi; 3.0: mal
 r02.03|c2.02|not||soft|tree||
@@ -53,6 +54,9 @@ r02.35|c2.02|wud|||bone||
 r02.36|c2.02|ver||flow|heartbeating||
 r02.37|c2.02|for||soft,flow|breathing||
 r02.38|c2.02|bon||soft|digesting metabolize||
+r02.39|c2.02||||dog||
+r02.40|c2.02||||cat||
+r02.41|c2.02||||horse||
 r03.01|c2.03|ral|1|fuzzy,flow|move|move, motion, travel, go, shift, kinetic displacement|tp: tawa; 3.0: pim
 r03.02|c2.03|lur|1|fuzzy,flow|arrive|arrive, come, become, emerge, happen, summon|tp: kama; 3.0: mog
 r03.03|c2.03|mol|1|fuzzy,soft,inward|stay|stay, wait, endure, remain, keep, protect, conserve|tp: awen; 3.0: wog
@@ -76,6 +80,10 @@ r03.20|c2.03|ful|||flow circulate||
 r03.21|c2.03|yof|||blockage stuck||
 r03.22|c2.03|min|||attract||
 r03.23|c2.03|fus|||repel||
+r03.24|c2.03||||push compress||
+r03.25|c2.03||||pull stretch||
+r03.26|c2.03||||expand diffuse||
+r03.27|c2.03||||contract concentrate||
 r04.01|c2.04|tun|1|fuzzy,sharp|tool|tool, implement, machine, device, apparatus|tp: ilo; 3.0: vus
 r04.02|c2.04|lad|1|fuzzy,inward,low|container|container, vessel, bag, box, bowl, cup, drawer|tp: poki; 3.0: kos
 r04.03|c2.04|wom|1|fuzzy,low,inward|indoor space|indoor space, room, house, building, shelter, chamber|tp: tomo; 3.0: pob
@@ -95,25 +103,38 @@ r04.16|c2.04|zeb|||step||
 r04.17|c2.04|bet|||bridge||
 r04.18|c2.04|vap|||pillar||
 r04.19|c2.04|pab|||pipe||
+r04.20|c2.04||||metal||
+r04.21|c2.04||||faucet source||
+r04.22|c2.04||||drain||
+r04.23|c2.04||||basin tub||
+r04.24|c2.04||||vehicle ship||
+r04.25|c2.04||||ornament gem||
 r05.01|c2.05|ran|1|fuzzy,high|see|see, look, watch, observe, examine, visual perception|tp: lukin; 3.0: som
 r05.02|c2.05|wev|1|fuzzy,high,flow|hear|hear, listen, auditory perception, attend to sound|tp: kute; 3.0: tun
 r05.03|c2.05|lel|1|fuzzy,flow,breath|sound|sound, noise, voice, resonance, acoustic vibration|tp: kalama; 3.0: sul
 r05.04|c2.05|mul|1|fuzzy,flow|color|color, hue, pigment, dye, chromatic quality|tp: kule; 3.0: non
 r05.05|c2.05|wil|1|fuzzy,soft,breath|white|white, pale, light-colored, bleached|tp: walo; 3.0: kap
 r05.06|c2.05|tom|1|fuzzy,low,inward|black|black, dark, unlit, shadow-colored|tp: pimeja; 3.0: kev
-r05.07|c2.05|nif|1|fuzzy,sharp,high|red|red, crimson, warm-hued, scarlet|tp: loje; 3.0: tes
-r05.08|c2.05|den|1|fuzzy,high,flow|yellow|yellow, amber, golden, sunlit-hued|tp: jelo; 3.0: gus
-r05.09|c2.05|nel|1|fuzzy,flow,soft|blue-green|blue, green, cool-hued,viridian, azure|tp: laso; 3.0: fev/tos
-r05.10|c2.05|tet|1|fuzzy,sharp,high|cold|cold, cool, frigid, chilled, raw/uncooked|tp: lete; 3.0: rap/kun
-r05.11|c2.05|mev|1|fuzzy,soft,high|sweet|sweet, fragrant, pleasant-tasting, cute, gentle|tp: suwi; 3.0: pap/tip/hip
-r05.12|c2.05|mut|1|fuzzy,sharp,flow|spice|spice, seasoning, ornament, extra sensory zest|tp: namako (ku); 3.0: ako
-r05.13|c2.05|ras|1|fuzzy,sharp,low|disgusting|disgusting, foul, toxic, rotting, unsanitary, filthy|tp: jaki; 3.0: wub
-r05.14|c2.05|lig|1|fuzzy,high,sharp|new|new, fresh, young, novel, unspoiled|tp: sin; 3.0: sin/ful
-r05.15|c2.05|yef|1|fuzzy,flow|strange|strange, unusual, eccentric, altered, intoxicated|tp: nasa; 3.0: yem
-r05.16|c2.05|lor|1|fuzzy,low|strong|strong, powerful, intense, energetic, forceful|tp: wawa; 3.0: dun
-r05.17|c2.05|ged||soft|feel-touch||
-r05.18|c2.05|zed|||taste||
-r05.19|c2.05|ket|||warm||
+r05.07|c2.05||||grey||
+r05.08|c2.05||||brown||
+r05.09|c2.05|nif|1|fuzzy,sharp,high|red|red, crimson, warm-hued, scarlet|tp: loje; 3.0: tes
+r05.10|c2.05|den|1|fuzzy,high,flow|yellow|yellow, amber, golden, sunlit-hued|tp: jelo; 3.0: gus
+r05.11|c2.05|nel|1|fuzzy,flow,soft|blue|blue, cool-hued, azure|tp: laso; 3.0: fev/tos
+r05.12|c2.05||||green| viridian|
+r05.13|c2.05||||magenta| violet, purple|
+r05.14|c2.05||||cyan||
+r05.15|c2.05|zed|||taste||
+r05.16|c2.05|mev|1|fuzzy,soft,high|sweet|sweet, fragrant, pleasant-tasting, cute, gentle|tp: suwi; 3.0: pap/tip/hip
+r05.17|c2.05||||salty||
+r05.18|c2.05|mut|1|fuzzy,sharp,flow|spice|spice, seasoning, ornament, extra sensory zest|tp: namako (ku); 3.0: ako
+r05.19|c2.05|ras|1|fuzzy,sharp,low|disgusting|disgusting, foul, toxic, rotting, unsanitary, filthy|tp: jaki; 3.0: wub
+r05.20|c2.05|lig|1|fuzzy,high,sharp|new|new, fresh, young, novel, unspoiled|tp: sin; 3.0: sin/ful
+r05.21|c2.05|yef|1|fuzzy,flow|strange|strange, unusual, eccentric, altered, intoxicated|tp: nasa; 3.0: yem
+r05.22|c2.05|lor|1|fuzzy,low|strong|strong, powerful, intense, energetic, forceful|tp: wawa; 3.0: dun
+r05.23|c2.05|ged||soft|feel-touch||
+r05.24|c2.05|ket|||warm||
+r05.25|c2.05|tet|1|fuzzy,sharp,high|cold|cold, cool, frigid, chilled, raw/uncooked|tp: lete; 3.0: rap/kun
+r05.26|c2.05||||harmony||
 r06.01|c2.06|fum|1|fuzzy,inward,soft|feel|feel, emotion, experience, intuition, internal state|tp: pilin; 3.0: tad
 r06.02|c2.06|pom|1|fuzzy,inward|know|know, understand, skill, wisdom, cognition, memory|tp: sona; 3.0: son
 r06.03|c2.06|wor|1|fuzzy,low|control|control, lead, guide, plan, regulate, govern, decide|tp: lawa; 3.0: lam
@@ -125,6 +146,7 @@ r06.08|c2.06|yag|1|fuzzy,sharp|bad|bad, harmful, negative, defective, problemati
 r06.09|c2.06|zom|1|fuzzy,soft,sym|good|good, positive, harmonious, beneficial, simple, valid|tp: pona; 3.0: hol/fud
 r06.10|c2.06|wag|1|fuzzy,high|awesome|awesome, epic, marvelous, extraordinary, sublime|tp: epiku (ku); 3.0: tag
 r06.11|c2.06|zag|||think|ponder, reflect|
+r06.12|c2.06||||memory remember||
 r07.01|c2.07|wol|1|fuzzy,soft|person|person, human, somebody, conscious agent|tp: jan; 3.0: yan
 r07.02|c2.07|non|1|fuzzy,inward,sym|parent|parent, ancestor, creator, caretaker, sustainer, origin|tp: mama; 3.0: leg
 r07.03|c2.07|mat|1|fuzzy,low,inward|group|group, community, society, team, company, tribe|tp: kulupu; 3.0: kua
@@ -163,3 +185,4 @@ r08.27|c2.08|ced|||sequence||
 r08.28|c2.08|bem|||level layer||
 r08.29|c2.08|sep|||boundary||
 r08.30|c2.08|zel|||random|chance, luck, probability|
+r08.31|c2.08||||point dot||

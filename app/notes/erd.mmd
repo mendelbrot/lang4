@@ -1,0 +1,156 @@
+erDiagram
+    categories {
+        uuid id PK
+        text slug UK
+        text name
+        enum_category_type type
+        enum_syllable_shape shape
+        int sort_order
+        text description "short plaintext"
+        text expanded_md "optional markdown"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    words {
+        uuid id PK
+        uuid category_id FK "NOT NULL"
+        text spelling UK "nullable until coined"
+        text_array definition
+        text expanded_md "replaces definitions/words/*.md"
+        text origins
+        jsonb derivation "nullable token array; NULL = semantic prime"
+        enum_sound_feature_array sound_tags "array of enum_sound_feature"
+        int sort_order
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    groups {
+        uuid id PK
+        uuid category_id FK "NOT NULL"
+        text slug UK
+        text name
+        text description "short plaintext"
+        text expanded_md "optional markdown"
+        int sort_order
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    word_groups {
+        uuid word_id PK,FK
+        uuid group_id PK,FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    relation_types {
+        uuid id PK
+        text slug UK "taxonomical, part_whole, x_transform, complement"
+        text name
+        text forward_label "e.g. is a type of / x-derives to"
+        text reverse_label "e.g. has subtype / x-derived from"
+        boolean is_symmetric
+        boolean is_one_to_one "true for x_transform and complement"
+        enum_spelling_rule spelling_rule "NOT NULL, default none"
+        text description
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    word_relations {
+        uuid id PK
+        uuid source_word_id FK
+        uuid target_word_id FK
+        uuid relation_type_id FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    examples {
+        uuid id PK
+        jsonb formula_tokens "tagged token array (word_id | special | literal)"
+        text english
+        text tokipona
+        text ithkuil
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    word_examples {
+        uuid id PK
+        uuid word_id FK
+        uuid example_id FK
+        text highlight "e.g. case.nominative.agent"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    phonemes {
+        uuid id PK
+        enum_phoneme_position position
+        text character
+        text_array stroke_segments "replaces 00-display.psv, regex-checked"
+        uuid complement_phoneme_id FK,UK "NOT NULL; self-ref=fixed point"
+        enum_sound_feature_array sound_features "array of enum_sound_feature"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    pages {
+        uuid id PK
+        text slug UK
+        text title
+        text body_md "replaces site-content/pages/*.md"
+        int sort_order
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    enum_category_type {
+        enum function
+        enum content
+    }
+
+    enum_syllable_shape {
+        enum V
+        enum CV
+        enum VN
+        enum CVN
+    }
+
+    enum_phoneme_position {
+        enum onset
+        enum vowel
+        enum coda
+    }
+
+    enum_sound_feature {
+        enum fuzzy
+        enum soft
+        enum sharp
+        enum high
+        enum low
+        enum flow
+        enum inward
+        enum breath
+        enum sym
+    }
+
+    enum_spelling_rule {
+        enum none
+        enum x_transform
+        enum complement
+    }
+
+    categories ||--o{ words : "contains"
+    categories ||--o{ groups : "contains"
+    words ||--o{ word_groups : "belongs to"
+    groups ||--o{ word_groups : "contains"
+    words ||--o{ word_relations : "source"
+    words ||--o{ word_relations : "target"
+    relation_types ||--o{ word_relations : "classifies"
+    words ||--o{ word_examples : "illustrated by"
+    examples ||--o{ word_examples : "illustrates"
+    phonemes ||--|| phonemes : "complements"

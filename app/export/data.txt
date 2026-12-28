@@ -1,0 +1,1041 @@
+# zirkekpemim data export
+
+================================================================================
+## stats
+================================================================================
+total_words: 318
+
+### by category type
+type|words
+function|124
+content|194
+
+### by category
+category|type|words
+case|function|26
+valency|function|6
+tense-aspect|function|7
+modality|function|9
+evidential|function|7
+mood|function|8
+reference|function|10
+quantity|function|12
+connector|function|11
+degree|function|9
+derivation|function|11
+domain|function|8
+natural-world|content|17
+biology|content|41
+motion|content|27
+artifact|content|25
+sense|content|26
+mind|content|12
+society|content|8
+form|content|38
+
+================================================================================
+## table: phonemes
+================================================================================
+position|character|stroke_segments|complement|sound_features
+onset|b|00.10-02.11|p|soft,low
+onset|c|00.02-00.10|j|sharp,high
+onset|d|00.02-02.11|t|low
+onset|f|00.10-00.11|v|sharp,flow,breath
+onset|g|02.11-02.12|k|low
+onset|h|00.11-02.12|h|flow,breath
+onset|j|00.02-00.10-02.11|c|high
+onset|k|02.12|g|sharp
+onset|l|00.11|r|soft,flow
+onset|m|00.02-00.10-02.12|n|soft,low,inward
+onset|n|00.02-02.12|m|soft,inward
+onset|p|00.10|b|sharp,breath
+onset|r|02.11|l|flow
+onset|s|00.02-00.11|z|sharp,flow,high,breath
+onset|t|00.02|d|sharp,high
+onset|v|00.10-00.11-02.11|f|soft,flow
+onset|w|00.10-02.12|w|soft,flow,low
+onset|x|00.02-00.11-00.10|x|
+onset|y|00.11-02.11|y|soft,high
+onset|z|00.02-00.11-02.11|s|flow
+vowel|a|01.11-10.11-12.11-21.11|a|low
+vowel|e|01.11-10.11-21.11|o|high
+vowel|i|01.11-10.11-12.11|u|high
+vowel|o|01.11-12.11-21.11|e|low
+vowel|u|10.11-12.11-21.11|i|low
+coda|b|20.10-22.11|p|soft,low
+coda|c|20.22-20.10|j|sharp,high
+coda|d|20.22-22.11|t|low
+coda|f|20.10-20.11|v|sharp,flow,breath
+coda|g|22.11-22.12|k|low
+coda|h|20.11-22.12|h|flow,breath
+coda|j|20.22-20.10-22.11|c|high
+coda|k|22.12|g|sharp
+coda|l|20.11|r|soft,flow
+coda|m|20.22-20.10-22.12|n|soft,low,inward
+coda|n|20.22-22.12|m|soft,inward
+coda|p|20.10|b|sharp,breath
+coda|r|22.11|l|flow
+coda|s|20.22-20.11|z|sharp,flow,high,breath
+coda|t|20.22|d|sharp,high
+coda|v|20.10-20.11-22.11|f|soft,flow
+coda|w|20.10-22.12|w|soft,flow,low
+coda|x|20.22-20.11-20.10|x|
+coda|y|20.11-22.11|y|soft,high
+coda|z|20.22-20.11-22.11|s|flow
+
+================================================================================
+## table: categories
+================================================================================
+slug|name|type|shape|sort_order|description
+case|case|function|VN|1|case, semantic roles (word-final VC on nouns)
+valency|valency|function|VN|2|verb transitivity, voice (word-final VC on verbs)
+tense-aspect|tense-aspect|function|CV|3|temporal flow, tense, internal event structure (verb/clause suffix)
+modality|modality|function|CV|4|desire, ability, obligation, necessity (verb/clause suffix)
+evidential|evidential|function|CV|5|information source (verb/clause suffix)
+mood|mood|function|CV|6|speech acts, questions, commands, interactionals (clause/standalone)
+reference|reference|function|CV|7|pronouns, demonstratives, discourse pointers
+quantity|quantity|function|CV|8|numerals (base-6) and grammatical quantifiers
+connector|connector|function|CV|9|word-building linkers and possessive infixes (2-place: X-op-Y)
+degree|degree|function|CV|10|scale, grading, and polarity postfixes (1-place: X-op)
+derivation|derivation|function|CV|11|phase, configuration, participant, and framing postfixes (1-place: X-op)
+domain|domain|function|CV|12|the 8 ontological domain-shifting postfixes (1-place: X-op)
+natural-world|natural-world|content|CVN|13|physical world, materials, elements, weather
+biology|biology|content|CVN|14|living organisms, anatomy, bodily functions
+motion|motion|content|CVN|15|motion, mechanics, physical forces, actions
+artifact|artifact|content|CVN|16|artifacts, tools, technology, built spaces
+sense|sense|content|CVN|17|perception, sensory qualities, textures, evaluation
+mind|mind|content|CVN|18|cognition, emotion, volition, internal states
+society|society|content|CVN|19|society, kinship, culture, communication, art
+form|form|content|CVN|20|space, geometry, time, quantity, abstract relations
+
+### markdown: categories.expanded_md
+--- [category: case] ---
+word-final vc suffixes attached to nominal stems (`noun-op`) to declare their semantic or pragmatic role in the clause. because lexical roots have no inherent part of speech, closing a stem with a `c1.01` suffix is what turns it into a noun phrase and anchors it to the predicate.
+
+the 26 cases divide into six functional groups:
+
+- core arguments (fluid-s alignment): nominative (`:word[nominative case]{id="ac5f7bb3-4d56-55b1-ad4d-1073d25dfb29"}`) for volitional agents and comparees, accusative (`:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}`) for patients, themes, non-volitional stative or process subjects, and standards of comparison, experiencer (`:word[experiencer case]{id="d26c08a4-5d83-5749-8fad-738f47e47131"}`) for conscious perceivers and mental or sensory state holders, recipient (`:word[recipient case]{id="9c672140-eabf-543d-a2fd-e3819dcb379c"}`), beneficiary (`:word[beneficiary case]{id="cec7e794-9af5-54fe-b86c-3ff92d4d3d83"}`), and topic (`:word[topic case]{id="6ad2f309-eebf-5f8b-9145-ec3c1b94749c"}`).
+- space, time, and path: locative (`:word[locative case]{id="e0389a5f-248b-5474-9079-7791c5e29b58"}`), ablative (`:word[ablative case]{id="2c3f7cad-9025-52b9-ba87-99c0483f0fdc"}`), allative (`:word[allative case]{id="fcc06d9e-d7e1-5887-aeb3-819f1ab98bb7"}`), extent (`:word[extent case]{id="b07bbd8c-f53c-5f66-a105-19e39d7d99e0"}`), and perlative (`:word[perlative case]{id="722bb072-486b-5e80-b075-7cadcc3475e0"}`).
+- manner, means, accompaniment, and resource: manner and similative (`:word[manner case]{id="d8307498-d388-576a-8855-b97e3f662141"}`), instrumental (`:word[instrumental case]{id="6bc72f46-f5b7-57b9-b748-794a5d858ac7"}`) for reusable tools, comitative (`:word[comitative case]{id="fb13ed87-f68c-540b-a883-cff9236da7cd"}`), abessive and exclusory (`:word[abessive case]{id="4bcfa034-ed4c-5dca-baee-13f4c18d9af4"}`), and consumptive (`:word[consumptive case]{id="546adef8-caa8-5ba4-b039-11d9b2c6b56d"}`) for depletable resources spent or traded away.
+- reason and contingency quartet: causal (`:word[causal case]{id="1425458b-c575-53af-9a34-9e635b74ca73"}`), purposive (`:word[purposive case]{id="72887c7b-81b4-51fd-adaa-bb57e7148a5b"}`), conditional (`:word[conditional case]{id="30fba48e-f47d-5ca9-a133-9fd3d52004c9"}`), and concessive (`:word[concessive case]{id="51c40e09-0ec5-58ca-97a4-0a887257b949"}`). these pair directly with discourse pointers (`c1.07`) to replace nested subclauses.
+- relational and framing roles: essive (`:word[essive case]{id="0fd2286b-9807-5c0a-a902-cbffea0643ae"}`), perspective (`:word[perspective case]{id="4b355768-f6b4-56d2-bd6b-5bf0f20980b3"}`), and substitutive (`:word[substitutive case]{id="21fa1e18-cfa2-5b3e-a005-69d99716c4f8"}`).
+- discourse and speaker stance: vocative (`:word[vocative case]{id="0a8e3c90-7299-522e-b70c-589105be4abb"}`), affective (`:word[affective case]{id="c37053f7-8356-55ac-bcf0-738648207183"}`) for the speaker's emotional attitude, and assessive (`:word[assessive case]{id="1ab4e85c-19e4-5fc7-b509-8f8bff3e6501"}`) for the speaker's evaluative judgment.
+
+--- [category: valency] ---
+word-final vc suffixes attached to predicate stems (`verb-op`) to turn any stem into a clause verb and specify how many core arguments it takes and how action flows between them.
+
+rather than relying on a standalone copula, `c1.02` distinguishes intransitive processes (`:word[intransitive process]{id="a4e89650-71be-5162-b08c-9dbd23f74fd7"}`), intransitive states or classifications (`:word[intransitive state]{id="e3053c99-d6ae-5d0e-acf8-2e5ec9d0a901"}`), transitive or causative actions on an accusative object (`:word[transitive]{id="950429c8-83bd-518c-b8e1-01f8694b3f18"}`), and comparative predicates (`:word[comparative]{id="c344eda6-6c4c-57c9-8fdb-79a41cc69df5"}`), which pair an `:word[nominative case]{id="ac5f7bb3-4d56-55b1-ad4d-1073d25dfb29"}` comparee against an `:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}` standard using a `c1.10` degree marker on the parameter stem. reflexive (`:word[reflexive]{id="6932a360-8b17-5711-b7e3-e3b0cdced7c0"}`) and reciprocal (`:word[reciprocal]{id="8b63dd14-df8d-5d07-8206-0a3a7109efb4"}`) voices handle self-directed and mutual actions.
+
+--- [category: tense-aspect] ---
+optional cv suffixes (`verb-op`, or stem-internal for compositional participles) that locate an event in time and describe its internal temporal shape.
+
+the category combines two complementary temporal axes:
+
+- tense (rank 1): past (`:word[past tense]{id="c35c8d82-a4b2-5c6b-8c0e-d4a9383dbb61"}`), present (`:word[present tense]{id="b5da1066-bb4e-57dc-b45d-089af2b28c80"}`), and future (`:word[future tense]{id="5ae1311c-cbcc-5f2a-93d0-be69eaee17f8"}`), anchoring the event relative to reference or speech time.
+- aspect (rank 2): perfective (`:word[perfective aspect]{id="507425c5-f0f3-59a9-8968-c19148cd555e"}`) for bounded wholes, imperfective (`:word[imperfective aspect]{id="be2cad82-db66-5e02-a2b1-c58ef536bc6d"}`) for open-ended situations, progressive (`:word[progressive aspect]{id="fa18bd80-270e-5c94-ae23-2efd2d382770"}`) for actions actively underway at reference time, and habitual (`:word[habitual aspect]{id="f6a862d2-dbcb-5382-942c-fe364f658c74"}`) for regular routines.
+
+unmarked clauses leave tense and aspect open to context.
+
+--- [category: modality] ---
+optional cv suffixes (`verb-op`, or stem-internal for compositional participles) expressing volition, capability, obligation, possibility, or hypothetical framing toward an event.
+
+the nine modalities span three semantic domains:
+
+- volition and dynamic capability: desire (`:word[desire modality]{id="916e2045-8082-543f-805c-ffe58cc3be81"}`) and ability (`:word[ability modality]{id="75ed0612-f3ca-5765-a240-5c3f23f41beb"}`).
+- deontic force: necessity (`:word[necessity modality]{id="6353b1e2-3ac0-5f99-a458-42ccfb760e03"}`), social or moral obligation (`:word[obligation modality]{id="c579c1d6-57e6-52ca-b00e-e1178311a0d5"}`), advisability (`:word[advisability modality]{id="4e24092c-94d6-5cc2-a989-cf92e9be58de"}`), and permission (`:word[permission modality]{id="8faf6412-9beb-5b51-aa7c-6841d5c9c6ec"}`).
+- epistemic and irrealis framing: prediction (`:word[prediction modality]{id="fa32797c-4011-5e13-8f70-536921778889"}`), possibility (`:word[possibility modality]{id="be7e9dc7-9e67-51d0-a48b-07609ecad74c"}`), and hypothetical or counterfactual (`:word[hypothetical modality]{id="a0387b29-ef1b-5194-a0b8-44a650b3b07d"}`).
+
+--- [category: evidential] ---
+optional cv suffixes (`verb-op`) declaring how the speaker knows the information asserted in the clause. unmarked clauses omit source specification.
+
+the seven evidentials divide epistemic territory into three branches:
+
+- firsthand knowledge: direct sensory observation (`:word[direct evidential]{id="196c2ebe-13c9-5fd5-bca1-f7a9a2ddaecf"}`) in the present or recent past, older or fallible personal memory (`:word[memory evidential]{id="f83264b0-b20b-5397-b00b-cbbd6ef0f3f9"}`), and experiential or lived-through internal knowledge (`:word[experiential evidential]{id="360247cd-ff55-5f7f-bd6d-cd50abc20568"}`).
+- indirect knowledge: inference from observable clues (`:word[inferential evidential]{id="56f80a89-2e39-5e3a-8464-8bf7f363271a"}`) and tacit intuition or felt sense (`:word[intuitive evidential]{id="320529bc-f162-547c-92d1-993d49ff2102"}`).
+- secondhand knowledge: informal spoken report or hearsay (`:word[reportative evidential]{id="09bdf654-4370-535f-ba98-7d95bf5b2011"}`) and trusted expertise, reputable sources, or established common knowledge (`:word[authoritative evidential]{id="7025ad42-372c-5bfd-9fd8-fcd7554f6a72"}`).
+
+evidentials strictly encode information source; emotional reaction and evaluative skepticism are kept orthogonal in `c1.01` (`:word[affective case]{id="c37053f7-8356-55ac-bcf0-738648207183"}` affective and `:word[assessive case]{id="1ab4e85c-19e4-5fc7-b509-8f8bff3e6501"}` assessive).
+
+--- [category: mood] ---
+cv markers that govern the illocutionary force of a clause or manage live conversational turn-taking. declarative statements are unmarked.
+
+the eight elements split into two syntactic behaviors:
+
+- clause-attaching speech acts: imperative and hortative (`:word[imperative mood]{id="9485e355-6c06-555a-a07b-b9fb5989833d"}`), prohibitive (`:word[prohibitive mood]{id="db70e476-62a6-5ec7-b4ce-e9d43c0c0ba1"}`), polar yes/no question (`:word[polar question]{id="cc21d97a-fc21-515b-bff3-4e589212ba9a"}`), and content question (`:word[content question]{id="de9f5bef-200f-517c-a060-7353525d5d19"}`, pairing with the interrogative pronoun `:word[interrogative pronoun]{id="d8132d31-3402-57ac-ab61-8e2b040ebbf8"}` in `c1.07`).
+- standalone conversational interactionals: affirmative (`:word[affirmative]{id="71a267b9-f75b-5918-89eb-1c6dc1aeb266"}`), negative (`:word[negative]{id="1f094664-bc7e-5a43-8f52-4d0e340e4566"}`), social greeting or closing (`:word[greeting]{id="37923c1a-88c0-5390-8311-296d0812b1d5"}`), and compliant acceptance (`:word[compliant]{id="e39a76e6-7b68-54d2-93ef-ef32071e5cb2"}`).
+
+--- [category: reference] ---
+cv nominal stems that track participants, anchor deixis, form questions, and link flat paratactic clauses without subclause nesting. because they function as nominal stems, they take `c1.01` case suffixes directly.
+
+the ten reference words cover four functions:
+
+- personal pronouns: clusivity-marking first person exclusive (`:word[1p exclusive]{id="d7adbb2d-022d-5a20-9530-b81803c69b8b"}`) and inclusive (`:word[1p inclusive]{id="8fb0cfb2-401c-57fb-b2a6-3620e09c432d"}`), second person (`:word[2p pronoun]{id="5c8a39e2-1b50-5ae9-9131-6e474c5aa737"}`), and proximate (`:word[3p proximate]{id="a7b7f864-3af4-56f3-a3c3-25e60a7b979e"}`) vs. obviate (`:word[3p obviate]{id="6368bead-bd9a-5144-8b40-8f11edfcf017"}`) third-person tracking.
+- variable and generic pronouns: interrogative (`:word[interrogative pronoun]{id="d8132d31-3402-57ac-ab61-8e2b040ebbf8"}`) and indefinite (`:word[indefinite pronoun]{id="21b10ca2-1939-5276-ae53-c7f1389bdfa6"}`).
+- deixis: a compositional demonstrative base (`:word[demonstrative]{id="b4c6a41e-2f64-59aa-bfc9-8ca3125758b4"}`) that combines with lexical roots for proximal, distal, person-anchored, or multi-dimensional pointing.
+- discourse pointers: anaphoric (`:word[anaphoric pointer]{id="d45a5f51-47ed-54c2-910a-3add3294734e"}`) and cataphoric (`:word[cataphoric pointer]{id="4e39d713-e81d-5174-a2fe-e3bbb8e652ce"}`), which point to adjacent clauses and take `c1.01` cases to express complex inter-clausal relations.
+
+--- [category: quantity] ---
+cv numerals, quantifiers, and set-focus postfixes used for exact counting, mathematical expression, and scoping over sets. bare nouns carry general, number-neutral reference; `c1.08` markers attach only when count or set scope is needed.
+
+the twelve elements cover three related systems:
+
+- base-6 (senary) numerals: digits zero through five (`:word[zero]{id="f417f281-5ec7-57af-8ff0-bf062f97b183"}`, `:word[one]{id="75281e84-209a-5767-8135-0e0a94e0fe88"}`, `:word[two]{id="b11e0c41-399c-55f7-ba53-8349d69bffbf"}`, `:word[three]{id="90979007-f201-5b14-b78c-07e3e26a7285"}`, `:word[four]{id="ae5f203d-545b-5591-b9fd-904c15685499"}`, `:word[five]{id="dd442140-a533-579f-84fb-d5aae4ff6528"}`) and the positional base-6 multiplier operator (`:word[base six]{id="27bee5ac-84f2-59ee-aa9c-f0d649a8229c"}`, representing `*6^`).
+- set quantifiers: existential (`:word[existential quantifier]{id="d9981e3e-2262-591f-a978-5839369b2373"}`), universal (`:word[universal quantifier]{id="ee15a8c3-88a3-5f2b-be5a-c5b60861e461"}`), and distributive (`:word[distributive quantifier]{id="b081d30f-d65f-540a-b9ef-37b75447c28a"}`).
+- scalar and set focus: exclusive focus (`:word[exclusive quantifier]{id="ff854d75-d05a-556f-b16b-d7004a3e1125"}`, restricting to a sole referent) and additive focus (`g08.12`, adding a referent to an existing set or expectation).
+
+--- [category: connector] ---
+binary cv infixes (`x-op-y`) placed between two stems to define how the right-hand stem (`y`) modifies, coordinates with, blends into, or possesses the left-hand head (`x`).
+
+the eleven connectors divide into two groups:
+
+- general compounding and coordination: the compound head-modifier divider (`:word[compound divider]{id="2b7df4b7-5383-5201-8ed9-0e29ea0133b4"}`), symmetric coordination (`:word[and]{id="75ce594c-6735-562b-af42-653084e4a17c"}`), symmetric concept blending (`:word[concept blend]{id="62e6ed0a-26d7-59db-8155-1259992f4395"}`), and the tail-specified general connector (`:word[grammar mark]{id="cee9a667-aee3-549b-b225-e7f403b7ba90"}`), whose exact relation is defined by a single lexical root immediately following it (such as boolean logical connectives).
+- possessive infixes: alienable ownership (`:word[alienable possession]{id="d0a19e0e-9e6e-5596-9072-531ffbf3696e"}`), inalienable body-part, kinship, or inherent relation (`:word[inalienable possession]{id="fe6963b4-99e6-54fd-b61e-4dbefdfc8fba"}`), transient holding or use (`:word[transient possession]{id="7d6c351a-810b-5e15-854d-2e6098bc6b78"}`), social or contextual association (`:word[associative possession]{id="f331066d-47bd-5042-b427-c18a5e34e821"}`), abstract trait or state (`:word[abstract possession]{id="4ac1aa23-6a0c-5833-a4b8-92716bc822e3"}`), productive authorship (`:word[authorship possession]{id="b0c2e1fa-1711-514b-b699-2d8c829aee01"}`), and depictive or topic possession (`:word[depictive possession]{id="fe500088-5fab-5195-be24-e59e93c768aa"}`).
+
+--- [category: degree] ---
+unary cv postfixes (`x-op`) attached inside stems to grade scalar dimensions or apply polarity and negation.
+
+the nine elements form two symmetric subsystems:
+
+- scalar grading: high (`:word[high degree]{id="dd43e401-77b2-5dd9-9b3b-b42786df66fd"}`), moderate (`:word[moderate degree]{id="b13a8935-0ebf-536f-86dd-7cea25781d61"}`), low (`:word[low degree]{id="61ebc707-384e-5eba-83aa-0903c99e4025"}`), zero or privative absence (`:word[absence]{id="5459a1d3-9abd-5eb7-bbbd-6bccd46e6822"}`), excessive threshold (`:word[excessive degree]{id="57153aaa-efac-574d-88cc-a6f37b31c145"}`), and insufficient threshold (`:word[insufficient degree]{id="db225c86-d1b6-56d0-a0c2-8f2003edc281"}`). this lets neutral dimension roots express poles symmetrically without lexical markedness, and powers comparative clauses when paired with `:word[comparative]{id="c344eda6-6c4c-57c9-8fdb-79a41cc69df5"}` (`c1.02`).
+- polarity and negation: polar reversal or opposite (`:word[opposite]{id="7f1066d7-b776-59e3-bcc3-97d6aa8717d9"}`), neutral logical negation (`:word[negation]{id="d519a0df-f1fa-5961-8d91-2cecd239392a"}`), and alterity or other-than negation (`:word[other than]{id="c9fe203e-dab7-5e4c-9865-b9b4a0a12951"}`).
+
+--- [category: derivation] ---
+unary cv postfixes (`x-op`) attached inside stems to shift an entity's phase, configuration, participant focus, or metalinguistic framing.
+
+the ten elements cover four derivational operations:
+
+- phase and outcome: completive goal-reached outcome (`:word[completive]{id="8648f36b-3202-5122-bf12-7e0f0d614e33"}`), inceptive beginning or nascent stage (`:word[inceptive]{id="03b75936-fb03-568f-842f-9c77d896354d"}`), and terminative ending or residual stage (`:word[terminative]{id="52838ed1-75bc-5cad-b9ba-e90c82fc711b"}`).
+- configuration: proximal portion or slice of a whole (`:word[portion]{id="a6275d2b-2a31-51d1-bdd2-7258d651b6b5"}`) and coalescent collective or unified group (`:word[coalescent]{id="ccdff185-68a2-5898-aeda-b905b489c25f"}`).
+- participant conversion: converting a process stem to refer to its patient or target (`:word[process target]{id="6d55ff45-320b-5e4b-ac3a-5300e3ddb21e"}`) or its domain-neutral agent or doer (`:word[process agent]{id="68a85ba8-5e17-55d4-8426-bedc60553283"}`).
+- framing and essence: proper name or loanword marker (`:word[name marker]{id="e3451ca9-a74b-5848-9ed2-6649f9fe1a3f"}`), representative essence for fictional, imagined, or depicted entities (`:word[representative]{id="cc219d4f-626c-5fa7-b7f3-c5ba9fc69566"}`), and explicit within-domain figurative metaphor (`:word[metaphor]{id="1ce33915-56e0-53f5-96a2-02e9560378bf"}`).
+
+--- [category: domain] ---
+the eight unary cv postfixes (`x-op`) that shift a lexical stem out of its default home domain and into one of the eight ontological domains (`c2.01–c2.08`).
+
+each suffix maps one-to-one onto a lexical domain: natural-world (`:word[natural-world domain]{id="af072054-7aa1-5fe9-9b7e-69df516c087a"}` -> `c2.01`), biology (`:word[biology domain]{id="12178cfa-ab18-5fbb-96aa-1fc8717d6915"}` -> `c2.02`), motion (`:word[motion domain]{id="59f9ccff-1b41-5c2b-aedf-2e24fb98f003"}` -> `c2.03`), artifact (`:word[artifact domain]{id="66f15166-d357-539c-8bf9-eec47d55c833"}` -> `c2.04`), sense (`:word[sense domain]{id="3af120a7-ad70-5973-9d28-3e266a911504"}` -> `c2.05`), mind (`:word[mind domain]{id="b0b46c8b-22cd-53a4-be2b-9b07f485d7f6"}` -> `c2.06`), society (`:word[society domain]{id="44cedc49-37b1-5182-b726-6b68f15cf861"}` -> `c2.07`), and form (`:word[form domain]{id="0ab585df-4795-595a-a4a2-a85e577d3a72"}` -> `c2.08`). attaching a domain postfix projects a root's core image-schema into a new conceptual realm, acting as a systematic metaphor and derivation engine. domain postfixes are omitted when a root is used in its default domain.
+
+--- [category: natural-world] ---
+lexical roots for the non-living physical world, raw materials, substances, chemical elements, states of matter, geological terrain, celestial bodies, and weather phenomena (for example: stone, water, fire, air, metal, clay, rain, wind, star). targeted by the matter domain postfix `:word[natural-world domain]{id="af072054-7aa1-5fe9-9b7e-69df516c087a"}` (`g12.01`).
+
+--- [category: biology] ---
+lexical roots for living organisms, flora, fauna, fungi, anatomy, organic tissues, life stages, health, and involuntary or homeostatic bodily functions (for example: plant, animal, seed, skin, bone, heart, eat, sleep, grow, death). targeted by the biology domain postfix `:word[biology domain]{id="12178cfa-ab18-5fbb-96aa-1fc8717d6915"}` (`g12.02`).
+
+--- [category: motion] ---
+lexical roots for kinetic actions, locomotion, posture, mechanical forces, physical interactions, transformations, and the transfer of objects through space (for example: move, arrive, stay, push, cut, break, hold, give, take, open, finish). targeted by the motion domain postfix `:word[motion domain]{id="59f9ccff-1b41-5c2b-aedf-2e24fb98f003"}` (`g12.03`).
+
+--- [category: artifact] ---
+lexical roots for human-made objects, tools, vessels, clothing, shelter, built environments, prepared foods, media, currency, and technology (for example: tool, container, house, table, cloth, page, cord, bread, medicine, money). targeted by the artifact domain postfix `:word[artifact domain]{id="66f15166-d357-539c-8bf9-eec47d55c833"}` (`g12.04`).
+
+--- [category: sense] ---
+lexical roots for sensory perception, physical qualities, colors, luminance, sound, taste, smell, tactile textures, thermal states, and aesthetic or functional evaluations (for example: see, hear, sound, color, cold, sweet, clean, strong, good, bad). targeted by the sense domain postfix `:word[sense domain]{id="3af120a7-ad70-5973-9d28-3e266a911504"}` (`g12.05`).
+
+--- [category: mind] ---
+lexical roots for cognition, emotion, mood, volition, memory, attention, imagination, beliefs, and internal psychological states (for example: feel, know, control, love, fear, play, sacred, think, decide, dream). targeted by the mind domain postfix `:word[mind domain]{id="b0b46c8b-22cd-53a4-be2b-9b07f485d7f6"}` (`g12.06`).
+
+--- [category: society] ---
+lexical roots for people, social roles, kinship, community, culture, communication, language, writing, art, custom, cooperation, conflict, and exchange (for example: person, parent, group, speak, name, symbol, custom, trade). targeted by the society domain postfix `:word[society domain]{id="44cedc49-37b1-5182-b726-6b68f15cf861"}` (`g12.07`).
+
+--- [category: form] ---
+lexical roots for space, geometry, dimensions, relative position, boundaries, time, cycles, quantity, order, systems, patterns, and abstract relations (for example: size, time, center, front, back, edge, top, bottom, round, block, same, different, number). targeted by the form domain postfix `:word[form domain]{id="0ab585df-4795-595a-a4a2-a85e577d3a72"}` (`g12.08`).
+
+
+================================================================================
+## table: groups
+================================================================================
+category|slug|name|sort_order|description
+case|core-arguments|core arguments|1|Fluid-S core clause roles.
+case|space-and-time|space & time|2|Spatiotemporal cases and anchors.
+case|reason-quartet|reason quartet|3|Causal, purposive, conditional, and concessive linkers.
+biology|plants|plants|4|Flora and edible plant parts.
+biology|animals|animals|5|Living fauna across habitats.
+biology|body-parts|body parts|6|Anatomy and organs.
+motion|locomotion|locomotion|7|Ways of moving through space.
+motion|forces|forces|8|Push, pull, attraction, and expansion.
+sense|colors|colors|9|Chromatic hues and shades.
+sense|perception|perception|10|Senses and sensory verbs.
+
+================================================================================
+## table: words
+================================================================================
+category|spelling|definition|origins|derivation|sound_tags|sort_order
+case|es|nominative case; volitional agent; actor; comparee|3.1: ob|||1
+case|om|accusative case; patient; theme; transferred or perceived object; non-volitional stative/process subject; standard of comparison ('than')|3.1: um|||2
+case|et|experiencer case; conscious perceiver; feeler; mental; emotional; or sensory state holder||||3
+case|os|recipient case; dative; receiver of transfer or communication|3.1: ip|||4
+case|on|beneficiary case; for the benefit of; beneficiary|3.1: es|||5
+case|ok|topic case; about; regarding; concerning; subject matter of discourse; thought; or media|3.1: as|||6
+case|in|locative case; at; in; on; during; static location in space or time|3.1: un|||7
+case|ac|ablative case; from; origin; source; since; starting point in space; time; or state|3.1: on|||8
+case|an|allative case; to; toward; destination; until; into; endpoint in space; time; state; or exchange gain|3.1: ec|||9
+case|ik|extent case; over; for the span of; spatial extent or temporal duration|3.1: oc|||10
+case|ut|perlative case; along; through; via; path or route traversed|3.1: ig|||11
+case|us|manner case; -ly; in the way of; how an action is performed; like; resembling (similative)|3.1: ad|||12
+case|ur|instrumental case; using; by means of; with; reusable tool or instrument|3.1: en|||13
+case|is|comitative case; accompanying; together with; companion; co-participant|3.1: in|||14
+case|un|abessive case; without; lacking; absent; except for; excluding (exclusory)|3.1: om|||15
+case|af|consumptive case; consuming; expending; on; in exchange for; depletable resource used up; spent; or traded away||||16
+case|ot|causal case; because of; caused by; therefore; realized cause or reason|3.1: an|||17
+case|ob|purposive case; for the goal of; in order to; intended future motive or goal|3.1: ap|||18
+case|av|conditional case; given; in the event of; if; hypothetical condition||||19
+case|ib|concessive case; despite; in spite of; although; however; obstacle overcome||||20
+case|oc|essive case; as; in the capacity of; role or status held||||21
+case|ov|perspective case; according to; from the viewpoint of; as for; frame of reference or lens||||22
+case|og|substitutive case; instead of; rather than; in place of; replaced entity or event||||23
+case|as|vocative case; direct addressee|3.1: al|||24
+case|uv|affective case; speaker's emotional attitude or feeling toward clause|3.1: ug|||25
+case|ic|assessive case; speaker's evaluation; judgment; or assessment of clause|3.1: iv|||26
+valency|uc|intransitive process; marks intransitive process verb (SV)|3.1: vo|||1
+valency|id|intransitive state; marks intransitive state predicate (SV)|3.1: vo|||2
+valency|at|transitive; action on object (AVO); marks causative or transitive action on accusative object|3.1: do|||3
+valency|ak|comparative; compares comparee (-es) to standard (-om); marks comparative predicate (e.g. [size]-la-ak = is bigger than)||||4
+valency|ul|reflexive; acts on self; subject acts upon itself|3.1: hi|||5
+valency|uk|reciprocal; acts on each other; subjects act mutually upon one another|3.1: ji|||6
+tense-aspect|gu|past tense; before reference or speech time|3.1: ki|||1
+tense-aspect|nu|present tense; at reference or speech time|3.1: ra|||2
+tense-aspect|ye|future tense; after reference or speech time|3.1: fa|||3
+tense-aspect|fu|perfective aspect; completed whole; action viewed as a bounded or completed unit|3.1: va|||4
+tense-aspect|wu|imperfective aspect; ongoing; open-ended; action lacking a defined endpoint|3.1: mu|||5
+tense-aspect|ma|progressive aspect; actively in progress; action occurring right at reference time|3.1: pe|||6
+tense-aspect|je|habitual aspect; regular routine; custom; action occurring regularly or habitually|3.1: za|||7
+modality|fe|desire modality; want to; wish; hope; volitional or optative desire|3.1: fo|||1
+modality|di|ability modality; can; able to; capability or skill|3.1: yu|||2
+modality|wo|necessity modality; must; need to; essential requirement|3.1: fi|||3
+modality|bo|obligation modality; ought to; supposed to; social or moral expectation or duty|3.1: zi|||4
+modality|se|advisability modality; should; beneficial to; recommended or wise course|3.1: yo|||5
+modality|da|permission modality; may; allowed to; social or deontic permission|3.1: ri|||6
+modality|li|prediction modality; will; expected or predicted occurrence|3.1: na|||7
+modality|ni|possibility modality; might; may; possible; epistemic possibility|3.1: su|||8
+modality|na|hypothetical modality; suppose; would; counterfactual or hypothetical verb frame|3.1: ja|||9
+evidential|ta|direct evidential; witnessed; known via clear firsthand sensory observation (present or recent past)|3.1: ze|||1
+evidential|ha|memory evidential; remembered; recalled; known from older or less vivid personal memory|3.1: ho|||2
+evidential|su|experiential evidential; lived; felt internally; known through active personal participation or internal bodily/emotional experience||||3
+evidential|ci|inferential evidential; inferred; known by deducing from observable clues; evidence; or results|3.1: cu|||4
+evidential|sa|intuitive evidential; hunch; felt sense; known via intuition or tacit pattern recognition|3.1: ke|||5
+evidential|jo|reportative evidential; hearsay; told; known via others' speech or informal reports|3.1: ta|||6
+evidential|yo|authoritative evidential; established; known from trusted expertise; reputable sources; or established common knowledge|3.1: sa|||7
+mood|zi|imperative mood; command; request; let's; directs listener to act|3.1: me|||1
+mood|du|prohibitive mood; negative imperative; don't; directs listener not to act|3.1: bi|||2
+mood|le|polar question; yes/no question; asks for confirmation or tentative request|3.1: ca|||3
+mood|zo|content question; asks for information; pairs with interrogative pronoun wa (g07.06)|3.1: zu|||4
+mood|ji|affirmative; yes; agreed; true; affirmative answer or interactional|3.1: si / re|||5
+mood|pu|negative; no; disagreed; negative answer or interactional|3.1: ko / mi|||6
+mood|ki|greeting; hello; goodbye; social opening or closing|3.1: po|||7
+mood|to|compliant; okay; will do; gladly; accepts a request or command|3.1: ge|||8
+reference|mi|1p exclusive; 1st person exclusive pronoun (i; me; we excl.); speaker(s) excluding addressee|3.1: fu|||1
+reference|ze|1p inclusive; 1st person inclusive pronoun (we; us incl.); speaker(s) including addressee|3.1: yi|||2
+reference|yu|2p pronoun; 2nd person pronoun (you); addressee(s)|3.1: li|||3
+reference|ke|3p proximate; 3rd person proximate pronoun (he; she; they; it); 3rd person closest to speaker's point of view or default (in contrast with obviate)|3.1: so, bu|||4
+reference|mo|3p obviate; 3rd person obviate pronoun; secondary or further-removed third-person participant||||5
+reference|wa|interrogative pronoun; what; who; which; question variable|3.1: ka|||6
+reference|va|indefinite pronoun; one; someone; people; generic person|3.1: co|||7
+reference|lo|demonstrative; this; that; composes with lexical words for speaker-anchored (proximal/distal); person-anchored; or multi-dimensional demonstratives|3.1: wi|||8
+reference|ju|anaphoric pointer; that prior statement or referent; points back to preceding sentence or clause||||9
+reference|mu|cataphoric pointer; this next statement or referent; points forward to following sentence or clause||||10
+quantity|pa|zero; number 0|3.0: pa|||1
+quantity|we|one; number 1|3.0: we|||2
+quantity|tu|two; number 2|3.0: tu|||3
+quantity|gi|three; number 3|3.0: gi|||4
+quantity|so|four; number 4|3.0: so|||5
+quantity|lu|five; number 5|3.0: lu|||6
+quantity|fi|base six; number operator base *6^|3.0: ha|||7
+quantity|cu|existential quantifier; some; certain; non-specific subset|3.1: di|||8
+quantity|ce|universal quantifier; all; every; each; entirety of set|3.1: we|||9
+quantity|ru|distributive quantifier; per; apiece; for each; distributes across items|3.1: ha|||10
+quantity|ca|exclusive quantifier; only; just; solely; restricts to sole referent|3.1: lu|||11
+quantity|za|additive focus; also; too; even; adds referent to an existing set or scalar expectation (counterpart to g08.11)||||12
+connector|pi|compound divider; pi divider of general compound; links head (left) to modifier group (right); 2-place infix|3.1: mo|||1
+connector|ge|and; general coordinate insertion between two subjects or terms||||2
+connector|ve|concept blend; merges two semantic clouds symmetrically; 2-place infix|3.1: zo|||3
+connector|bi|grammar mark; marks a grammatical word that has its nature defined by the root word immediately following it; used with logical connectives||||4
+connector|ri|alienable possession; head (left) is owned or acquired by right; 2-place infix|3.1: gu|||5
+connector|hu|inalienable possession; head (left) is body part; kin; or inherent part of right; 2-place infix|3.1: fe|||6
+connector|po|transient possession; head (left) is currently held or used by right; 2-place infix|3.1: pa|||7
+connector|vi|associative possession; head (left) is socially or contextually affiliated with right; 2-place infix|3.1: hu|||8
+connector|hi|abstract possession; head (left) is abstract trait; thought; or state of right; 2-place infix|3.1: tu|||9
+connector|ba|authorship possession; productive possession; head (left) is created or authored by right||||10
+connector|he|depictive possession; topic possession; head (left) is a depiction of right; or right is the topic of left (e.g. [story]-he-[the noble peasant])||||11
+degree|la|high degree; very; more; augment; high pole on scales (or 'more' with comparative valency g02.04)|3.1: jo|||1
+degree|ja|moderate degree; medium; average; equal; middle point on scales (or 'as/equal' with comparative valency g02.04)|3.1: tav|||2
+degree|ti|low degree; little; less; diminish; low pole on scales (or 'less' with comparative valency g02.04)|3.1: vi|||3
+degree|wi|absence; -less; without; zero degree; privative state (e.g. joyless; moistureless)|3.1: se|||4
+degree|go|excessive degree; too much; over-; beyond desirable or functional threshold|3.1: zev|||5
+degree|co|insufficient degree; too little; under-; lacking; below desirable or functional threshold (counterpart to g10.05)||||6
+degree|si|opposite; inverse; un-; counter-; anti-; polar reversal (e.g. unhappy; unsatisfactory)|3.1: je|||7
+degree|te|negation; not; non-; logical negation (e.g. not happy)|3.1: ma|||8
+degree|ho|other than; alterity negation; non-x (e.g. human -> non-human; self -> other)||||9
+derivation|do|completive; completive version; goal-reached outcome (e.g. search -> find)||||1
+derivation|vu|inceptive; inceptive extension; beginning or nascent stage (e.g. fire -> spark)||||2
+derivation|de|terminative; terminative extension; ending or residual stage (e.g. fire -> embers)||||3
+derivation|bu|portion; proximal extension; part or slice of a whole (e.g. loaf of bread -> slice of bread)||||4
+derivation|yi|coalescent; coalescent affiliation; unified collective or group (e.g. tree -> forest)||||5
+derivation|vo|process target; participant conversion to target or patient of process (e.g. love -> beloved)||||6
+derivation|be|process agent; participant conversion to agent or doer of process (e.g. love -> lover)||||7
+derivation|ya|name marker; proper name marker; marks preceding stem as a proper name or loanword|3.1: ti|||8
+derivation|ra|representative; representative essence; imagined; fictional; or depicted entity or event (e.g. died-ra = died onstage or in a game; monster-ra = imagined or dream monster)||||9
+derivation|ko|metaphor; explicit figurative or metaphorical usage (e.g. died-ko = exhausted or humiliated; monster-ko = horrible person 'you monster')||||10
+derivation|ne|clause head; marks the main head of the clause. used with linked clauses. the head of the framed clause takes on a role in the main clause.||||11
+domain|zu|natural-world domain; shifts stem to c2.01 (substance; natural phenomenon; raw material); 1-place postfix|3.0: mo|||1
+domain|no|biology domain; shifts stem to c2.02 (living organism; body part; organic process); 1-place postfix|3.0: gi|||2
+domain|re|motion domain; shifts stem to c2.03 (kinetic action; physical force; mechanical movement); 1-place postfix||||3
+domain|ro|artifact domain; shifts stem to c2.04 (human-made tool; vessel; shelter; technology); 1-place postfix|3.0: ta|||4
+domain|ku|sense domain; shifts stem to c2.05 (sensory quality; texture; perceptible state); 1-place postfix|3.0: na|||5
+domain|me|mind domain; shifts stem to c2.06 (cognition; emotion; volition; internal state); 1-place postfix|3.0: bi|||6
+domain|ga|society domain; shifts stem to c2.07 (person/role; social relationship; cultural practice); 1-place postfix|3.0: lu|||7
+domain|pe|form domain; shifts stem to c2.08 (spatial/temporal relation; geometry; abstract system); 1-place postfix|3.0: re|||8
+natural-world|roc|thing; phenomenon; object; matter; substance|tp: ijo; 3.0: lus||fuzzy,soft|1
+natural-world|nom|water; liquid; fluid; wet substance; beverage|tp: telo; 3.0: fip||fuzzy,flow,soft|2
+natural-world|wur|rock; stone; metal; hard mineral; solid object|tp: kiwen; 3.0: pep||fuzzy,sharp,low|3
+natural-world|mon|clay; dough; paste; powder; semi-solid; clinging form|tp: ko; 3.0: ned||fuzzy,soft,low|4
+natural-world|nuv|air; wind; gas; atmosphere; invisible agent; spirit|tp: kon; 3.0: lun/gol||fuzzy,breath,flow|5
+natural-world|yiv|fire; heat source; chemical reaction; cooking element|tp: seli; 3.0: rag/pan||fuzzy,breath,high|6
+natural-world|sam|earth; land; soil; ground; world; territory; outdoors|tp: ma; 3.0: gad||fuzzy,low,soft|7
+natural-world|yaf|sun; light; brightness; glow; radiance; light source|tp: suno; 3.0: lab/dal||fuzzy,high,flow|8
+natural-world|wat|bump; hill; mountain; protuberance; nose; button|tp: nena; 3.0: meg||fuzzy,inward,low|9
+natural-world|ruv|hole; pit; cave; doorway; window; orifice; loop|tp: lupa; 3.0: fuv||fuzzy,flow,low|10
+natural-world|yok|grain; cereal; bread; pasta; rice; staple food|tp: pan; 3.0: yav||fuzzy,soft,inward|11
+natural-world|ler|medicine; cure; remedy; medical treatment; balm|tp: misikeke (ku); 3.0: mis||fuzzy,soft,flow|12
+natural-world|til|star|||high|13
+natural-world|rep|moon|||high,soft|14
+natural-world|rek|lightning spark|||high,sharp|15
+natural-world||sand||||16
+natural-world||mountain||||17
+biology|zil|body; physical form; torso; organism; physical state|tp: sijelo; 3.0: yel||fuzzy,soft|1
+biology|nev|plant; vegetation; herb; grass; leaf; foliage|tp: kasi; 3.0: mal||fuzzy,soft,flow|2
+biology|not|tree|||soft|3
+biology|dan|flower|||soft|4
+biology|vic|bush||||5
+biology|cut|grass|||soft|6
+biology|yun|fruit; vegetable; edible plant part; berry; nut|tp: kili; 3.0: fid||fuzzy,soft|7
+biology|mag|fungus; mushroom; mold; lichen; spore-bearer|tp: soko (ku); 3.0: sok||fuzzy,soft,low|8
+biology|won|land animal; mammal; beast; fuzzy creature|tp: soweli; 3.0: wel||fuzzy,soft,flow|9
+biology|fen|bird; flying creature; winged animal|tp: waso; 3.0: wao||fuzzy,high,breath|10
+biology|wad|reptile; amphibian; scaly or creeping animal|tp: akesi; 3.0: tav||fuzzy,sharp,low|11
+biology|yom|fish; marine animal; aquatic creature|tp: kala; 3.0: ked||fuzzy,flow,soft|12
+biology|jar|bug; insect; ant; spider; small arthropod|tp: pipi; 3.0: mum||fuzzy,high,sharp|13
+biology|sor|head; skull; upper extremity; leading part|tp: lawa; 3.0: yob||fuzzy,low|14
+biology|gum|mouth; lips; oral cavity; jaw; beak|tp: uta; 3.0: uta||fuzzy,inward,low|15
+biology|yal|hand; arm; tactile organ; forelimb; branch-limb|tp: luka; 3.0: uka||fuzzy,soft|16
+biology|bam|foot; leg; organ of locomotion; lower limb|tp: noka; 3.0: ven||fuzzy,low|17
+biology|yuv|internal organ; stomach; belly; viscera; womb|tp: insa; 3.0: mem||fuzzy,inward,soft|18
+biology|von|heartbeating; heart; pulse organ; core vitality|tp: pilin; 3.0: gin||fuzzy,inward,soft|19
+biology|bel|skin; bark; peel; shell; hide; outer membrane|tp: selo; 3.0: bun/lin||fuzzy,flow,soft|20
+biology|nos|eat; drink; consume; swallow; ingest; nourishment|tp: moku; 3.0: neg/yod||fuzzy,inward,soft|21
+biology|lib|sleep; rest; slumber; dormant state|tp: lape; 3.0: den/pid||fuzzy,soft,breath|22
+biology|yam|sex; sexual or intimate bodily union; mate|tp: unpa; 3.0: upa||fuzzy,soft|23
+biology|lan|dead; dying; death; lifeless; fatal|tp: moli; 3.0: wul||fuzzy,low,soft|24
+biology|yul|female; woman; feminine; maternal|tp: meli; 3.0: mel||fuzzy,soft|25
+biology|nuf|male; man; masculine; paternal|tp: mije; 3.0: men||fuzzy,soft|26
+biology|meb|non-binary; transgender; gender-diverse; queer|tp: tonsi (ku); 3.0: ton||fuzzy,soft|27
+biology|tiv|wing fin||||28
+biology|hul|tail rudder||||29
+biology|tok|tooth|||sharp|30
+biology|gap|claw|||sharp|31
+biology|jes|flesh|||soft|32
+biology|beg|shell||||33
+biology|jeg|antenna||||34
+biology|wud|bone||||35
+biology|ver|heartbeating|||flow|36
+biology|for|breathing|||soft,flow|37
+biology|bon|digesting metabolize|||soft|38
+biology||dog||||39
+biology||cat||||40
+biology||horse||||41
+motion|ral|move; motion; travel; go; shift; kinetic displacement|tp: tawa; 3.0: pim||fuzzy,flow|1
+motion|lur|arrive; come; become; emerge; happen; summon|tp: kama; 3.0: mog||fuzzy,flow|2
+motion|mol|stay; wait; endure; remain; keep; protect; conserve|tp: awen; 3.0: wog||fuzzy,soft,inward|3
+motion|yic|do; act; work; make; build; construct; labor|tp: pali; 3.0: fam||fuzzy,sharp|4
+motion|wif|give; send; emit; release; put; provide; transfer|tp: pana; 3.0: fap||fuzzy,breath,flow|5
+motion|nob|have; hold; carry; contain; grasp; retain|tp: jo; 3.0: tus||fuzzy,inward,soft|6
+motion|sum|take; seize; grab; capture; catch; appropriate|tp: lanpan (ku); 3.0: lan||fuzzy,sharp,high|7
+motion|sir|hunt; forage; search for; pursue; gather|tp: alasa; 3.0: kog||fuzzy,flow,sharp|8
+motion|rab|split; cut; slice; divide; sever; chop; piece|tp: kipisi (ku); 3.0: isi||fuzzy,sharp,high|9
+motion|mac|break; damage; shatter; botch; harm; disrupt|tp: pakala; 3.0: fis||fuzzy,sharp|10
+motion|hiv|fight; battle; struggle; compete; collide; challenge|tp: utala; 3.0: gal||fuzzy,sharp|11
+motion|zem|open; begin; start; turn on; initiate; unlock|tp: open; 3.0: pes||fuzzy,sharp,breath|12
+motion|lun|finish; end; close; complete; stop; extinguish|tp: pini; 3.0: gon||fuzzy,low,inward|13
+motion|bub|crawl|||low|14
+motion|vuf|walk||||15
+motion|zas|run||||16
+motion|ris|fly swim|||high|17
+motion|mid|float|||soft|18
+motion|kub|fall||||19
+motion|ful|flow circulate||||20
+motion|yof|blockage stuck||||21
+motion|min|attract||||22
+motion|fus|repel||||23
+motion||push compress||||24
+motion||pull stretch||||25
+motion||expand diffuse||||26
+motion||contract concentrate||||27
+artifact|tun|tool; implement; machine; device; apparatus|tp: ilo; 3.0: vus||fuzzy,sharp|1
+artifact|lad|container; vessel; bag; box; bowl; cup; drawer|tp: poki; 3.0: kos||fuzzy,inward,low|2
+artifact|wom|indoor space; room; house; building; shelter; chamber|tp: tomo; 3.0: pob||fuzzy,low,inward|3
+artifact|lom|flat surface; horizontal surface; table; bed; floor; platform; stage|tp: supa; 3.0: nav||fuzzy|4
+artifact|wir|cloth; fabric; clothing; textile; curtain; privacy layer|tp: len; 3.0: len||fuzzy,flow,soft|5
+artifact|yip|flat object; flat thin object; page; book; card; document; screen|tp: lipu; 3.0: seg||fuzzy,soft,high|6
+artifact|kal|cord; string; rope; thread; hair; wire; filament|tp: linja; 3.0: yul||fuzzy,flow,soft|7
+artifact|mud|rod; stick; branch; pole; shaft; long rigid object|tp: palisa; 3.0: nig||fuzzy,sharp|8
+artifact|kek|block; cube; square; brick; angular polyhedron; step|tp: leko (ku); 3.0: vav||fuzzy,sharp,sym|9
+artifact|nem|ball||||10
+artifact|lin|wheel||||11
+artifact|lut|money; currency; wealth; trade medium; resource store|tp: mani; 3.0: gan||fuzzy,low|12
+artifact|sip|arch|||high|13
+artifact|zet|machine||||14
+artifact|cor|ramp incline||||15
+artifact|zeb|step||||16
+artifact|bet|bridge||||17
+artifact|vap|pillar||||18
+artifact|pab|pipe||||19
+artifact||metal||||20
+artifact||faucet source||||21
+artifact||drain||||22
+artifact||basin tub||||23
+artifact||vehicle ship||||24
+artifact||ornament gem||||25
+sense|ran|see; look; watch; observe; examine; visual perception|tp: lukin; 3.0: som||fuzzy,high|1
+sense|wev|hear; listen; auditory perception; attend to sound|tp: kute; 3.0: tun||fuzzy,high,flow|2
+sense|lel|sound; noise; voice; resonance; acoustic vibration|tp: kalama; 3.0: sul||fuzzy,flow,breath|3
+sense|mul|color; hue; pigment; dye; chromatic quality|tp: kule; 3.0: non||fuzzy,flow|4
+sense|wil|white; pale; light-colored; bleached|tp: walo; 3.0: kap||fuzzy,soft,breath|5
+sense|tom|black; dark; unlit; shadow-colored|tp: pimeja; 3.0: kev||fuzzy,low,inward|6
+sense||grey||||7
+sense||brown||||8
+sense|nif|red; crimson; warm-hued; scarlet|tp: loje; 3.0: tes||fuzzy,sharp,high|9
+sense|den|yellow; amber; golden; sunlit-hued|tp: jelo; 3.0: gus||fuzzy,high,flow|10
+sense|nel|blue; cool-hued; azure|tp: laso; 3.0: fev/tos||fuzzy,flow,soft|11
+sense||green; viridian||||12
+sense||magenta; violet; purple||||13
+sense||cyan||||14
+sense|zed|taste||||15
+sense|mev|sweet; fragrant; pleasant-tasting; cute; gentle|tp: suwi; 3.0: pap/tip/hip||fuzzy,soft,high|16
+sense||salty||||17
+sense|mut|spice; seasoning; ornament; extra sensory zest|tp: namako (ku); 3.0: ako||fuzzy,sharp,flow|18
+sense|ras|disgusting; foul; toxic; rotting; unsanitary; filthy|tp: jaki; 3.0: wub||fuzzy,sharp,low|19
+sense|lig|new; fresh; young; novel; unspoiled|tp: sin; 3.0: sin/ful||fuzzy,high,sharp|20
+sense|yef|strange; unusual; eccentric; altered; intoxicated|tp: nasa; 3.0: yem||fuzzy,flow|21
+sense|lor|strong; powerful; intense; energetic; forceful|tp: wawa; 3.0: dun||fuzzy,low|22
+sense|ged|feel-touch|||soft|23
+sense|ket|warm||||24
+sense|tet|cold; cool; frigid; chilled; raw/uncooked|tp: lete; 3.0: rap/kun||fuzzy,sharp,high|25
+sense||harmony||||26
+mind|fum|feel; emotion; experience; intuition; internal state|tp: pilin; 3.0: tad||fuzzy,inward,soft|1
+mind|pom|know; understand; skill; wisdom; cognition; memory|tp: sona; 3.0: son||fuzzy,inward|2
+mind|wor|control; lead; guide; plan; regulate; govern; decide|tp: lawa; 3.0: lam||fuzzy,low|3
+mind|sun|love; affection; compassion; care; deep respect|tp: olin; 3.0: sen||fuzzy,soft,inward|4
+mind|zar|fear; terror; horror; dread; monster; alarm|tp: monsuta (ku); 3.0: bod/pav||fuzzy,sharp,low|5
+mind|mim|play; game; art; recreation; amusement; humor|tp: musi; 3.0: umi||fuzzy,soft,high|6
+mind|miv|sacred; awe-inspiring; transcendent; spiritual; lofty|tp: sewi; 3.0: ewi||fuzzy,breath,high|7
+mind|yag|bad; harmful; negative; defective; problematic|tp: ike; 3.0: rum||fuzzy,sharp|8
+mind|zom|good; positive; harmonious; beneficial; simple; valid|tp: pona; 3.0: hol/fud||fuzzy,soft,sym|9
+mind|wag|awesome; epic; marvelous; extraordinary; sublime|tp: epiku (ku); 3.0: tag||fuzzy,high|10
+mind|zag|think; ponder; reflect||||11
+mind||memory remember||||12
+society|wol|person; human; somebody; conscious agent|tp: jan; 3.0: yan||fuzzy,soft|1
+society|non|parent; ancestor; creator; caretaker; sustainer; origin|tp: mama; 3.0: leg||fuzzy,inward,sym|2
+society|mat|group; community; society; team; company; tribe|tp: kulupu; 3.0: kua||fuzzy,low,inward|3
+society|zir|communicate; speak; say; language; discourse|tp: toki; 3.0: tok||fuzzy,flow|4
+society|bim|name; word; term; title; lexical identifier|tp: nimi; 3.0: nim||fuzzy,inward|5
+society|wot|image; picture; symbol; mark; writing; representation|tp: sitelen; 3.0: mev||fuzzy,high|6
+society|fir|way; path; method; custom; doctrine; tradition; system|tp: nasin; 3.0: bed||fuzzy,flow|7
+society|ror|market; trade; exchange; shop; business transaction|tp: esun; 3.0: esu||fuzzy,flow|8
+form|tul|size; magnitude; scale; dimension; extent; bulk|tp: suli/lili; neutral scale root||fuzzy,low|1
+form|wak|time; duration; moment; period; occasion; tempo|tp: tenpo; 3.0: epo||fuzzy,flow|2
+form|rol|center; inside; interior; core; midst|tp: insa; 3.0: yin||fuzzy,inward|3
+form|ren|front; face; anterior; wall; foremost surface|tp: sinpin; 3.0: pin/vog||fuzzy,high|4
+form|wod|back; rear; behind; posterior|tp: monsi; 3.0: his||fuzzy,low|5
+form|vum|side; hip; edge; vicinity; adjacency; flank|tp: poka; 3.0: ben||fuzzy,soft|6
+form|wit|top; area above; summit; elevation; upper part|tp: sewi; 3.0: lub||fuzzy,high|7
+form|nag|bottom; area below; base; foundation; downward|tp: anpa; 3.0: yim/rid||fuzzy,low|8
+form|hum|round; circle; sphere; ball; wheel; cycle; loop|tp: sike; 3.0: big||fuzzy,flow,sym|9
+form|mem|same; similar; equal; parallel; peer; counterpart|tp: sama; 3.0: sam||fuzzy,sym|10
+form|hil|different; other; altered; distinct; change; variation|tp: ante; 3.0: yig||fuzzy,sharp|11
+form|tar|number; count; quantity; math; rank|tp: nanpa; 3.0: bis||fuzzy|12
+form|lub|logical and; logical and (conjunction: TT). both A and B. 2-place truth gate|3.1: no|||13
+form|kum|logical or; logical or (inclusive disjunction: TT; TF; FT). A; B; or both. 2-place truth gate|3.1: ya|||14
+form|zek|logical xor; logical xor (exclusive disjunction: TF; FT). either A or B; but not both. 2-place truth gate|3.1: vu|||15
+form|cub|logical equiv; logical equiv (biconditional equivalence: TT; FF). both A and B; or neither. 2-place truth gate||||16
+form|guc|logical nand; logical nand (alternative denial: TF; FT; FF). not both A and B (at most one). 2-place truth gate||||17
+form|sap|logical nor; logical nor (joint denial: FF). neither A nor B. 2-place truth gate||||18
+form|cer|logical imp; logical imp (material implication: TT; FT; FF). if A then B (not A without B). 2-place truth gate||||19
+form|gur|logical proj; logical proj (left projection: TT; TF). A regardless of whether B (A is true; B unconstrained). 2-place truth gate||||20
+form|lag|knot||||21
+form|wis|spiral||||22
+form|zic|twist||||23
+form|ber|bend||||24
+form|sen|order organized|||sym|25
+form|cod|chaos||||26
+form|ced|sequence||||27
+form|bem|level layer||||28
+form|sep|boundary||||29
+form|zel|random; chance; luck; probability||||30
+form||point dot||||31
+form|xes|agency; volitional actor concept|x-transform of es|||32
+form|xom|patienthood; undergoer concept|x-transform of om|||33
+form|gux|the past; bygone time|x-transform of gu|||34
+form|yex|the future; time ahead|x-transform of ye|||35
+form|lax|abundance; high degree concept|x-transform of la|||36
+form|tix|scarcity; low degree concept|x-transform of ti|||37
+form|six|opposition; inverse concept|x-transform of si|||38
+
+### markdown: words.expanded_md
+--- [word: es] ---
+volitional agent, actor, or comparee. marks the deliberate initiator of an action or the subject being evaluated in a comparison.
+
+- **agent**: activated with transitive (`:word[transitive]{id="950429c8-83bd-518c-b8e1-01f8694b3f18"}`) verbs. marks the volitional doer acting upon an accusative (`:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}`) object.
+- **actor**: activated with intransitive process (`:word[intransitive process]{id="a4e89650-71be-5162-b08c-9dbd23f74fd7"}`) verbs. marks a volitional performer of a self-contained action (e.g. walking, running). contrasts with accusative (`:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}`) for non-volitional processes and experiencer (`:word[experiencer case]{id="d26c08a4-5d83-5749-8fad-738f47e47131"}`) for involuntary sensations.
+- **comparee**: activated with comparative (`:word[comparative]{id="c344eda6-6c4c-57c9-8fdb-79a41cc69df5"}`) verbs. marks the entity being measured against the accusative (`:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}`) standard.
+
+--- [word: om] ---
+patient, theme, non-volitional intransitive subject, or standard of comparison. serves as the primary undergoer macro-role, with the verb determining the exact sub-meaning.
+
+- **patient**: activated with transitive (`:word[transitive]{id="950429c8-83bd-518c-b8e1-01f8694b3f18"}`) action or change verbs. marks an entity physically impacted, altered, created, or destroyed.
+- **theme.transferred**: activated with transfer, exchange, or communication verbs (e.g. give, send, buy, sell, trade). marks the item moved, conveyed, or targeted in the exchange, while the receiver takes recipient (`:word[recipient case]{id="9c672140-eabf-543d-a2fd-e3819dcb379c"}`).
+- **theme.stimulus**: activated with sensory, emotional, or cognitive verbs paired with an experiencer (`:word[experiencer case]{id="d26c08a4-5d83-5749-8fad-738f47e47131"}`). marks the object perceived, felt toward, or thought of.
+- **subject.stative**: activated with intransitive state (`:word[intransitive state]{id="e3053c99-d6ae-5d0e-acf8-2e5ec9d0a901"}`) verbs. marks the entity holding a quality, identity, or static condition.
+- **subject.process**: activated with intransitive process (`:word[intransitive process]{id="a4e89650-71be-5162-b08c-9dbd23f74fd7"}`) verbs when the subject lacks volition. marks an entity passively undergoing a process or motion (e.g. a river flowing, ice melting, a person falling).
+- **standard**: activated with comparative (`:word[comparative]{id="c344eda6-6c4c-57c9-8fdb-79a41cc69df5"}`) verbs. marks the benchmark ('than' object) against which the nominative (`:word[nominative case]{id="ac5f7bb3-4d56-55b1-ad4d-1073d25dfb29"}`) comparee is measured.
+- **clause.object**: activated when attached to a discourse pointer (`this-after` or `that-before`) with a speech, perception, or cognition verb. embeds the referenced clause as the direct object.
+
+--- [word: et] ---
+conscious perceiver, feeler, or mental and sensory state holder.
+
+- **perception**: activated with sensory verbs (e.g. see, hear, smell, feel) with an accusative (`:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}`) stimulus. marks involuntary or receptive perception, contrasting with nominative (`:word[nominative case]{id="ac5f7bb3-4d56-55b1-ad4d-1073d25dfb29"}`) for deliberate observation (e.g. looking at, listening to).
+- **emotion**: activated with emotional or cognitive verbs (e.g. fear, love, enjoy, remember). marks the conscious feeler or thinker.
+- **sensation**: activated with intransitive state (`:word[intransitive state]{id="e3053c99-d6ae-5d0e-acf8-2e5ec9d0a901"}`) or process (`:word[intransitive process]{id="a4e89650-71be-5162-b08c-9dbd23f74fd7"}`) verbs describing internal bodily or mental conditions (e.g. cold, tired, hungry). contrasts with accusative (`:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}`) to distinguish felt experience ('i am cold') from objective physical state ('the water is cold').
+
+--- [word: os] ---
+dative receiver of transfer or communication.
+
+- **transfer**: activated with physical transfer or transaction verbs (e.g. give, hand, send, sell). marks the animate or institutional party receiving the accusative (`:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}`) theme.
+- **communication**: activated with speech, signaling, or demonstration verbs (e.g. tell, ask, show). marks the addressee receiving the message or information.
+
+contrasts with allative (`:word[allative case]{id="fcc06d9e-d7e1-5887-aeb3-819f1ab98bb7"}`), which marks spatial endpoints or inanimate destinations rather than a receiving party.
+
+--- [word: on] ---
+marks a participant who benefits from the clause.
+
+- **benefit**: activated with any action or state verb. marks the entity for whose advantage, well-being, or sake the event occurs ('for the benefit of').
+- **proxy**: activated with volitional action verbs when an agent acts on someone else's behalf. contrasts with substitutive (`:word[substitutive case]{id="21fa1e18-cfa2-5b3e-a005-69d99716c4f8"}`), which emphasizes replacing someone rather than helping them.
+
+--- [word: ok] ---
+aboutness or subject matter ('about, regarding, concerning').
+
+- **discourse**: activated with communication, media, or documentation verbs and nouns (e.g. talk, read, write, story). marks the subject matter being discussed or depicted.
+- **cognition**: activated with mental verbs (e.g. think, wonder, worry, dream). marks the subject occupying the mind, especially when an accusative (`:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}`) object is already present or no direct object is taken.
+
+never used for physical containment (use locative `:word[locative case]{id="e0389a5f-248b-5474-9079-7791c5e29b58"}` or a compound) or transferred objects (use accusative `:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}`).
+
+--- [word: in] ---
+static location in space or time ('at, in, on, during').
+
+- **spatial**: activated with place, surface, or container nouns. marks static physical position without motion toward or away.
+- **temporal**: activated with time nouns (e.g. day, night, noon, winter). marks the point or window in time when the event occurs.
+- **discourse.concurrent**: activated when attached to a discourse pointer (`that-before`). links two clauses as simultaneous ('meanwhile, at that same time').
+
+--- [word: ac] ---
+starting point in space, time, or state ('from, origin, source, since').
+
+- **spatial.origin**: activated with motion or transfer verbs with place nouns. marks the point of departure or physical source.
+- **temporal.start**: activated with time nouns. marks the starting boundary in time ('since, starting from').
+- **state.origin**: activated with change or transformation verbs. marks the initial state or material from which something transforms.
+- **discourse.sequence**: activated when attached to a discourse pointer (`that-before`). links two clauses sequentially ('after that, and then, since then').
+
+--- [word: an] ---
+endpoint in space, time, state, or exchange ('to, toward, destination, until, into').
+
+- **spatial.destination**: activated with motion or placement verbs with place nouns. marks the physical target or arrival point.
+- **spatial.direction**: activated with orientation or aimed verbs (e.g. face, shout, swing). marks direction without implying physical arrival or impact.
+- **temporal.end**: activated with time nouns. marks the ending boundary in time ('until, up to').
+- **state.result**: activated with change or transformation verbs (e.g. melt, freeze, turn). marks the resulting state or form ('into').
+- **exchange.gain**: activated with outgoing exchange verbs (e.g. sell, give, convert) where the accusative (`:word[accusative case]{id="f9905304-747b-54fd-9be4-998c378d7fa9"}`) is the item parted with. marks the money, item, or value gained in return ('sold for five coins').
+- **discourse.endpoint**: activated when attached to a discourse pointer (`that-before`). means 'until then, up to that point'.
+
+--- [word: ik] ---
+spatial extent or temporal duration ('over, across, for the span of').
+
+- **spatial**: activated with distance, length, or area nouns. marks the physical span covered by an action or state (e.g. walking five kilometers).
+- **temporal**: activated with duration nouns (e.g. hours, years, a moment). marks how long an action or state continues.
+
+contrasts with locative (`:word[locative case]{id="e0389a5f-248b-5474-9079-7791c5e29b58"}`), which locates an event at a point or frame rather than measuring its span.
+
+--- [word: ut] ---
+path, route, or conduit traversed ('along, through, via').
+
+- **spatial.path**: activated with motion verbs with path, opening, or medium nouns (e.g. road, forest, tunnel, air). marks the route or medium moved through.
+- **channel**: activated with communication or transfer verbs with conduit nouns (e.g. mail, radio, messenger). marks the channel through which something is sent.
+
+--- [word: us] ---
+how an action is performed, including similative resemblance ('-ly, in the way of, like, resembling').
+
+- **quality**: activated with quality, state, or abstract action nouns. modifies how the verb is carried out (e.g. quickly, gently, carefully).
+- **similative**: activated with concrete entity, creature, or role nouns (e.g. deer, child, doctor). expresses analogy or likeness ('like a deer, in the manner of a doctor').
+
+contrasts with essive (`:word[essive case]{id="0fd2286b-9807-5c0a-a902-cbffea0643ae"}`), which marks actual held status rather than mere resemblance.
+
+--- [word: ur] ---
+reusable instrument, tool, or means ('using, by means of, with').
+
+- **tool**: activated with action verbs with concrete object nouns. marks a physical implement or device that is used without being consumed by the action.
+- **means**: activated with action verbs with abstract method, skill, or language nouns. marks a non-depletable technique or medium.
+
+contrasts with consumptive (`:word[consumptive case]{id="546adef8-caa8-5ba4-b039-11d9b2c6b56d"}`), which marks depletable fuel, ingredients, or resources used up during the action.
+
+--- [word: is] ---
+companion or co-participant ('accompanying, together with').
+
+- **companion**: activated with animate nouns. marks someone participating alongside another argument in the clause.
+- **accompaniment**: activated with inanimate nouns. marks an item carried, worn, or present alongside without serving as a tool (e.g. arriving with a bag, tea with milk).
+
+--- [word: un] ---
+absence, lack, or exclusion ('without, lacking, except for, excluding').
+
+- **absence**: activated with any verb and a missing participant, tool, or feature ('without a map, lacking salt').
+- **exclusory**: activated in clauses containing universal or group quantifiers (e.g. all, everyone, every day). marks the member excluded from the set ('except for sam, excluding sunday').
+
+--- [word: af] ---
+depletable resource used up, spent, or traded away ('consuming, expending, on, in exchange for'). strictly one-way; always marks what is surrendered or depleted.
+
+- **fuel**: activated with machine, process, or biological verbs. marks power or fuel burned to run the action ('runs on gas, runs on three hours of sleep').
+- **material**: activated with crafting, cooking, or building verbs. marks raw ingredients or single-use supplies consumed into the result ('baked bread using flour, painted using two cans').
+- **expenditure**: activated with effortful verbs with time, energy, or life nouns. marks finite personal or collective resources spent ('wrote it spending two hours, won at the cost of ten lives').
+- **trade.away**: activated with incoming or symmetric exchange verbs (e.g. buy, take, rent, trade). marks the price or item surrendered in exchange ('bought bread for five coins', 'traded a coat for a hat'). contrasts with allative (`:word[allative case]{id="fcc06d9e-d7e1-5887-aeb3-819f1ab98bb7"}`), which marks the item gained when selling.
+- **sustenance**: activated with survival or feeding verbs. marks what an organism lives on ('survives on leaves').
+
+--- [word: ot] ---
+realized cause or reason ('because of, caused by, therefore'). reason quartet 1/4.
+
+- **cause**: activated with event, force, or state nouns. marks an actual, realized fact that brought about the clause.
+- **reciprocity**: activated with social or legal response verbs (e.g. thank, reward, fine, punish). marks the prior deed that prompted the response ('thanked her for her help').
+- **discourse.consequence**: activated when attached to a discourse pointer (`that-before`). links clauses by cause and effect ('because of that, therefore, so').
+
+--- [word: ob] ---
+intended future motive or goal ('for the goal of, in order to'). reason quartet 2/4.
+
+- **goal**: activated with volitional action verbs with target nouns. marks a desired, unrealized outcome motivating the action.
+- **discourse.purpose**: activated when attached to a discourse pointer (`that-before` or `this-after`). links clauses by intention ('for that purpose, in order to').
+
+contrasts with causal (`:word[causal case]{id="1425458b-c575-53af-9a34-9e635b74ca73"}`), which marks a realized cause rather than an unrealized future goal.
+
+--- [word: av] ---
+hypothetical or uncertain condition ('given, in the event of, if'). reason quartet 3/4.
+
+- **condition**: activated with event or state nouns. marks a hypothetical circumstance under which the clause holds ('in case of rain, given enough time').
+- **discourse.condition**: activated when attached to a discourse pointer (`that-before` or `this-after`). links clauses conditionally ('if that is the case, then, on condition that').
+
+--- [word: ib] ---
+obstacle overcome or contrast ('despite, in spite of, although, however'). reason quartet 4/4.
+
+- **obstacle**: activated with event, force, or state nouns. marks a real or hypothetical barrier that fails to block the clause ('despite the rain, in spite of fear').
+- **discourse.contrast**: activated when attached to a discourse pointer (`that-before`). links clauses by contrast ('however, but, despite that, nevertheless').
+
+--- [word: oc] ---
+role, status, or capacity held during the clause ('as, in the capacity of').
+
+- **capacity**: activated with profession, role, or function nouns. marks an actual status or office held while performing the action ('works as a doctor, spoke as a leader').
+- **stage**: activated with life-stage or temporary identity nouns. marks the phase or status during which the clause holds ('as a child, while a student').
+
+contrasts with manner (`:word[manner case]{id="d8307498-d388-576a-8855-b97e3f662141"}`), which only expresses resemblance rather than actual status.
+
+--- [word: ov] ---
+frame of reference, viewpoint, or lens ('according to, from the viewpoint of, as for').
+
+- **viewpoint**: activated with animate or experiencer nouns. marks the person whose subjective judgment, standard, or perception frames the clause ('to me, according to sam').
+- **domain**: activated with abstract category or dimension nouns (e.g. cost, law, ethics, weather). narrows the scope or criterion being evaluated ('in terms of cost, as for weather').
+
+--- [word: og] ---
+replaced entity or event ('instead of, rather than, in place of').
+
+- **replacement**: activated with any noun parallel to another participant in the clause. marks the entity bypassed or stood in for ('drank tea instead of coffee, went in place of alex').
+- **discourse.alternative**: activated when attached to a discourse pointer (`that-before`). links clauses as alternatives ('instead of that, rather than doing that').
+
+--- [word: as] ---
+direct addressee.
+
+- **address**: activated with animate nouns, names, or titles. directly calls out or identifies the listener. frames the clause from the outside.
+
+--- [word: uv] ---
+speaker's emotional attitude toward the clause.
+
+- **attitude**: activated with emotion or feeling nouns. expresses the speaker's personal emotional reaction to the entire event ('sadly, thankfully, to my surprise'), independent of any participant's feelings inside the clause. frames the clause from the outside.
+
+--- [word: ic] ---
+speaker's intellectual evaluation or judgment of the clause.
+
+- **evaluation**: activated with value, truth, or judgment nouns. expresses the speaker's appraisal of the entire event ('fortunately, strangely, rightly, obviously'). frames the clause from the outside.
+
+
+================================================================================
+## table: word_groups
+================================================================================
+word|group
+fen|animals
+jar|animals
+wad|animals
+won|animals
+yom|animals
+bam|body parts
+bel|body parts
+gum|body parts
+sor|body parts
+von|body parts
+yal|body parts
+yuv|body parts
+brown|colors
+cyan|colors
+den|colors
+green|colors
+grey|colors
+magenta|colors
+mul|colors
+nel|colors
+nif|colors
+tom|colors
+wil|colors
+es|core arguments
+et|core arguments
+ok|core arguments
+om|core arguments
+on|core arguments
+os|core arguments
+contract concentrate|forces
+expand diffuse|forces
+fus|forces
+min|forces
+pull stretch|forces
+push compress|forces
+bub|locomotion
+mid|locomotion
+ral|locomotion
+ris|locomotion
+vuf|locomotion
+zas|locomotion
+ged|perception
+lel|perception
+ran|perception
+wev|perception
+zed|perception
+cut|plants
+dan|plants
+nev|plants
+not|plants
+vic|plants
+yok|plants
+yun|plants
+av|reason quartet
+ib|reason quartet
+ob|reason quartet
+ot|reason quartet
+ac|space & time
+an|space & time
+ik|space & time
+in|space & time
+ut|space & time
+wak|space & time
+
+================================================================================
+## table: relation_types
+================================================================================
+slug|name|forward_label|reverse_label|is_symmetric|is_one_to_one|spelling_rule|description
+complement|Complement|complements|complements|true|true|complement|Complementary yin/yang pair
+part_whole|Part / Whole|is part of|contains|false|false|none|Meronym-to-holonym composition
+taxonomical|Taxonomical|is a type of|has subtype|false|false|none|Subtype-to-supertype hierarchy
+x_transform|X-Transform|x-derives to|x-derived from|false|true|x_transform|Grammar morpheme to x-derived CVN root
+
+================================================================================
+## table: word_relations
+================================================================================
+source|relation_type|target
+ac|complement|an
+nag|complement|wit
+pull stretch|complement|push compress
+ren|complement|wod
+un|complement|is
+vu|complement|de
+bam|part_whole|zil
+bel|part_whole|zil
+gum|part_whole|zil
+sor|part_whole|zil
+yal|part_whole|zil
+yun|part_whole|nev
+yuv|part_whole|zil
+bub|taxonomical|ral
+cut|taxonomical|nev
+dan|taxonomical|nev
+den|taxonomical|mul
+nel|taxonomical|mul
+nif|taxonomical|mul
+not|taxonomical|nev
+ris|taxonomical|ral
+tom|taxonomical|mul
+vic|taxonomical|nev
+vuf|taxonomical|ral
+wil|taxonomical|mul
+zas|taxonomical|ral
+es|x_transform|xes
+gu|x_transform|gux
+la|x_transform|lax
+om|x_transform|xom
+si|x_transform|six
+ti|x_transform|tix
+ye|x_transform|yex
+
+================================================================================
+## table: examples
+================================================================================
+key|zirkekpemim|english|tokipona|ithkuil
+e001||as a child, i lived near the sea.||
+e002||everyone came except sam.||
+e003||he signed the letter on her behalf.||
+e004||i am cold.||
+e005||i am thinking about the journey.||
+e006||i bought bread for five coins.||
+e007||i broke the cup.||
+e008||i cooked dinner for my sister.||
+e009||i cut the bread with a knife.||
+e010||i drank tea instead of coffee.||
+e011||i drink tea with milk.||
+e012||i fear the dark.||
+e013|MiEs WifGuAt YipOm WolZomViMiOs|i gave my friend the book.||
+e014||i have worked here since dawn.||
+e015||i looked at a bird.||
+e016||i read until midnight.||
+e017||i saw a bird.||
+e018||i slept for three hours.||
+e019||i sold the book for five coins.||
+e020||i thanked her for the help.||
+e021||i think this: it will rain.||
+e022||i traded a coat for a hat.||
+e023||i walked with my friend.||
+e024||i wrote the essay spending two hours.||
+e025||in case of rain, we stay inside.||
+e026||in terms of cost, it is cheap.||
+e027||it might rain. if so, we stay inside.||
+e028||it rained hard. however, we went out.||
+e029||it rained. therefore, we stayed inside.||
+e030||koalas survive on leaves.||
+e031||sadly, the train left.||
+e032||sam, come here.||
+e033||she baked bread using flour.||
+e034||she cooked. meanwhile, i cleaned.||
+e035||she ran like a deer.||
+e036||she ran quickly.||
+e037||she sent the message by mail.||
+e038||she shouted toward the valley.||
+e039||she told sam a story about the war.||
+e040||she walked from the house to the river.||
+e041||she works as a doctor.||
+e042||strangely, the door was open.||
+e043||the ice melted from a solid into water.||
+e044||the lamp runs on oil.||
+e045||the rain stopped. after that, we went outside.||
+e046||the river flows.||
+e047||the sun rose. until then, we waited.||
+e048||the tree is taller than the house.||
+e049||the water is cold.||
+e050||the water is in the cup.||
+e051||to me, it is cold.||
+e052||we could walk. instead of that, let us rest.||
+e053||we met at noon.||
+e054||we need food. for that purpose, we went out.||
+e055||we solved the problem using math.||
+e056||we stayed inside because of the rain.||
+e057||we traveled without a map.||
+e058||we walked for five kilometers.||
+e059||we walked through the forest.||
+e060||we went out despite the rain.||
+e061||we went out for food.||
+
+================================================================================
+## table: word_examples
+================================================================================
+word|example|highlight
+oc|e001|case.essive.stage
+un|e002|case.abessive.exclusory
+on|e003|case.beneficiary.proxy
+et|e004|case.experiencer.sensation
+ok|e005|case.topic.cognition
+af|e006|case.consumptive.trade.away
+om|e007|case.accusative.patient
+on|e008|case.beneficiary.benefit
+ur|e009|case.instrumental.tool
+og|e010|case.substitutive.replacement
+is|e011|case.comitative.accompaniment
+et|e012|case.experiencer.emotion
+es|e013|case.nominative.agent
+om|e013|case.accusative.theme.transferred
+os|e013|case.recipient.transfer
+ac|e014|case.ablative.temporal.start
+es|e015|case.nominative.agent
+om|e015|case.accusative.theme.stimulus
+an|e016|case.allative.temporal.end
+et|e017|case.experiencer.perception
+om|e017|case.accusative.theme.stimulus
+ik|e018|case.extent.temporal
+an|e019|case.allative.exchange.gain
+ot|e020|case.causal.reciprocity
+om|e021|case.accusative.clause.object
+af|e022|case.consumptive.trade.away
+es|e022|case.nominative.agent
+om|e022|case.accusative.theme.transferred
+is|e023|case.comitative.companion
+af|e024|case.consumptive.expenditure
+av|e025|case.conditional.condition
+ov|e026|case.perspective.domain
+av|e027|case.conditional.discourse.condition
+ib|e028|case.concessive.discourse.contrast
+ot|e029|case.causal.discourse.consequence
+af|e030|case.consumptive.sustenance
+uv|e031|case.affective.attitude
+as|e032|case.vocative.address
+af|e033|case.consumptive.material
+in|e034|case.locative.discourse.concurrent
+us|e035|case.manner.similative
+es|e036|case.nominative.actor
+us|e036|case.manner.quality
+ut|e037|case.perlative.channel
+an|e038|case.allative.spatial.direction
+ok|e039|case.topic.discourse
+os|e039|case.recipient.communication
+ac|e040|case.ablative.spatial.origin
+an|e040|case.allative.spatial.destination
+oc|e041|case.essive.capacity
+ic|e042|case.assessive.evaluation
+ac|e043|case.ablative.state.origin
+an|e043|case.allative.state.result
+af|e044|case.consumptive.fuel
+ac|e045|case.ablative.discourse.sequence
+om|e046|case.accusative.subject.process
+an|e047|case.allative.discourse.endpoint
+es|e048|case.nominative.comparee
+om|e048|case.accusative.standard
+om|e049|case.accusative.subject.stative
+in|e050|case.locative.spatial
+ov|e051|case.perspective.viewpoint
+og|e052|case.substitutive.discourse.alternative
+in|e053|case.locative.temporal
+ob|e054|case.purposive.discourse.purpose
+ur|e055|case.instrumental.means
+ot|e056|case.causal.cause
+un|e057|case.abessive.absence
+ik|e058|case.extent.spatial
+ut|e059|case.perlative.spatial.path
+ib|e060|case.concessive.obstacle
+ob|e061|case.purposive.goal
+
+================================================================================
+## table: pages
+================================================================================
+slug|title|sort_order
+about|about|1
+structural-overview|structural overview|2
+sounds-and-writing|sounds and writing|3
+
+### markdown: pages.body_md
+--- [page: about] ---
+todo
+
+--- [page: structural overview] ---
+todo
+
+--- [page: sounds and writing] ---
+todo
