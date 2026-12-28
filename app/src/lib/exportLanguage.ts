@@ -36,8 +36,12 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
   const relTypesById = new Map(snapshot.relation_types.map((rt) => [rt.id, rt]))
   const phonemesById = new Map(snapshot.phonemes.map((p) => [p.id, p]))
 
+  const typeRank: Record<string, number> = { function: 0, content: 1 }
   const sortedCats = [...snapshot.categories].sort(
-    (a, b) => a.sort_order - b.sort_order || a.slug.localeCompare(b.slug)
+    (a, b) =>
+      (typeRank[a.type] ?? 99) - (typeRank[b.type] ?? 99) ||
+      a.sort_order - b.sort_order ||
+      a.slug.localeCompare(b.slug)
   )
   const catOrder = new Map(sortedCats.map((c, i) => [c.id, i]))
 
@@ -120,7 +124,10 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
   out.push(sectionHeader('table: groups'))
   out.push('category|slug|name|sort_order|description')
   const sortedGroups = [...snapshot.groups].sort(
-    (a, b) => a.sort_order - b.sort_order || a.slug.localeCompare(b.slug)
+    (a, b) =>
+      (catOrder.get(a.category_id) ?? 999) - (catOrder.get(b.category_id) ?? 999) ||
+      a.sort_order - b.sort_order ||
+      a.slug.localeCompare(b.slug)
   )
   for (const g of sortedGroups) {
     const catName = categoriesById.get(g.category_id)?.name ?? ''
@@ -238,11 +245,11 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
   }
   out.push('')
 
-  // 8. Examples (sequential export key e001, e002, ... instead of UUID)
+  // 8. Examples (ordered by sort_order, sequential export key e001, e002, ...)
   out.push(sectionHeader('table: examples'))
-  out.push('key|zirkekpemim|english|tokipona|ithkuil')
+  out.push('key|zirkekpemim|english|tokipona|ithkuil|sort_order')
   const sortedExamples = [...snapshot.examples].sort(
-    (a, b) => a.english.localeCompare(b.english) || a.id.localeCompare(b.id)
+    (a, b) => a.sort_order - b.sort_order || a.english.localeCompare(b.english) || a.id.localeCompare(b.id)
   )
   const exampleKeyById = new Map<string, string>()
   sortedExamples.forEach((ex, idx) => {
@@ -257,6 +264,7 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
         escPsv(ex.english),
         escPsv(ex.tokipona),
         escPsv(ex.ithkuil),
+        String(ex.sort_order),
       ].join('|')
     )
   })
@@ -276,6 +284,23 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
     const w = wordsById.get(we.word_id)
     const exKey = exampleKeyById.get(we.example_id) ?? ''
     out.push([escPsv(wordLabel(w)), exKey, escPsv(we.highlight)].join('|'))
+  }
+  out.push('')
+
+  // 10. Example Groups
+  out.push(sectionHeader('table: example_groups'))
+  out.push('example|group')
+  const sortedEG = [...snapshot.example_groups].sort((a, b) => {
+    const ga = groupsById.get(a.group_id)?.name ?? ''
+    const gb = groupsById.get(b.group_id)?.name ?? ''
+    const ea = exampleKeyById.get(a.example_id) ?? ''
+    const eb = exampleKeyById.get(b.example_id) ?? ''
+    return ga.localeCompare(gb) || ea.localeCompare(eb)
+  })
+  for (const eg of sortedEG) {
+    const exKey = exampleKeyById.get(eg.example_id) ?? ''
+    const gName = groupsById.get(eg.group_id)?.name ?? ''
+    out.push([exKey, escPsv(gName)].join('|'))
   }
   out.push('')
 

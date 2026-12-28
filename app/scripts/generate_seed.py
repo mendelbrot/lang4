@@ -239,10 +239,12 @@ def main() -> None:
     word_md = load_md_defs(CONTENT_DIR / "definitions" / "words")
 
     lines.append("-- Categories")
-    for idx, row in enumerate(cat_rows, start=1):
+    per_type_order: Dict[str, int] = {}
+    for row in cat_rows:
         cid = cat_id_map[row["id"]]
         slug = slugify(row["name"])
         cat_type = "function" if row.get("type", "").strip().lower() == "grammar" else "content"
+        per_type_order[cat_type] = per_type_order.get(cat_type, 0) + 1
         desc = row.get("notes", "").strip()
         exp_raw = cat_md.get(row["id"], "")
         exp = convert_md_macros(exp_raw, word_id_map, word_label_map)
@@ -250,7 +252,7 @@ def main() -> None:
             "insert into public.categories (id, slug, name, type, shape, sort_order, description, expanded_md) values "
             f"({sql_str(cid)}, {sql_str(slug)}, {sql_str(row['name'])}, "
             f"{sql_str(cat_type)}::public.enum_category_type, "
-            f"{sql_str(row['shape'])}::public.enum_syllable_shape, {idx}, {sql_str(desc)}, {sql_str(exp)});"
+            f"{sql_str(row['shape'])}::public.enum_syllable_shape, {per_type_order[cat_type]}, {sql_str(desc)}, {sql_str(exp)});"
         )
     lines.append("")
 
@@ -401,7 +403,7 @@ def main() -> None:
     ex_id_map: Dict[str, str] = {r["id"]: stable_uuid("example", r["id"]) for r in ex_rows}
 
     lines.append("-- Examples")
-    for row in ex_rows:
+    for idx, row in enumerate(ex_rows, start=1):
         eid = ex_id_map[row["id"]]
         formula = row.get("formula", "").strip()
         tokens: List[Dict[str, str]] = []
@@ -427,10 +429,27 @@ def main() -> None:
                             tokens.append({"type": "literal", "text": part})
         tokens_json = json.dumps(tokens, separators=(",", ":"))
         lines.append(
-            "insert into public.examples (id, formula_tokens, english, tokipona, ithkuil) values "
+            "insert into public.examples (id, formula_tokens, english, tokipona, ithkuil, sort_order) values "
             f"({sql_str(eid)}, {sql_str(tokens_json)}::jsonb, {sql_str(row.get('english', ''))}, "
-            f"{sql_str(row.get('tokipona', ''))}, {sql_str(row.get('ithkuil', ''))});"
+            f"{sql_str(row.get('tokipona', ''))}, {sql_str(row.get('ithkuil', ''))}, {idx});"
         )
+    lines.append("")
+
+    # Starter Example-Group memberships
+    starter_ex_groups = [
+        ("core-arguments", ["e0001", "e0002", "e0003", "e0004", "e0005"]),
+        ("space-and-time", ["e0015", "e0016", "e0020", "e0028"]),
+        ("reason-quartet", ["e0037", "e0040", "e0042", "e0044"]),
+    ]
+    lines.append("-- Starter Example-Group Memberships")
+    for g_slug, ex_legacy_list in starter_ex_groups:
+        gid = stable_uuid("group", g_slug)
+        for ex_legacy in ex_legacy_list:
+            if ex_legacy in ex_id_map:
+                lines.append(
+                    "insert into public.example_groups (example_id, group_id) values "
+                    f"({sql_str(ex_id_map[ex_legacy])}, {sql_str(gid)}) on conflict do nothing;"
+                )
     lines.append("")
 
     lines.append("-- Word-Example Connections")

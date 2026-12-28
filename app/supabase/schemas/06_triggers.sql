@@ -30,6 +30,10 @@ create trigger trg_word_examples_updated_at
   before update on public.word_examples
   for each row execute function public.set_updated_at();
 
+create trigger trg_example_groups_updated_at
+  before update on public.example_groups
+  for each row execute function public.set_updated_at();
+
 create trigger trg_phonemes_updated_at
   before update on public.phonemes
   for each row execute function public.set_updated_at();

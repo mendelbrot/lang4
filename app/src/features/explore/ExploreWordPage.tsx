@@ -6,6 +6,7 @@ import { Glyph } from '../../components/Glyph'
 import { InteractiveGlyph } from '../../components/InteractiveGlyph'
 import { ScriptLine } from '../../components/ScriptLine'
 import { ExpandableMarkdown } from '../../components/ExpandableMarkdown'
+import { ExampleCard } from '../../components/ExampleCard'
 
 export function ExploreWordPage() {
   const { id } = useParams<{ id: string }>()
@@ -164,39 +165,13 @@ export function ExploreWordPage() {
           <section className="space-y-2.5">
             <h2 className="text-sm font-mono tracking-wider">examples</h2>
             <div className="pl-4 sm:pl-8 space-y-2.5">
-              {examples.map(({ example, highlights }) => {
-                const tokens = parseFormulaTokens(example.formula_tokens)
-                const romanized = renderRomanizedFormula(tokens, wordsById, categoriesById)
-                return (
-                  <div
-                    key={example.id}
-                    className="rounded-[6px] border border-fg overflow-hidden"
-                  >
-                    <div className="border-b border-fg px-3 py-2 whitespace-pre-wrap">
-                      {example.english}
-                    </div>
-                    <div className="border-b border-fg px-3 py-2 min-h-[48px] flex items-center">
-                      {tokens.length > 0 && (
-                        <ScriptLine
-                          tokens={tokens}
-                          glyphClassName="w-[34px] h-[34px]"
-                          interactive
-                        />
-                      )}
-                    </div>
-                    <div className="border-b border-fg px-3 py-2 font-mono text-sm whitespace-pre-wrap">
-                      {romanized}
-                    </div>
-                    {highlights.length > 0 && (
-                      <div className="px-3 py-2 text-xs font-mono space-y-0.5">
-                        {highlights.map((h) => (
-                          <div key={h}>{h}</div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
+              {examples.map(({ example, highlights }) => (
+                <ExampleCard
+                  key={example.id}
+                  example={example}
+                  highlights={highlights}
+                />
+              ))}
             </div>
           </section>
         )}

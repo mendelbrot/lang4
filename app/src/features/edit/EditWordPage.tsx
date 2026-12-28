@@ -11,8 +11,10 @@ import {
   getAvailableSpellings,
 } from '../../lib/spellingRules'
 import { applyPositionOrder, getInitialPosition } from '../../lib/sortOrder'
+import { parseFormulaTokens, type FormulaToken } from '../../lib/tokens'
 import { Glyph } from '../../components/Glyph'
-import { MarkdownRenderer } from '../../components/MarkdownRenderer'
+import { MarkdownEditor } from '../../components/MarkdownEditor'
+import { TokenFormulaEditor } from '../../components/TokenFormulaEditor'
 import { WordPickerModal } from '../../components/WordPickerModal'
 import type { Tables } from '../../lib/database.types'
 
@@ -43,38 +45,41 @@ export function EditWordPage() {
   const [spelling, setSpelling] = useState('')
   const [definitionsText, setDefinitionsText] = useState('')
   const [origins, setOrigins] = useState('')
+  const [derivationTokens, setDerivationTokens] = useState<FormulaToken[]>([])
   const [positionBeforeId, setPositionBeforeId] = useState<string>('end')
   const [expandedMd, setExpandedMd] = useState('')
   const [selectedGroupIds, setSelectedGroupIds] = useState<Set<string>>(new Set())
   const [candidates, setCandidates] = useState<string[]>([])
-  const [previewMd, setPreviewMd] = useState(false)
-  const [mdPickerOpen, setMdPickerOpen] = useState(false)
   const [relPickerOpen, setRelPickerOpen] = useState(false)
   const [newRelTypeId, setNewRelTypeId] = useState('')
   const [newRelDir, setNewRelDir] = useState<'forward' | 'reverse'>('forward')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const mdTextareaRef = useRef<HTMLTextAreaElement>(null)
+  const initializedForRef = useRef<string | null>(null)
 
   useEffect(() => {
+    const initKey = isNew ? 'new' : existing?.id ?? null
+    if (!initKey || initializedForRef.current === initKey) return
+
     if (existing) {
+      initializedForRef.current = existing.id
       setCategoryId(existing.category_id)
       setSpelling(existing.spelling ?? '')
       setDefinitionsText(existing.definition.join('\n'))
       setOrigins(existing.origins)
+      setDerivationTokens(parseFormulaTokens(existing.derivation))
       const siblings = wordsByCategoryId.get(existing.category_id) ?? []
       setPositionBeforeId(getInitialPosition(siblings, existing.id))
       setExpandedMd(existing.expanded_md)
       const gids = (groupsByWordId.get(existing.id) ?? []).map((g) => g.id)
       setSelectedGroupIds(new Set(gids))
-    } else if (isNew && snapshot) {
-      if (!categoryId && categories.length > 0) {
-        const defaultCat = categories.find((c) => c.type === 'content') ?? categories[0]
-        setCategoryId(defaultCat.id)
-      }
+    } else if (isNew && categories.length > 0) {
+      initializedForRef.current = 'new'
+      const defaultCat = categories.find((c) => c.type === 'content') ?? categories[0]
+      setCategoryId(defaultCat.id)
       setPositionBeforeId('end')
     }
-  }, [existing, isNew, snapshot, categories, categoryId, groupsByWordId, wordsByCategoryId])
+  }, [existing, isNew, categories, groupsByWordId, wordsByCategoryId])
 
   useEffect(() => {
     if (!newRelTypeId && relationTypes.length > 0) {
@@ -134,21 +139,6 @@ export function EditWordPage() {
     })
   }
 
-  function insertWordDirective(target: Tables<'words'>) {
-    const label = target.definition[0] || target.spelling || 'word'
-    const directive = `:word[${label}]{id="${target.id}"}`
-    const el = mdTextareaRef.current
-    if (el) {
-      const start = el.selectionStart ?? expandedMd.length
-      const end = el.selectionEnd ?? expandedMd.length
-      const next = expandedMd.slice(0, start) + directive + expandedMd.slice(end)
-      setExpandedMd(next)
-    } else {
-      setExpandedMd((prev) => (prev ? `${prev} ${directive}` : directive))
-    }
-    setMdPickerOpen(false)
-  }
-
   async function handleSave(e: React.FormEvent) {
     e.preventDefault()
     if (!categoryId) {
@@ -171,6 +161,7 @@ export function EditWordPage() {
       spelling: cleanSpelling,
       definition: defs,
       origins: origins.trim(),
+      derivation: derivationTokens.length > 0 ? derivationTokens : null,
       sort_order: existing?.sort_order ?? categorySiblings.length + 1,
       expanded_md: expandedMd,
     }
@@ -452,6 +443,16 @@ export function EditWordPage() {
           />
         </div>
 
+        {/* Derivation (optional compositional formula; empty = semantic prime) */}
+        <TokenFormulaEditor
+          label="derivation (optional; leave empty for semantic prime)"
+          tokens={derivationTokens}
+          onChange={setDerivationTokens}
+          allowSpecials={false}
+          allowLiteral={false}
+          emptyHint="semantic prime (no derivation)"
+        />
+
         {/* Groups (multi-membership toggles) */}
         {allGroups.length > 0 && (
           <section className="space-y-2">
@@ -479,45 +480,13 @@ export function EditWordPage() {
         )}
 
         {/* Expanded markdown */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <label className="block text-xs font-mono" htmlFor="w-md">
-              expanded markdown
-            </label>
-            <div className="flex items-center gap-2">
-              {!previewMd && (
-                <button
-                  type="button"
-                  onClick={() => setMdPickerOpen(true)}
-                  className="rounded-[6px] border border-fg px-2 py-0.5 text-xs font-mono cursor-pointer surface-hover"
-                >
-                  + insert word
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setPreviewMd((p) => !p)}
-                className="rounded-[6px] border border-fg px-2 py-0.5 text-xs font-mono cursor-pointer surface-hover"
-              >
-                {previewMd ? 'edit' : 'preview'}
-              </button>
-            </div>
-          </div>
-          {previewMd ? (
-            <div className="min-h-32 rounded-[6px] border border-fg p-3">
-              <MarkdownRenderer source={expandedMd} />
-            </div>
-          ) : (
-            <textarea
-              ref={mdTextareaRef}
-              id="w-md"
-              rows={7}
-              value={expandedMd}
-              onChange={(e) => setExpandedMd(e.target.value)}
-              className="w-full rounded-[6px] border border-fg bg-bg px-3 py-2 font-mono text-sm text-fg focus:outline-none"
-            />
-          )}
-        </div>
+        <MarkdownEditor
+          id="w-md"
+          label="expanded markdown"
+          value={expandedMd}
+          onChange={setExpandedMd}
+          rows={7}
+        />
 
         {/* Relations (available once word exists) */}
         {!isNew && existing && (
@@ -667,14 +636,6 @@ export function EditWordPage() {
           )}
         </div>
       </form>
-
-      {mdPickerOpen && (
-        <WordPickerModal
-          title="insert word reference"
-          onSelect={insertWordDirective}
-          onClose={() => setMdPickerOpen(false)}
-        />
-      )}
 
       {relPickerOpen && (
         <WordPickerModal

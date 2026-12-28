@@ -10,6 +10,7 @@ alter table public.relation_types enable row level security;
 alter table public.word_relations enable row level security;
 alter table public.examples enable row level security;
 alter table public.word_examples enable row level security;
+alter table public.example_groups enable row level security;
 alter table public.phonemes enable row level security;
 alter table public.pages enable row level security;
 
@@ -92,6 +93,16 @@ create policy "Owner update word_examples"
   on public.word_examples for update to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
 create policy "Owner delete word_examples"
   on public.word_examples for delete to authenticated using (auth.uid() is not null);
+
+-- example_groups
+create policy "Public read example_groups"
+  on public.example_groups for select to anon, authenticated using (true);
+create policy "Owner insert example_groups"
+  on public.example_groups for insert to authenticated with check (auth.uid() is not null);
+create policy "Owner update example_groups"
+  on public.example_groups for update to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
+create policy "Owner delete example_groups"
+  on public.example_groups for delete to authenticated using (auth.uid() is not null);
 
 -- phonemes
 create policy "Public read phonemes"

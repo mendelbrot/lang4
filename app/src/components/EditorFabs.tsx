@@ -8,7 +8,7 @@ export function EditorFabs() {
   const { isEditor } = useAuth()
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const { categoriesBySlug, groupsBySlug, wordsById } = useLexicon()
+  const { categoriesBySlug, groupsBySlug, wordsById, pagesBySlug } = useLexicon()
   const [addOpen, setAddOpen] = useState(false)
 
   useEffect(() => {
@@ -23,11 +23,12 @@ export function EditorFabs() {
   if (!isEditor) return null
   if (pathname.startsWith('/edit') || pathname === '/signin') return null
 
-  // Determine if current page has an editable item (Slice 1: word, category, group)
+  // Determine if current page has an editable item
   let editPath: string | null = null
   const wordMatch = matchPath('/explore/word/:id', pathname)
   const catMatch = matchPath('/explore/category/:slug', pathname)
   const groupMatch = matchPath('/explore/group/:slug', pathname)
+  const pageMatch = matchPath('/page/:slug', pathname)
 
   if (wordMatch?.params.id && wordsById.has(wordMatch.params.id)) {
     editPath = `/edit/word/${wordMatch.params.id}`
@@ -37,6 +38,9 @@ export function EditorFabs() {
   } else if (groupMatch?.params.slug) {
     const group = groupsBySlug.get(groupMatch.params.slug)
     if (group) editPath = `/edit/group/${group.id}`
+  } else if (pageMatch?.params.slug) {
+    const page = pagesBySlug.get(pageMatch.params.slug)
+    if (page) editPath = `/edit/page/${page.id}`
   }
 
   function goCreate(to: string) {
@@ -117,6 +121,30 @@ export function EditorFabs() {
               >
                 <Plus className="h-4 w-4 shrink-0" />
                 <span>new category</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => goCreate('/edit/example/new')}
+                className="flex items-center gap-3 rounded-[6px] border border-fg px-4 py-3.5 text-left text-sm font-semibold cursor-pointer surface-hover"
+              >
+                <Plus className="h-4 w-4 shrink-0" />
+                <span>new example</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => goCreate('/edit/page/new')}
+                className="flex items-center gap-3 rounded-[6px] border border-fg px-4 py-3.5 text-left text-sm font-semibold cursor-pointer surface-hover"
+              >
+                <Plus className="h-4 w-4 shrink-0" />
+                <span>new page</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => goCreate('/edit/phonemes')}
+                className="flex items-center gap-3 rounded-[6px] border border-fg px-4 py-3.5 text-left text-sm font-semibold cursor-pointer surface-hover"
+              >
+                <Pencil className="h-4 w-4 shrink-0" />
+                <span>edit phonemes</span>
               </button>
             </div>
 

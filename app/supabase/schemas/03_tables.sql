@@ -76,8 +76,17 @@ create table public.examples (
   english text not null default '',
   tokipona text not null default '',
   ithkuil text not null default '',
+  sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
+);
+
+create table public.example_groups (
+  example_id uuid not null references public.examples(id) on delete cascade,
+  group_id uuid not null references public.groups(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (example_id, group_id)
 );
 
 create table public.word_examples (
@@ -95,7 +104,7 @@ create table public.phonemes (
   position public.enum_phoneme_position not null,
   character text not null,
   stroke_segments text[] not null default '{}',
-  complement_phoneme_id uuid not null unique references public.phonemes(id) deferrable initially deferred,
+  complement_phoneme_id uuid not null references public.phonemes(id) deferrable initially deferred,
   sound_features public.enum_sound_feature[] not null default '{}',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),

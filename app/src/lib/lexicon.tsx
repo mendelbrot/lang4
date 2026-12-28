@@ -20,6 +20,7 @@ export interface LexiconSnapshot {
   word_relations: Tables<'word_relations'>[]
   examples: Tables<'examples'>[]
   word_examples: Tables<'word_examples'>[]
+  example_groups: Tables<'example_groups'>[]
   pages: Tables<'pages'>[]
 }
 
@@ -50,6 +51,9 @@ export interface LexiconContextValue {
   relationsByWordId: Map<string, WordRelationView[]>
   examplesById: Map<string, Tables<'examples'>>
   examplesByWordId: Map<string, { example: Tables<'examples'>; highlights: string[] }[]>
+  examplesByGroupId: Map<string, { example: Tables<'examples'>; highlights: string[] }[]>
+  groupsByExampleId: Map<string, Tables<'groups'>[]>
+  wordExamplesByExampleId: Map<string, Tables<'word_examples'>[]>
   phonemesByKey: Map<string, Tables<'phonemes'>>
   vowels: Set<string>
   pagesBySlug: Map<string, Tables<'pages'>>
@@ -68,6 +72,7 @@ export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
     word_relations,
     examples,
     word_examples,
+    example_groups,
     pages,
   ] = await Promise.all([
     supabase.from('phonemes').select('*').order('position').order('character'),
@@ -77,8 +82,9 @@ export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
     supabase.from('words').select('*').order('sort_order').order('spelling'),
     supabase.from('relation_types').select('*').order('name'),
     supabase.from('word_relations').select('*'),
-    supabase.from('examples').select('*').order('created_at'),
+    supabase.from('examples').select('*').order('sort_order').order('created_at'),
     supabase.from('word_examples').select('*'),
+    supabase.from('example_groups').select('*'),
     supabase.from('pages').select('*').order('sort_order').order('title'),
   ])
 
@@ -92,22 +98,47 @@ export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
     word_relations.error ||
     examples.error ||
     word_examples.error ||
+    example_groups.error ||
     pages.error
 
   if (firstError) {
     throw new Error(firstError.message)
   }
 
+  const typeRank: Record<string, number> = { function: 0, content: 1 }
+  const sortedCategories = [...(categories.data ?? [])].sort(
+    (a, b) =>
+      (typeRank[a.type] ?? 99) - (typeRank[b.type] ?? 99) ||
+      a.sort_order - b.sort_order ||
+      a.name.localeCompare(b.name)
+  )
+  const catRank = new Map(sortedCategories.map((c, idx) => [c.id, idx]))
+
+  const sortedGroups = [...(groups.data ?? [])].sort(
+    (a, b) =>
+      (catRank.get(a.category_id) ?? 999) - (catRank.get(b.category_id) ?? 999) ||
+      a.sort_order - b.sort_order ||
+      a.name.localeCompare(b.name)
+  )
+
+  const sortedWords = [...(words.data ?? [])].sort(
+    (a, b) =>
+      (catRank.get(a.category_id) ?? 999) - (catRank.get(b.category_id) ?? 999) ||
+      a.sort_order - b.sort_order ||
+      (a.spelling ?? '').localeCompare(b.spelling ?? '')
+  )
+
   return {
     phonemes: phonemes.data ?? [],
-    categories: categories.data ?? [],
-    groups: groups.data ?? [],
+    categories: sortedCategories,
+    groups: sortedGroups,
     word_groups: word_groups.data ?? [],
-    words: words.data ?? [],
+    words: sortedWords,
     relation_types: relation_types.data ?? [],
     word_relations: word_relations.data ?? [],
     examples: examples.data ?? [],
     word_examples: word_examples.data ?? [],
+    example_groups: example_groups.data ?? [],
     pages: pages.data ?? [],
   }
 }
@@ -152,6 +183,12 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
       string,
       { example: Tables<'examples'>; highlights: string[] }[]
     >()
+    const examplesByGroupId = new Map<
+      string,
+      { example: Tables<'examples'>; highlights: string[] }[]
+    >()
+    const groupsByExampleId = new Map<string, Tables<'groups'>[]>()
+    const wordExamplesByExampleId = new Map<string, Tables<'word_examples'>[]>()
     const phonemesByKey = new Map<string, Tables<'phonemes'>>()
     const vowels = new Set<string>()
     const pagesBySlug = new Map<string, Tables<'pages'>>()
@@ -171,6 +208,7 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
         groupsById.set(g.id, g)
         groupsBySlug.set(g.slug, g)
         wordsByGroupId.set(g.id, [])
+        examplesByGroupId.set(g.id, [])
         const catGroups = groupsByCategoryId.get(g.category_id)
         if (catGroups) catGroups.push(g)
       }
@@ -217,10 +255,13 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
       }
       for (const ex of snapshot.examples) {
         examplesById.set(ex.id, ex)
+        groupsByExampleId.set(ex.id, [])
+        wordExamplesByExampleId.set(ex.id, [])
       }
       const highlightsByExampleId = new Map<string, string[]>()
       const exampleIdsByWord = new Map<string, Set<string>>()
       for (const we of snapshot.word_examples) {
+        wordExamplesByExampleId.get(we.example_id)?.push(we)
         if (we.highlight) {
           const hls = highlightsByExampleId.get(we.example_id) ?? []
           if (!hls.includes(we.highlight)) {
@@ -246,7 +287,22 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
             })
           }
         }
+        list.sort((a, b) => a.example.sort_order - b.example.sort_order)
         examplesByWordId.set(wid, list)
+      }
+      for (const eg of snapshot.example_groups) {
+        const ex = examplesById.get(eg.example_id)
+        const grp = groupsById.get(eg.group_id)
+        if (ex && grp) {
+          groupsByExampleId.get(ex.id)?.push(grp)
+          examplesByGroupId.get(grp.id)?.push({
+            example: ex,
+            highlights: highlightsByExampleId.get(ex.id) ?? [],
+          })
+        }
+      }
+      for (const list of examplesByGroupId.values()) {
+        list.sort((a, b) => a.example.sort_order - b.example.sort_order)
       }
       for (const pg of snapshot.pages) {
         pagesBySlug.set(pg.slug, pg)
@@ -272,6 +328,9 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
       relationsByWordId,
       examplesById,
       examplesByWordId,
+      examplesByGroupId,
+      groupsByExampleId,
+      wordExamplesByExampleId,
       phonemesByKey,
       vowels,
       pagesBySlug,

@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { supabase } from '../../lib/supabase'
 import { useLexicon } from '../../lib/lexicon'
 import { useAuth } from '../auth/AuthContext'
 import { slugify } from '../../lib/spellingRules'
 import { applyPositionOrder, getInitialPosition } from '../../lib/sortOrder'
-import { MarkdownRenderer } from '../../components/MarkdownRenderer'
+import { MarkdownEditor } from '../../components/MarkdownEditor'
 import type { Enums } from '../../lib/database.types'
 
 const CATEGORY_TYPES: Enums<'enum_category_type'>[] = ['function', 'content']
@@ -19,6 +19,7 @@ export function EditCategoryPage() {
   const { snapshot, categoriesById, reload } = useLexicon()
 
   const existing = !isNew && id ? categoriesById.get(id) : undefined
+  const allCats = snapshot?.categories ?? []
 
   const [name, setName] = useState('')
   const [slug, setSlug] = useState('')
@@ -28,24 +29,30 @@ export function EditCategoryPage() {
   const [positionBeforeId, setPositionBeforeId] = useState<string>('end')
   const [description, setDescription] = useState('')
   const [expandedMd, setExpandedMd] = useState('')
-  const [previewMd, setPreviewMd] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const initializedForRef = useRef<string | null>(null)
 
   useEffect(() => {
+    const initKey = isNew ? 'new' : existing?.id ?? null
+    if (!initKey || initializedForRef.current === initKey) return
+
     if (existing) {
+      initializedForRef.current = existing.id
       setName(existing.name)
       setSlug(existing.slug)
       setSlugTouched(true)
       setType(existing.type)
       setShape(existing.shape)
-      setPositionBeforeId(getInitialPosition(snapshot?.categories ?? [], existing.id))
+      const sameType = allCats.filter((c) => c.type === existing.type)
+      setPositionBeforeId(getInitialPosition(sameType, existing.id))
       setDescription(existing.description)
       setExpandedMd(existing.expanded_md)
     } else if (isNew) {
+      initializedForRef.current = 'new'
       setPositionBeforeId('end')
     }
-  }, [existing, isNew, snapshot])
+  }, [existing, isNew, allCats])
 
   if (!authLoading && !isEditor) {
     return (
@@ -55,6 +62,8 @@ export function EditCategoryPage() {
     )
   }
 
+  const sameTypeCats = allCats.filter((c) => c.type === type)
+
   function handleNameChange(val: string) {
     setName(val)
     if (!slugTouched) {
@@ -62,10 +71,20 @@ export function EditCategoryPage() {
     }
   }
 
+  function handleTypeChange(nextType: Enums<'enum_category_type'>) {
+    setType(nextType)
+    const nextSibs = allCats.filter((c) => c.type === nextType)
+    setPositionBeforeId(
+      existing && existing.type === nextType
+        ? getInitialPosition(nextSibs, existing.id)
+        : 'end'
+    )
+  }
+
   async function handleSave(e: React.FormEvent) {
     e.preventDefault()
     const cleanName = name.trim()
-    const cleanSlug = (slug.trim() || slugify(cleanName))
+    const cleanSlug = slug.trim() || slugify(cleanName)
     if (!cleanName || !cleanSlug) {
       setError('name and slug are required.')
       return
@@ -73,13 +92,12 @@ export function EditCategoryPage() {
     setSaving(true)
     setError(null)
 
-    const allCats = snapshot?.categories ?? []
     const payload = {
       name: cleanName,
       slug: cleanSlug,
       type,
       shape,
-      sort_order: existing?.sort_order ?? allCats.length + 1,
+      sort_order: existing?.sort_order ?? sameTypeCats.length + 1,
       description: description.trim(),
       expanded_md: expandedMd,
     }
@@ -96,7 +114,7 @@ export function EditCategoryPage() {
 
     const orderErr = await applyPositionOrder(
       'categories',
-      allCats,
+      sameTypeCats,
       res.data.id,
       positionBeforeId
     )
@@ -173,7 +191,7 @@ export function EditCategoryPage() {
             <select
               id="cat-type"
               value={type}
-              onChange={(e) => setType(e.target.value as Enums<'enum_category_type'>)}
+              onChange={(e) => handleTypeChange(e.target.value as Enums<'enum_category_type'>)}
               className="w-full rounded-[6px] border border-fg bg-bg px-2.5 py-2 font-mono text-sm text-fg focus:outline-none"
             >
               {CATEGORY_TYPES.map((t) => (
@@ -213,7 +231,7 @@ export function EditCategoryPage() {
               className="w-full rounded-[6px] border border-fg bg-bg px-2.5 py-2 text-sm text-fg focus:outline-none"
             >
               <option value="end">end</option>
-              {(snapshot?.categories ?? [])
+              {sameTypeCats
                 .filter((c) => c.id !== existing?.id)
                 .map((c) => (
                   <option key={c.id} value={c.id}>
@@ -237,33 +255,13 @@ export function EditCategoryPage() {
           />
         </div>
 
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <label className="block text-xs font-mono" htmlFor="cat-md">
-              expanded markdown
-            </label>
-            <button
-              type="button"
-              onClick={() => setPreviewMd((p) => !p)}
-              className="rounded-[6px] border border-fg px-2 py-0.5 text-xs font-mono cursor-pointer surface-hover"
-            >
-              {previewMd ? 'edit' : 'preview'}
-            </button>
-          </div>
-          {previewMd ? (
-            <div className="min-h-36 rounded-[6px] border border-fg p-3">
-              <MarkdownRenderer source={expandedMd} />
-            </div>
-          ) : (
-            <textarea
-              id="cat-md"
-              rows={8}
-              value={expandedMd}
-              onChange={(e) => setExpandedMd(e.target.value)}
-              className="w-full rounded-[6px] border border-fg bg-bg px-3 py-2 font-mono text-sm text-fg focus:outline-none"
-            />
-          )}
-        </div>
+        <MarkdownEditor
+          id="cat-md"
+          label="expanded markdown"
+          value={expandedMd}
+          onChange={setExpandedMd}
+          rows={8}
+        />
 
         {error && <p className="text-sm text-error">{error}</p>}
 

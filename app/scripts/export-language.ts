@@ -33,6 +33,7 @@ async function main() {
     word_relations,
     examples,
     word_examples,
+    example_groups,
     pages,
   ] = await Promise.all([
     supabase.from('phonemes').select('*').order('position').order('character'),
@@ -42,8 +43,9 @@ async function main() {
     supabase.from('words').select('*').order('sort_order').order('spelling'),
     supabase.from('relation_types').select('*').order('name'),
     supabase.from('word_relations').select('*'),
-    supabase.from('examples').select('*').order('created_at'),
+    supabase.from('examples').select('*').order('sort_order').order('created_at'),
     supabase.from('word_examples').select('*'),
+    supabase.from('example_groups').select('*'),
     supabase.from('pages').select('*').order('sort_order').order('title'),
   ])
 
@@ -57,6 +59,7 @@ async function main() {
     word_relations.error ||
     examples.error ||
     word_examples.error ||
+    example_groups.error ||
     pages.error
 
   if (firstError) {
@@ -74,6 +77,7 @@ async function main() {
     word_relations: word_relations.data ?? [],
     examples: examples.data ?? [],
     word_examples: word_examples.data ?? [],
+    example_groups: example_groups.data ?? [],
     pages: pages.data ?? [],
   }
 

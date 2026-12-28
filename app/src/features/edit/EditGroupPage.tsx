@@ -1,18 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { supabase } from '../../lib/supabase'
 import { useLexicon } from '../../lib/lexicon'
 import { useAuth } from '../auth/AuthContext'
 import { slugify } from '../../lib/spellingRules'
 import { applyPositionOrder, getInitialPosition } from '../../lib/sortOrder'
-import { MarkdownRenderer } from '../../components/MarkdownRenderer'
+import { MarkdownEditor } from '../../components/MarkdownEditor'
 
 export function EditGroupPage() {
   const { id } = useParams<{ id: string }>()
   const isNew = !id || id === 'new'
   const navigate = useNavigate()
   const { isEditor, loading: authLoading } = useAuth()
-  const { snapshot, groupsById, reload } = useLexicon()
+  const { snapshot, groupsById, groupsByCategoryId, reload } = useLexicon()
 
   const categories = snapshot?.categories ?? []
   const existing = !isNew && id ? groupsById.get(id) : undefined
@@ -24,27 +24,30 @@ export function EditGroupPage() {
   const [positionBeforeId, setPositionBeforeId] = useState<string>('end')
   const [description, setDescription] = useState('')
   const [expandedMd, setExpandedMd] = useState('')
-  const [previewMd, setPreviewMd] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const initializedForRef = useRef<string | null>(null)
 
   useEffect(() => {
+    const initKey = isNew ? 'new' : existing?.id ?? null
+    if (!initKey || initializedForRef.current === initKey) return
+
     if (existing) {
+      initializedForRef.current = existing.id
       setName(existing.name)
       setSlug(existing.slug)
       setSlugTouched(true)
       setCategoryId(existing.category_id)
-      const allGroups = snapshot?.groups ?? []
-      setPositionBeforeId(getInitialPosition(allGroups, existing.id))
+      const catGroups = groupsByCategoryId.get(existing.category_id) ?? []
+      setPositionBeforeId(getInitialPosition(catGroups, existing.id))
       setDescription(existing.description)
       setExpandedMd(existing.expanded_md)
-    } else if (isNew && snapshot) {
-      if (!categoryId && categories.length > 0) {
-        setCategoryId(categories[0].id)
-      }
+    } else if (isNew && categories.length > 0) {
+      initializedForRef.current = 'new'
+      setCategoryId(categories[0].id)
       setPositionBeforeId('end')
     }
-  }, [existing, isNew, snapshot, categories, categoryId])
+  }, [existing, isNew, categories, groupsByCategoryId])
 
   if (!authLoading && !isEditor) {
     return (
@@ -72,12 +75,12 @@ export function EditGroupPage() {
     setSaving(true)
     setError(null)
 
-    const allGroups = snapshot?.groups ?? []
+    const catSiblings = groupsByCategoryId.get(categoryId) ?? []
     const payload = {
       name: cleanName,
       slug: cleanSlug,
       category_id: categoryId,
-      sort_order: existing?.sort_order ?? allGroups.length + 1,
+      sort_order: existing?.sort_order ?? catSiblings.length + 1,
       description: description.trim(),
       expanded_md: expandedMd,
     }
@@ -94,7 +97,7 @@ export function EditGroupPage() {
 
     const orderErr = await applyPositionOrder(
       'groups',
-      allGroups,
+      catSiblings,
       res.data.id,
       positionBeforeId
     )
@@ -172,7 +175,16 @@ export function EditGroupPage() {
               id="grp-cat"
               required
               value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
+              onChange={(e) => {
+                const nextCatId = e.target.value
+                setCategoryId(nextCatId)
+                const nextSibs = groupsByCategoryId.get(nextCatId) ?? []
+                setPositionBeforeId(
+                  existing && existing.category_id === nextCatId
+                    ? getInitialPosition(nextSibs, existing.id)
+                    : 'end'
+                )
+              }}
               className="w-full rounded-[6px] border border-fg bg-bg px-2.5 py-2 text-sm text-fg focus:outline-none"
             >
               {categories.map((c) => (
@@ -194,7 +206,7 @@ export function EditGroupPage() {
               className="w-full rounded-[6px] border border-fg bg-bg px-2.5 py-2 text-sm text-fg focus:outline-none"
             >
               <option value="end">end</option>
-              {(snapshot?.groups ?? [])
+              {(groupsByCategoryId.get(categoryId) ?? [])
                 .filter((g) => g.id !== existing?.id)
                 .map((g) => (
                   <option key={g.id} value={g.id}>
@@ -218,33 +230,13 @@ export function EditGroupPage() {
           />
         </div>
 
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <label className="block text-xs font-mono" htmlFor="grp-md">
-              expanded markdown
-            </label>
-            <button
-              type="button"
-              onClick={() => setPreviewMd((p) => !p)}
-              className="rounded-[6px] border border-fg px-2 py-0.5 text-xs font-mono cursor-pointer surface-hover"
-            >
-              {previewMd ? 'edit' : 'preview'}
-            </button>
-          </div>
-          {previewMd ? (
-            <div className="min-h-36 rounded-[6px] border border-fg p-3">
-              <MarkdownRenderer source={expandedMd} />
-            </div>
-          ) : (
-            <textarea
-              id="grp-md"
-              rows={8}
-              value={expandedMd}
-              onChange={(e) => setExpandedMd(e.target.value)}
-              className="w-full rounded-[6px] border border-fg bg-bg px-3 py-2 font-mono text-sm text-fg focus:outline-none"
-            />
-          )}
-        </div>
+        <MarkdownEditor
+          id="grp-md"
+          label="expanded markdown"
+          value={expandedMd}
+          onChange={setExpandedMd}
+          rows={8}
+        />
 
         {error && <p className="text-sm text-error">{error}</p>}
 

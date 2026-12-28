@@ -99,14 +99,14 @@ connector|connector|function|CV|9|word-building linkers and possessive infixes (
 degree|degree|function|CV|10|scale, grading, and polarity postfixes (1-place: X-op)
 derivation|derivation|function|CV|11|phase, configuration, participant, and framing postfixes (1-place: X-op)
 domain|domain|function|CV|12|the 8 ontological domain-shifting postfixes (1-place: X-op)
-natural-world|natural-world|content|CVN|13|physical world, materials, elements, weather
-biology|biology|content|CVN|14|living organisms, anatomy, bodily functions
-motion|motion|content|CVN|15|motion, mechanics, physical forces, actions
-artifact|artifact|content|CVN|16|artifacts, tools, technology, built spaces
-sense|sense|content|CVN|17|perception, sensory qualities, textures, evaluation
-mind|mind|content|CVN|18|cognition, emotion, volition, internal states
-society|society|content|CVN|19|society, kinship, culture, communication, art
-form|form|content|CVN|20|space, geometry, time, quantity, abstract relations
+natural-world|natural-world|content|CVN|1|physical world, materials, elements, weather
+biology|biology|content|CVN|2|living organisms, anatomy, bodily functions
+motion|motion|content|CVN|3|motion, mechanics, physical forces, actions
+artifact|artifact|content|CVN|4|artifacts, tools, technology, built spaces
+sense|sense|content|CVN|5|perception, sensory qualities, textures, evaluation
+mind|mind|content|CVN|6|cognition, emotion, volition, internal states
+society|society|content|CVN|7|society, kinship, culture, communication, art
+form|form|content|CVN|8|space, geometry, time, quantity, abstract relations
 
 ### markdown: categories.expanded_md
 --- [category: case] ---
@@ -882,145 +882,163 @@ ye|x_transform|yex
 ================================================================================
 ## table: examples
 ================================================================================
-key|zirkekpemim|english|tokipona|ithkuil
-e001||as a child, i lived near the sea.||
-e002||everyone came except sam.||
-e003||he signed the letter on her behalf.||
-e004||i am cold.||
-e005||i am thinking about the journey.||
-e006||i bought bread for five coins.||
-e007||i broke the cup.||
-e008||i cooked dinner for my sister.||
-e009||i cut the bread with a knife.||
-e010||i drank tea instead of coffee.||
-e011||i drink tea with milk.||
-e012||i fear the dark.||
-e013|MiEs WifGuAt YipOm WolZomViMiOs|i gave my friend the book.||
-e014||i have worked here since dawn.||
-e015||i looked at a bird.||
-e016||i read until midnight.||
-e017||i saw a bird.||
-e018||i slept for three hours.||
-e019||i sold the book for five coins.||
-e020||i thanked her for the help.||
-e021||i think this: it will rain.||
-e022||i traded a coat for a hat.||
-e023||i walked with my friend.||
-e024||i wrote the essay spending two hours.||
-e025||in case of rain, we stay inside.||
-e026||in terms of cost, it is cheap.||
-e027||it might rain. if so, we stay inside.||
-e028||it rained hard. however, we went out.||
-e029||it rained. therefore, we stayed inside.||
-e030||koalas survive on leaves.||
-e031||sadly, the train left.||
-e032||sam, come here.||
-e033||she baked bread using flour.||
-e034||she cooked. meanwhile, i cleaned.||
-e035||she ran like a deer.||
-e036||she ran quickly.||
-e037||she sent the message by mail.||
-e038||she shouted toward the valley.||
-e039||she told sam a story about the war.||
-e040||she walked from the house to the river.||
-e041||she works as a doctor.||
-e042||strangely, the door was open.||
-e043||the ice melted from a solid into water.||
-e044||the lamp runs on oil.||
-e045||the rain stopped. after that, we went outside.||
-e046||the river flows.||
-e047||the sun rose. until then, we waited.||
-e048||the tree is taller than the house.||
-e049||the water is cold.||
-e050||the water is in the cup.||
-e051||to me, it is cold.||
-e052||we could walk. instead of that, let us rest.||
-e053||we met at noon.||
-e054||we need food. for that purpose, we went out.||
-e055||we solved the problem using math.||
-e056||we stayed inside because of the rain.||
-e057||we traveled without a map.||
-e058||we walked for five kilometers.||
-e059||we walked through the forest.||
-e060||we went out despite the rain.||
-e061||we went out for food.||
+key|zirkekpemim|english|tokipona|ithkuil|sort_order
+e001|MiEs WifGuAt YipOm WolZomViMiOs|i gave my friend the book.|||1
+e002||she ran quickly.|||2
+e003||the tree is taller than the house.|||3
+e004||i broke the cup.|||4
+e005||i saw a bird.|||5
+e006||the water is cold.|||6
+e007||the river flows.|||7
+e008||i think this: it will rain.|||8
+e009||she told sam a story about the war.|||9
+e010||i cooked dinner for my sister.|||10
+e011||he signed the letter on her behalf.|||11
+e012||i am thinking about the journey.|||12
+e013||i fear the dark.|||13
+e014||i am cold.|||14
+e015||the water is in the cup.|||15
+e016||we met at noon.|||16
+e017||she cooked. meanwhile, i cleaned.|||17
+e018||we walked for five kilometers.|||18
+e019||i slept for three hours.|||19
+e020||she walked from the house to the river.|||20
+e021||i have worked here since dawn.|||21
+e022||the ice melted from a solid into water.|||22
+e023||the rain stopped. after that, we went outside.|||23
+e024||she shouted toward the valley.|||24
+e025||i read until midnight.|||25
+e026||i sold the book for five coins.|||26
+e027||the sun rose. until then, we waited.|||27
+e028||we walked through the forest.|||28
+e029||she sent the message by mail.|||29
+e030||she ran like a deer.|||30
+e031||i cut the bread with a knife.|||31
+e032||we solved the problem using math.|||32
+e033||i walked with my friend.|||33
+e034||i drink tea with milk.|||34
+e035||we traveled without a map.|||35
+e036||everyone came except sam.|||36
+e037||we stayed inside because of the rain.|||37
+e038||i thanked her for the help.|||38
+e039||it rained. therefore, we stayed inside.|||39
+e040||we went out for food.|||40
+e041||we need food. for that purpose, we went out.|||41
+e042||in case of rain, we stay inside.|||42
+e043||it might rain. if so, we stay inside.|||43
+e044||we went out despite the rain.|||44
+e045||it rained hard. however, we went out.|||45
+e046||sam, come here.|||46
+e047||sadly, the train left.|||47
+e048||strangely, the door was open.|||48
+e049||she works as a doctor.|||49
+e050||as a child, i lived near the sea.|||50
+e051||to me, it is cold.|||51
+e052||in terms of cost, it is cheap.|||52
+e053||i drank tea instead of coffee.|||53
+e054||we could walk. instead of that, let us rest.|||54
+e055||the lamp runs on oil.|||55
+e056||she baked bread using flour.|||56
+e057||i wrote the essay spending two hours.|||57
+e058||i bought bread for five coins.|||58
+e059||koalas survive on leaves.|||59
+e060||i looked at a bird.|||60
+e061||i traded a coat for a hat.|||61
 
 ================================================================================
 ## table: word_examples
 ================================================================================
 word|example|highlight
-oc|e001|case.essive.stage
-un|e002|case.abessive.exclusory
-on|e003|case.beneficiary.proxy
-et|e004|case.experiencer.sensation
-ok|e005|case.topic.cognition
-af|e006|case.consumptive.trade.away
-om|e007|case.accusative.patient
-on|e008|case.beneficiary.benefit
-ur|e009|case.instrumental.tool
-og|e010|case.substitutive.replacement
-is|e011|case.comitative.accompaniment
-et|e012|case.experiencer.emotion
-es|e013|case.nominative.agent
-om|e013|case.accusative.theme.transferred
-os|e013|case.recipient.transfer
-ac|e014|case.ablative.temporal.start
-es|e015|case.nominative.agent
-om|e015|case.accusative.theme.stimulus
-an|e016|case.allative.temporal.end
-et|e017|case.experiencer.perception
-om|e017|case.accusative.theme.stimulus
-ik|e018|case.extent.temporal
-an|e019|case.allative.exchange.gain
-ot|e020|case.causal.reciprocity
-om|e021|case.accusative.clause.object
-af|e022|case.consumptive.trade.away
-es|e022|case.nominative.agent
-om|e022|case.accusative.theme.transferred
-is|e023|case.comitative.companion
-af|e024|case.consumptive.expenditure
-av|e025|case.conditional.condition
-ov|e026|case.perspective.domain
-av|e027|case.conditional.discourse.condition
-ib|e028|case.concessive.discourse.contrast
-ot|e029|case.causal.discourse.consequence
-af|e030|case.consumptive.sustenance
-uv|e031|case.affective.attitude
-as|e032|case.vocative.address
-af|e033|case.consumptive.material
-in|e034|case.locative.discourse.concurrent
-us|e035|case.manner.similative
-es|e036|case.nominative.actor
-us|e036|case.manner.quality
-ut|e037|case.perlative.channel
-an|e038|case.allative.spatial.direction
-ok|e039|case.topic.discourse
-os|e039|case.recipient.communication
-ac|e040|case.ablative.spatial.origin
-an|e040|case.allative.spatial.destination
-oc|e041|case.essive.capacity
-ic|e042|case.assessive.evaluation
-ac|e043|case.ablative.state.origin
-an|e043|case.allative.state.result
-af|e044|case.consumptive.fuel
-ac|e045|case.ablative.discourse.sequence
-om|e046|case.accusative.subject.process
-an|e047|case.allative.discourse.endpoint
-es|e048|case.nominative.comparee
-om|e048|case.accusative.standard
-om|e049|case.accusative.subject.stative
-in|e050|case.locative.spatial
+es|e001|case.nominative.agent
+om|e001|case.accusative.theme.transferred
+os|e001|case.recipient.transfer
+es|e002|case.nominative.actor
+us|e002|case.manner.quality
+es|e003|case.nominative.comparee
+om|e003|case.accusative.standard
+om|e004|case.accusative.patient
+et|e005|case.experiencer.perception
+om|e005|case.accusative.theme.stimulus
+om|e006|case.accusative.subject.stative
+om|e007|case.accusative.subject.process
+om|e008|case.accusative.clause.object
+ok|e009|case.topic.discourse
+os|e009|case.recipient.communication
+on|e010|case.beneficiary.benefit
+on|e011|case.beneficiary.proxy
+ok|e012|case.topic.cognition
+et|e013|case.experiencer.emotion
+et|e014|case.experiencer.sensation
+in|e015|case.locative.spatial
+in|e016|case.locative.temporal
+in|e017|case.locative.discourse.concurrent
+ik|e018|case.extent.spatial
+ik|e019|case.extent.temporal
+ac|e020|case.ablative.spatial.origin
+an|e020|case.allative.spatial.destination
+ac|e021|case.ablative.temporal.start
+ac|e022|case.ablative.state.origin
+an|e022|case.allative.state.result
+ac|e023|case.ablative.discourse.sequence
+an|e024|case.allative.spatial.direction
+an|e025|case.allative.temporal.end
+an|e026|case.allative.exchange.gain
+an|e027|case.allative.discourse.endpoint
+ut|e028|case.perlative.spatial.path
+ut|e029|case.perlative.channel
+us|e030|case.manner.similative
+ur|e031|case.instrumental.tool
+ur|e032|case.instrumental.means
+is|e033|case.comitative.companion
+is|e034|case.comitative.accompaniment
+un|e035|case.abessive.absence
+un|e036|case.abessive.exclusory
+ot|e037|case.causal.cause
+ot|e038|case.causal.reciprocity
+ot|e039|case.causal.discourse.consequence
+ob|e040|case.purposive.goal
+ob|e041|case.purposive.discourse.purpose
+av|e042|case.conditional.condition
+av|e043|case.conditional.discourse.condition
+ib|e044|case.concessive.obstacle
+ib|e045|case.concessive.discourse.contrast
+as|e046|case.vocative.address
+uv|e047|case.affective.attitude
+ic|e048|case.assessive.evaluation
+oc|e049|case.essive.capacity
+oc|e050|case.essive.stage
 ov|e051|case.perspective.viewpoint
-og|e052|case.substitutive.discourse.alternative
-in|e053|case.locative.temporal
-ob|e054|case.purposive.discourse.purpose
-ur|e055|case.instrumental.means
-ot|e056|case.causal.cause
-un|e057|case.abessive.absence
-ik|e058|case.extent.spatial
-ut|e059|case.perlative.spatial.path
-ib|e060|case.concessive.obstacle
-ob|e061|case.purposive.goal
+ov|e052|case.perspective.domain
+og|e053|case.substitutive.replacement
+og|e054|case.substitutive.discourse.alternative
+af|e055|case.consumptive.fuel
+af|e056|case.consumptive.material
+af|e057|case.consumptive.expenditure
+af|e058|case.consumptive.trade.away
+af|e059|case.consumptive.sustenance
+es|e060|case.nominative.agent
+om|e060|case.accusative.theme.stimulus
+af|e061|case.consumptive.trade.away
+es|e061|case.nominative.agent
+om|e061|case.accusative.theme.transferred
+
+================================================================================
+## table: example_groups
+================================================================================
+example|group
+e001|core arguments
+e002|core arguments
+e003|core arguments
+e004|core arguments
+e005|core arguments
+e037|reason quartet
+e040|reason quartet
+e042|reason quartet
+e044|reason quartet
+e015|space & time
+e016|space & time
+e020|space & time
+e028|space & time
 
 ================================================================================
 ## table: pages

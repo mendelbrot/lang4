@@ -13,12 +13,24 @@ CREATE TABLE "public"."categories" (
 ALTER TABLE "public"."categories"
   ENABLE ROW LEVEL SECURITY;
 
+CREATE TABLE "public"."example_groups" (
+  "example_id" uuid                     NOT NULL,
+  "group_id"   uuid                     NOT NULL,
+  "created_at" timestamp with time zone NOT NULL DEFAULT now(),
+  "updated_at" timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT "example_groups_pkey" PRIMARY KEY (example_id, group_id)
+);
+
+ALTER TABLE "public"."example_groups"
+  ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE "public"."examples" (
   "id"             uuid                     NOT NULL DEFAULT gen_random_uuid(),
   "formula_tokens" jsonb                    NOT NULL DEFAULT '[]'::jsonb,
   "english"        text                     NOT NULL DEFAULT ''::text,
   "tokipona"       text                     NOT NULL DEFAULT ''::text,
   "ithkuil"        text                     NOT NULL DEFAULT ''::text,
+  "sort_order"     integer                  NOT NULL DEFAULT 0,
   "created_at"     timestamp with time zone NOT NULL DEFAULT now(),
   "updated_at"     timestamp with time zone NOT NULL DEFAULT now(),
   CONSTRAINT "examples_pkey" PRIMARY KEY (id)
@@ -328,8 +340,14 @@ begin
 end;
 $function$;
 
+ALTER TABLE "public"."example_groups"
+  ADD CONSTRAINT "example_groups_example_id_fkey" FOREIGN KEY (example_id) REFERENCES public.examples(id) ON DELETE CASCADE;
+
 ALTER TABLE "public"."groups"
   ADD CONSTRAINT "groups_category_id_fkey" FOREIGN KEY (category_id) REFERENCES public.categories(id) ON DELETE RESTRICT;
+
+ALTER TABLE "public"."example_groups"
+  ADD CONSTRAINT "example_groups_group_id_fkey" FOREIGN KEY (group_id) REFERENCES public.groups(id) ON DELETE CASCADE;
 
 ALTER TABLE "public"."phonemes"
   ADD CONSTRAINT "phonemes_complement_phoneme_id_key" UNIQUE (complement_phoneme_id);
@@ -364,6 +382,8 @@ ALTER TABLE "public"."word_relations"
 ALTER TABLE "public"."word_relations"
   ADD CONSTRAINT "word_relations_target_word_id_fkey" FOREIGN KEY (target_word_id) REFERENCES public.words(id) ON DELETE CASCADE;
 
+CREATE INDEX idx_example_groups_group_id ON public.example_groups USING btree (group_id);
+
 CREATE INDEX idx_examples_formula_tokens_gin ON public.examples USING gin (formula_tokens);
 
 CREATE INDEX idx_groups_category_id ON public.groups USING btree (category_id);
@@ -390,6 +410,11 @@ CREATE INDEX idx_words_sound_tags_gin ON public.words USING gin (sound_tags);
 
 CREATE TRIGGER trg_categories_updated_at
   BEFORE UPDATE ON public.categories
+  FOR EACH ROW
+  EXECUTE FUNCTION public.set_updated_at();
+
+CREATE TRIGGER trg_example_groups_updated_at
+  BEFORE UPDATE ON public.example_groups
   FOR EACH ROW
   EXECUTE FUNCTION public.set_updated_at();
 
@@ -465,6 +490,27 @@ CREATE POLICY "Owner update categories" ON "public"."categories"
   WITH CHECK ((auth.uid() IS NOT NULL));
 
 CREATE POLICY "Public read categories" ON "public"."categories"
+  FOR SELECT
+  TO "anon", "authenticated"
+  USING (true);
+
+CREATE POLICY "Owner delete example_groups" ON "public"."example_groups"
+  FOR DELETE
+  TO "authenticated"
+  USING ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Owner insert example_groups" ON "public"."example_groups"
+  FOR INSERT
+  TO "authenticated"
+  WITH CHECK ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Owner update example_groups" ON "public"."example_groups"
+  FOR UPDATE
+  TO "authenticated"
+  USING ((auth.uid() IS NOT NULL))
+  WITH CHECK ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Public read example_groups" ON "public"."example_groups"
   FOR SELECT
   TO "anon", "authenticated"
   USING (true);
@@ -691,6 +737,14 @@ REVOKE ALL ON TABLE "public"."categories" FROM "postgres";
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."categories" TO "postgres";
 
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."categories" TO "service_role";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."example_groups" TO "anon", "authenticated";
+
+REVOKE ALL ON TABLE "public"."example_groups" FROM "postgres";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."example_groups" TO "postgres";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."example_groups" TO "service_role";
 
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."examples" TO "anon", "authenticated";
 

@@ -2,11 +2,18 @@ import { Link, useParams } from 'react-router'
 import { useLexicon } from '../../lib/lexicon'
 import { Glyph } from '../../components/Glyph'
 import { ExpandableMarkdown } from '../../components/ExpandableMarkdown'
+import { ExampleCard } from '../../components/ExampleCard'
 import type { Tables } from '../../lib/database.types'
 
 export function ExploreGroupPage() {
   const { slug } = useParams<{ slug: string }>()
-  const { groupsBySlug, categoriesById, wordsByGroupId, loading } = useLexicon()
+  const {
+    groupsBySlug,
+    categoriesById,
+    wordsByGroupId,
+    examplesByGroupId,
+    loading,
+  } = useLexicon()
 
   const group = slug ? groupsBySlug.get(slug) : undefined
 
@@ -28,6 +35,7 @@ export function ExploreGroupPage() {
 
   const parentCat = categoriesById.get(group.category_id)
   const words = wordsByGroupId.get(group.id) ?? []
+  const examples = examplesByGroupId.get(group.id) ?? []
   const hasBody = Boolean(group.description.trim() || group.expanded_md.trim())
 
   // Partition words by their category, ordered by category.sort_order
@@ -122,6 +130,22 @@ export function ExploreGroupPage() {
             </div>
           ))}
         </section>
+
+        {/* Examples belonging to this group */}
+        {examples.length > 0 && (
+          <section className="space-y-2.5">
+            <h2 className="text-sm font-mono tracking-wider">examples</h2>
+            <div className="space-y-2.5">
+              {examples.map(({ example, highlights }) => (
+                <ExampleCard
+                  key={example.id}
+                  example={example}
+                  highlights={highlights}
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   )

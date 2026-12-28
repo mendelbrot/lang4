@@ -25,7 +25,7 @@ export function getInitialPosition(
  * and persist sequential 1..N sort_order updates only for rows that changed.
  */
 export async function applyPositionOrder(
-  table: 'words' | 'groups' | 'categories',
+  table: 'words' | 'groups' | 'categories' | 'examples' | 'pages',
   siblings: OrderedItem[],
   savedId: string,
   beforeId: string

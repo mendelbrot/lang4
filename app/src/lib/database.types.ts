@@ -37,16 +37,42 @@ export type Database = {
                   Relationships: [
                     
                   ]
-                },"examples": {
+                },"example_groups": {
                   Row: {
-                    "created_at": string,"english": string,"formula_tokens": NonNullable<Json>,"id": string,"ithkuil": string,"tokipona": string,"updated_at": string
+                    "created_at": string,"example_id": string,"group_id": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"english"?: string,"formula_tokens"?: NonNullable<Json>,"id"?: string,"ithkuil"?: string,"tokipona"?: string,"updated_at"?: string
+                    "created_at"?: string,"example_id": string,"group_id": string,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"english"?: string,"formula_tokens"?: NonNullable<Json>,"id"?: string,"ithkuil"?: string,"tokipona"?: string,"updated_at"?: string
+                    "created_at"?: string,"example_id"?: string,"group_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "example_groups_example_id_fkey"
+      columns: ["example_id"]
+isOneToOne: false
+      referencedRelation: "examples"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "example_groups_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "groups"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"examples": {
+                  Row: {
+                    "created_at": string,"english": string,"formula_tokens": NonNullable<Json>,"id": string,"ithkuil": string,"sort_order": number,"tokipona": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"english"?: string,"formula_tokens"?: NonNullable<Json>,"id"?: string,"ithkuil"?: string,"sort_order"?: number,"tokipona"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"english"?: string,"formula_tokens"?: NonNullable<Json>,"id"?: string,"ithkuil"?: string,"sort_order"?: number,"tokipona"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -100,7 +126,7 @@ isOneToOne: false
                     {
       foreignKeyName: "phonemes_complement_phoneme_id_fkey"
       columns: ["complement_phoneme_id"]
-isOneToOne: true
+isOneToOne: false
       referencedRelation: "phonemes"
       referencedColumns: ["id"]
     }

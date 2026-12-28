@@ -14,3 +14,4 @@ create index idx_examples_formula_tokens_gin on public.examples using gin (formu
 
 create index idx_word_examples_word_id on public.word_examples (word_id);
 create index idx_word_examples_example_id on public.word_examples (example_id);
+create index idx_example_groups_group_id on public.example_groups (group_id);
