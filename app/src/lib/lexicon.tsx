@@ -12,6 +12,9 @@ import type { Tables } from './database.types'
 
 export interface LexiconSnapshot {
   phonemes: Tables<'phonemes'>[]
+  sound_features: Tables<'sound_features'>[]
+  word_sound_features: Tables<'word_sound_features'>[]
+  phoneme_sound_features: Tables<'phoneme_sound_features'>[]
   categories: Tables<'categories'>[]
   groups: Tables<'groups'>[]
   word_groups: Tables<'word_groups'>[]
@@ -20,6 +23,7 @@ export interface LexiconSnapshot {
   word_relations: Tables<'word_relations'>[]
   examples: Tables<'examples'>[]
   word_examples: Tables<'word_examples'>[]
+  example_groups: Tables<'example_groups'>[]
   pages: Tables<'pages'>[]
 }
 
@@ -50,7 +54,13 @@ export interface LexiconContextValue {
   relationsByWordId: Map<string, WordRelationView[]>
   examplesById: Map<string, Tables<'examples'>>
   examplesByWordId: Map<string, { example: Tables<'examples'>; highlights: string[] }[]>
+  examplesByGroupId: Map<string, { example: Tables<'examples'>; highlights: string[] }[]>
+  groupsByExampleId: Map<string, Tables<'groups'>[]>
+  wordExamplesByExampleId: Map<string, Tables<'word_examples'>[]>
   phonemesByKey: Map<string, Tables<'phonemes'>>
+  soundFeaturesById: Map<string, Tables<'sound_features'>>
+  soundFeaturesByWordId: Map<string, Tables<'sound_features'>[]>
+  soundFeaturesByPhonemeId: Map<string, Tables<'sound_features'>[]>
   vowels: Set<string>
   pagesBySlug: Map<string, Tables<'pages'>>
 }
@@ -60,6 +70,9 @@ const LexiconContext = createContext<LexiconContextValue | null>(null)
 export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
   const [
     phonemes,
+    sound_features,
+    word_sound_features,
+    phoneme_sound_features,
     categories,
     groups,
     word_groups,
@@ -68,22 +81,30 @@ export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
     word_relations,
     examples,
     word_examples,
+    example_groups,
     pages,
   ] = await Promise.all([
     supabase.from('phonemes').select('*').order('position').order('character'),
+    supabase.from('sound_features').select('*').order('name'),
+    supabase.from('word_sound_features').select('*'),
+    supabase.from('phoneme_sound_features').select('*'),
     supabase.from('categories').select('*').order('sort_order').order('name'),
     supabase.from('groups').select('*').order('sort_order').order('name'),
     supabase.from('word_groups').select('*'),
     supabase.from('words').select('*').order('sort_order').order('spelling'),
     supabase.from('relation_types').select('*').order('name'),
     supabase.from('word_relations').select('*'),
-    supabase.from('examples').select('*').order('created_at'),
+    supabase.from('examples').select('*').order('sort_order').order('created_at'),
     supabase.from('word_examples').select('*'),
+    supabase.from('example_groups').select('*'),
     supabase.from('pages').select('*').order('sort_order').order('title'),
   ])
 
   const firstError =
     phonemes.error ||
+    sound_features.error ||
+    word_sound_features.error ||
+    phoneme_sound_features.error ||
     categories.error ||
     groups.error ||
     word_groups.error ||
@@ -92,22 +113,50 @@ export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
     word_relations.error ||
     examples.error ||
     word_examples.error ||
+    example_groups.error ||
     pages.error
 
   if (firstError) {
     throw new Error(firstError.message)
   }
 
+  const typeRank: Record<string, number> = { function: 0, content: 1 }
+  const sortedCategories = [...(categories.data ?? [])].sort(
+    (a, b) =>
+      (typeRank[a.type] ?? 99) - (typeRank[b.type] ?? 99) ||
+      a.sort_order - b.sort_order ||
+      a.name.localeCompare(b.name)
+  )
+  const catRank = new Map(sortedCategories.map((c, idx) => [c.id, idx]))
+
+  const sortedGroups = [...(groups.data ?? [])].sort(
+    (a, b) =>
+      (catRank.get(a.category_id) ?? 999) - (catRank.get(b.category_id) ?? 999) ||
+      a.sort_order - b.sort_order ||
+      a.name.localeCompare(b.name)
+  )
+
+  const sortedWords = [...(words.data ?? [])].sort(
+    (a, b) =>
+      (catRank.get(a.category_id) ?? 999) - (catRank.get(b.category_id) ?? 999) ||
+      a.sort_order - b.sort_order ||
+      (a.spelling ?? '').localeCompare(b.spelling ?? '')
+  )
+
   return {
     phonemes: phonemes.data ?? [],
-    categories: categories.data ?? [],
-    groups: groups.data ?? [],
+    sound_features: sound_features.data ?? [],
+    word_sound_features: word_sound_features.data ?? [],
+    phoneme_sound_features: phoneme_sound_features.data ?? [],
+    categories: sortedCategories,
+    groups: sortedGroups,
     word_groups: word_groups.data ?? [],
-    words: words.data ?? [],
+    words: sortedWords,
     relation_types: relation_types.data ?? [],
     word_relations: word_relations.data ?? [],
     examples: examples.data ?? [],
     word_examples: word_examples.data ?? [],
+    example_groups: example_groups.data ?? [],
     pages: pages.data ?? [],
   }
 }
@@ -152,14 +201,31 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
       string,
       { example: Tables<'examples'>; highlights: string[] }[]
     >()
+    const examplesByGroupId = new Map<
+      string,
+      { example: Tables<'examples'>; highlights: string[] }[]
+    >()
+    const groupsByExampleId = new Map<string, Tables<'groups'>[]>()
+    const wordExamplesByExampleId = new Map<string, Tables<'word_examples'>[]>()
     const phonemesByKey = new Map<string, Tables<'phonemes'>>()
+    const soundFeaturesById = new Map<string, Tables<'sound_features'>>()
+    const soundFeaturesByWordId = new Map<string, Tables<'sound_features'>[]>()
+    const soundFeaturesByPhonemeId = new Map<string, Tables<'sound_features'>[]>()
     const vowels = new Set<string>()
     const pagesBySlug = new Map<string, Tables<'pages'>>()
 
     if (snapshot) {
+      for (const sf of snapshot.sound_features) {
+        soundFeaturesById.set(sf.id, sf)
+      }
       for (const p of snapshot.phonemes) {
         phonemesByKey.set(`${p.position}:${p.character}`, p)
+        soundFeaturesByPhonemeId.set(p.id, [])
         if (p.position === 'vowel') vowels.add(p.character)
+      }
+      for (const psf of snapshot.phoneme_sound_features) {
+        const sf = soundFeaturesById.get(psf.sound_feature_id)
+        if (sf) soundFeaturesByPhonemeId.get(psf.phoneme_id)?.push(sf)
       }
       for (const c of snapshot.categories) {
         categoriesById.set(c.id, c)
@@ -171,6 +237,7 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
         groupsById.set(g.id, g)
         groupsBySlug.set(g.slug, g)
         wordsByGroupId.set(g.id, [])
+        examplesByGroupId.set(g.id, [])
         const catGroups = groupsByCategoryId.get(g.category_id)
         if (catGroups) catGroups.push(g)
       }
@@ -182,6 +249,11 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
         groupsByWordId.set(w.id, [])
         relationsByWordId.set(w.id, [])
         examplesByWordId.set(w.id, [])
+        soundFeaturesByWordId.set(w.id, [])
+      }
+      for (const wsf of snapshot.word_sound_features) {
+        const sf = soundFeaturesById.get(wsf.sound_feature_id)
+        if (sf) soundFeaturesByWordId.get(wsf.word_id)?.push(sf)
       }
       for (const wg of snapshot.word_groups) {
         const w = wordsById.get(wg.word_id)
@@ -217,10 +289,13 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
       }
       for (const ex of snapshot.examples) {
         examplesById.set(ex.id, ex)
+        groupsByExampleId.set(ex.id, [])
+        wordExamplesByExampleId.set(ex.id, [])
       }
       const highlightsByExampleId = new Map<string, string[]>()
       const exampleIdsByWord = new Map<string, Set<string>>()
       for (const we of snapshot.word_examples) {
+        wordExamplesByExampleId.get(we.example_id)?.push(we)
         if (we.highlight) {
           const hls = highlightsByExampleId.get(we.example_id) ?? []
           if (!hls.includes(we.highlight)) {
@@ -246,7 +321,22 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
             })
           }
         }
+        list.sort((a, b) => a.example.sort_order - b.example.sort_order)
         examplesByWordId.set(wid, list)
+      }
+      for (const eg of snapshot.example_groups) {
+        const ex = examplesById.get(eg.example_id)
+        const grp = groupsById.get(eg.group_id)
+        if (ex && grp) {
+          groupsByExampleId.get(ex.id)?.push(grp)
+          examplesByGroupId.get(grp.id)?.push({
+            example: ex,
+            highlights: highlightsByExampleId.get(ex.id) ?? [],
+          })
+        }
+      }
+      for (const list of examplesByGroupId.values()) {
+        list.sort((a, b) => a.example.sort_order - b.example.sort_order)
       }
       for (const pg of snapshot.pages) {
         pagesBySlug.set(pg.slug, pg)
@@ -272,7 +362,13 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
       relationsByWordId,
       examplesById,
       examplesByWordId,
+      examplesByGroupId,
+      groupsByExampleId,
+      wordExamplesByExampleId,
       phonemesByKey,
+      soundFeaturesById,
+      soundFeaturesByWordId,
+      soundFeaturesByPhonemeId,
       vowels,
       pagesBySlug,
     }

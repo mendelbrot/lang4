@@ -20,7 +20,6 @@ erDiagram
         text expanded_md "replaces definitions/words/*.md"
         text origins
         jsonb derivation "nullable token array; NULL = semantic prime"
-        enum_sound_feature_array sound_tags "array of enum_sound_feature"
         int sort_order
         timestamptz created_at
         timestamptz updated_at
@@ -74,6 +73,14 @@ erDiagram
         text english
         text tokipona
         text ithkuil
+        int sort_order
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    example_groups {
+        uuid example_id PK,FK
+        uuid group_id PK,FK
         timestamptz created_at
         timestamptz updated_at
     }
@@ -92,8 +99,30 @@ erDiagram
         enum_phoneme_position position
         text character
         text_array stroke_segments "replaces 00-display.psv, regex-checked"
-        uuid complement_phoneme_id FK,UK "NOT NULL; self-ref=fixed point"
-        enum_sound_feature_array sound_features "array of enum_sound_feature"
+        uuid complement_phoneme_id FK "NOT NULL; self-ref=fixed point"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    sound_features {
+        uuid id PK
+        text name UK "soft, sharp, high, low, flow"
+        text description
+        uuid opposite_feature_id FK "nullable self-ref e.g. soft<->sharp"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    word_sound_features {
+        uuid word_id PK,FK
+        uuid sound_feature_id PK,FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    phoneme_sound_features {
+        uuid phoneme_id PK,FK
+        uuid sound_feature_id PK,FK
         timestamptz created_at
         timestamptz updated_at
     }
@@ -126,18 +155,6 @@ erDiagram
         enum coda
     }
 
-    enum_sound_feature {
-        enum fuzzy
-        enum soft
-        enum sharp
-        enum high
-        enum low
-        enum flow
-        enum inward
-        enum breath
-        enum sym
-    }
-
     enum_spelling_rule {
         enum none
         enum x_transform
@@ -153,4 +170,11 @@ erDiagram
     relation_types ||--o{ word_relations : "classifies"
     words ||--o{ word_examples : "illustrated by"
     examples ||--o{ word_examples : "illustrates"
-    phonemes ||--|| phonemes : "complements"
+    examples ||--o{ example_groups : "belongs to"
+    groups ||--o{ example_groups : "contains"
+    phonemes }o--|| phonemes : "complements"
+    sound_features |o--o| sound_features : "opposite"
+    words ||--o{ word_sound_features : "tagged with"
+    sound_features ||--o{ word_sound_features : "tags"
+    phonemes ||--o{ phoneme_sound_features : "has"
+    sound_features ||--o{ phoneme_sound_features : "characterizes"

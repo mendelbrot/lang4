@@ -25,6 +25,9 @@ const supabase = createClient<Database>(supabaseUrl, supabaseKey)
 async function main() {
   const [
     phonemes,
+    sound_features,
+    word_sound_features,
+    phoneme_sound_features,
     categories,
     groups,
     word_groups,
@@ -33,22 +36,30 @@ async function main() {
     word_relations,
     examples,
     word_examples,
+    example_groups,
     pages,
   ] = await Promise.all([
     supabase.from('phonemes').select('*').order('position').order('character'),
+    supabase.from('sound_features').select('*').order('name'),
+    supabase.from('word_sound_features').select('*'),
+    supabase.from('phoneme_sound_features').select('*'),
     supabase.from('categories').select('*').order('sort_order').order('name'),
     supabase.from('groups').select('*').order('sort_order').order('name'),
     supabase.from('word_groups').select('*'),
     supabase.from('words').select('*').order('sort_order').order('spelling'),
     supabase.from('relation_types').select('*').order('name'),
     supabase.from('word_relations').select('*'),
-    supabase.from('examples').select('*').order('created_at'),
+    supabase.from('examples').select('*').order('sort_order').order('created_at'),
     supabase.from('word_examples').select('*'),
+    supabase.from('example_groups').select('*'),
     supabase.from('pages').select('*').order('sort_order').order('title'),
   ])
 
   const firstError =
     phonemes.error ||
+    sound_features.error ||
+    word_sound_features.error ||
+    phoneme_sound_features.error ||
     categories.error ||
     groups.error ||
     word_groups.error ||
@@ -57,6 +68,7 @@ async function main() {
     word_relations.error ||
     examples.error ||
     word_examples.error ||
+    example_groups.error ||
     pages.error
 
   if (firstError) {
@@ -66,6 +78,9 @@ async function main() {
 
   const snapshot: LexiconSnapshot = {
     phonemes: phonemes.data ?? [],
+    sound_features: sound_features.data ?? [],
+    word_sound_features: word_sound_features.data ?? [],
+    phoneme_sound_features: phoneme_sound_features.data ?? [],
     categories: categories.data ?? [],
     groups: groups.data ?? [],
     word_groups: word_groups.data ?? [],
@@ -74,6 +89,7 @@ async function main() {
     word_relations: word_relations.data ?? [],
     examples: examples.data ?? [],
     word_examples: word_examples.data ?? [],
+    example_groups: example_groups.data ?? [],
     pages: pages.data ?? [],
   }
 

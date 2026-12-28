@@ -16,18 +16,6 @@ create type public.enum_phoneme_position as enum (
   'coda'
 );
 
-create type public.enum_sound_feature as enum (
-  'fuzzy',
-  'soft',
-  'sharp',
-  'high',
-  'low',
-  'flow',
-  'inward',
-  'breath',
-  'sym'
-);
-
 create type public.enum_spelling_rule as enum (
   'none',
   'x_transform',

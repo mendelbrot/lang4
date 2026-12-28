@@ -34,53 +34,63 @@ society|content|8
 form|content|38
 
 ================================================================================
+## table: sound_features
+================================================================================
+name|opposite|description
+flow||flowing, airy, liquid, continuous motion
+high|low|high, small, bright, light, quick
+low|high|low, big, heavy, dark, grounded
+sharp|soft|pointy, angular, crisp, forceful
+soft|sharp|rounded, smooth, gentle, yielding
+
+================================================================================
 ## table: phonemes
 ================================================================================
 position|character|stroke_segments|complement|sound_features
-onset|b|00.10-02.11|p|soft,low
-onset|c|00.02-00.10|j|sharp,high
+onset|b|00.10-02.11|p|low,soft
+onset|c|00.02-00.10|j|high,sharp
 onset|d|00.02-02.11|t|low
-onset|f|00.10-00.11|v|sharp,flow,breath
+onset|f|00.10-00.11|v|flow,sharp
 onset|g|02.11-02.12|k|low
-onset|h|00.11-02.12|h|flow,breath
+onset|h|00.11-02.12|h|flow
 onset|j|00.02-00.10-02.11|c|high
 onset|k|02.12|g|sharp
-onset|l|00.11|r|soft,flow
-onset|m|00.02-00.10-02.12|n|soft,low,inward
-onset|n|00.02-02.12|m|soft,inward
-onset|p|00.10|b|sharp,breath
+onset|l|00.11|r|flow,soft
+onset|m|00.02-00.10-02.12|n|low,soft
+onset|n|00.02-02.12|m|soft
+onset|p|00.10|b|sharp
 onset|r|02.11|l|flow
-onset|s|00.02-00.11|z|sharp,flow,high,breath
-onset|t|00.02|d|sharp,high
-onset|v|00.10-00.11-02.11|f|soft,flow
-onset|w|00.10-02.12|w|soft,flow,low
+onset|s|00.02-00.11|z|flow,high,sharp
+onset|t|00.02|d|high,sharp
+onset|v|00.10-00.11-02.11|f|flow,soft
+onset|w|00.10-02.12|w|flow,low,soft
 onset|x|00.02-00.11-00.10|x|
-onset|y|00.11-02.11|y|soft,high
+onset|y|00.11-02.11|y|high,soft
 onset|z|00.02-00.11-02.11|s|flow
 vowel|a|01.11-10.11-12.11-21.11|a|low
 vowel|e|01.11-10.11-21.11|o|high
 vowel|i|01.11-10.11-12.11|u|high
 vowel|o|01.11-12.11-21.11|e|low
 vowel|u|10.11-12.11-21.11|i|low
-coda|b|20.10-22.11|p|soft,low
-coda|c|20.22-20.10|j|sharp,high
+coda|b|20.10-22.11|p|low,soft
+coda|c|20.22-20.10|j|high,sharp
 coda|d|20.22-22.11|t|low
-coda|f|20.10-20.11|v|sharp,flow,breath
+coda|f|20.10-20.11|v|flow,sharp
 coda|g|22.11-22.12|k|low
-coda|h|20.11-22.12|h|flow,breath
+coda|h|20.11-22.12|h|flow
 coda|j|20.22-20.10-22.11|c|high
 coda|k|22.12|g|sharp
-coda|l|20.11|r|soft,flow
-coda|m|20.22-20.10-22.12|n|soft,low,inward
-coda|n|20.22-22.12|m|soft,inward
-coda|p|20.10|b|sharp,breath
+coda|l|20.11|r|flow,soft
+coda|m|20.22-20.10-22.12|n|low,soft
+coda|n|20.22-22.12|m|soft
+coda|p|20.10|b|sharp
 coda|r|22.11|l|flow
-coda|s|20.22-20.11|z|sharp,flow,high,breath
-coda|t|20.22|d|sharp,high
-coda|v|20.10-20.11-22.11|f|soft,flow
-coda|w|20.10-22.12|w|soft,flow,low
+coda|s|20.22-20.11|z|flow,high,sharp
+coda|t|20.22|d|high,sharp
+coda|v|20.10-20.11-22.11|f|flow,soft
+coda|w|20.10-22.12|w|flow,low,soft
 coda|x|20.22-20.11-20.10|x|
-coda|y|20.11-22.11|y|soft,high
+coda|y|20.11-22.11|y|high,soft
 coda|z|20.22-20.11-22.11|s|flow
 
 ================================================================================
@@ -99,14 +109,14 @@ connector|connector|function|CV|9|word-building linkers and possessive infixes (
 degree|degree|function|CV|10|scale, grading, and polarity postfixes (1-place: X-op)
 derivation|derivation|function|CV|11|phase, configuration, participant, and framing postfixes (1-place: X-op)
 domain|domain|function|CV|12|the 8 ontological domain-shifting postfixes (1-place: X-op)
-natural-world|natural-world|content|CVN|13|physical world, materials, elements, weather
-biology|biology|content|CVN|14|living organisms, anatomy, bodily functions
-motion|motion|content|CVN|15|motion, mechanics, physical forces, actions
-artifact|artifact|content|CVN|16|artifacts, tools, technology, built spaces
-sense|sense|content|CVN|17|perception, sensory qualities, textures, evaluation
-mind|mind|content|CVN|18|cognition, emotion, volition, internal states
-society|society|content|CVN|19|society, kinship, culture, communication, art
-form|form|content|CVN|20|space, geometry, time, quantity, abstract relations
+natural-world|natural-world|content|CVN|1|physical world, materials, elements, weather
+biology|biology|content|CVN|2|living organisms, anatomy, bodily functions
+motion|motion|content|CVN|3|motion, mechanics, physical forces, actions
+artifact|artifact|content|CVN|4|artifacts, tools, technology, built spaces
+sense|sense|content|CVN|5|perception, sensory qualities, textures, evaluation
+mind|mind|content|CVN|6|cognition, emotion, volition, internal states
+society|society|content|CVN|7|society, kinship, culture, communication, art
+form|form|content|CVN|8|space, geometry, time, quantity, abstract relations
 
 ### markdown: categories.expanded_md
 --- [category: case] ---
@@ -382,50 +392,50 @@ domain|ku|sense domain; shifts stem to c2.05 (sensory quality; texture; percepti
 domain|me|mind domain; shifts stem to c2.06 (cognition; emotion; volition; internal state); 1-place postfix|3.0: bi|||6
 domain|ga|society domain; shifts stem to c2.07 (person/role; social relationship; cultural practice); 1-place postfix|3.0: lu|||7
 domain|pe|form domain; shifts stem to c2.08 (spatial/temporal relation; geometry; abstract system); 1-place postfix|3.0: re|||8
-natural-world|roc|thing; phenomenon; object; matter; substance|tp: ijo; 3.0: lus||fuzzy,soft|1
-natural-world|nom|water; liquid; fluid; wet substance; beverage|tp: telo; 3.0: fip||fuzzy,flow,soft|2
-natural-world|wur|rock; stone; metal; hard mineral; solid object|tp: kiwen; 3.0: pep||fuzzy,sharp,low|3
-natural-world|mon|clay; dough; paste; powder; semi-solid; clinging form|tp: ko; 3.0: ned||fuzzy,soft,low|4
-natural-world|nuv|air; wind; gas; atmosphere; invisible agent; spirit|tp: kon; 3.0: lun/gol||fuzzy,breath,flow|5
-natural-world|yiv|fire; heat source; chemical reaction; cooking element|tp: seli; 3.0: rag/pan||fuzzy,breath,high|6
-natural-world|sam|earth; land; soil; ground; world; territory; outdoors|tp: ma; 3.0: gad||fuzzy,low,soft|7
-natural-world|yaf|sun; light; brightness; glow; radiance; light source|tp: suno; 3.0: lab/dal||fuzzy,high,flow|8
-natural-world|wat|bump; hill; mountain; protuberance; nose; button|tp: nena; 3.0: meg||fuzzy,inward,low|9
-natural-world|ruv|hole; pit; cave; doorway; window; orifice; loop|tp: lupa; 3.0: fuv||fuzzy,flow,low|10
-natural-world|yok|grain; cereal; bread; pasta; rice; staple food|tp: pan; 3.0: yav||fuzzy,soft,inward|11
-natural-world|ler|medicine; cure; remedy; medical treatment; balm|tp: misikeke (ku); 3.0: mis||fuzzy,soft,flow|12
+natural-world|roc|thing; phenomenon; object; matter; substance|tp: ijo; 3.0: lus||soft|1
+natural-world|nom|water; liquid; fluid; wet substance; beverage|tp: telo; 3.0: fip||flow,soft|2
+natural-world|wur|rock; stone; metal; hard mineral; solid object|tp: kiwen; 3.0: pep||low,sharp|3
+natural-world|mon|clay; dough; paste; powder; semi-solid; clinging form|tp: ko; 3.0: ned||low,soft|4
+natural-world|nuv|air; wind; gas; atmosphere; invisible agent; spirit|tp: kon; 3.0: lun/gol||flow|5
+natural-world|yiv|fire; heat source; chemical reaction; cooking element|tp: seli; 3.0: rag/pan||flow,high|6
+natural-world|sam|earth; land; soil; ground; world; territory; outdoors|tp: ma; 3.0: gad||low,soft|7
+natural-world|yaf|sun; light; brightness; glow; radiance; light source|tp: suno; 3.0: lab/dal||flow,high|8
+natural-world|wat|bump; hill; mountain; protuberance; nose; button|tp: nena; 3.0: meg||low|9
+natural-world|ruv|hole; pit; cave; doorway; window; orifice; loop|tp: lupa; 3.0: fuv||flow,low|10
+natural-world|yok|grain; cereal; bread; pasta; rice; staple food|tp: pan; 3.0: yav||soft|11
+natural-world|ler|medicine; cure; remedy; medical treatment; balm|tp: misikeke (ku); 3.0: mis||flow,soft|12
 natural-world|til|star|||high|13
 natural-world|rep|moon|||high,soft|14
 natural-world|rek|lightning spark|||high,sharp|15
 natural-world||sand||||16
 natural-world||mountain||||17
-biology|zil|body; physical form; torso; organism; physical state|tp: sijelo; 3.0: yel||fuzzy,soft|1
-biology|nev|plant; vegetation; herb; grass; leaf; foliage|tp: kasi; 3.0: mal||fuzzy,soft,flow|2
+biology|zil|body; physical form; torso; organism; physical state|tp: sijelo; 3.0: yel||soft|1
+biology|nev|plant; vegetation; herb; grass; leaf; foliage|tp: kasi; 3.0: mal||flow,soft|2
 biology|not|tree|||soft|3
 biology|dan|flower|||soft|4
 biology|vic|bush||||5
 biology|cut|grass|||soft|6
-biology|yun|fruit; vegetable; edible plant part; berry; nut|tp: kili; 3.0: fid||fuzzy,soft|7
-biology|mag|fungus; mushroom; mold; lichen; spore-bearer|tp: soko (ku); 3.0: sok||fuzzy,soft,low|8
-biology|won|land animal; mammal; beast; fuzzy creature|tp: soweli; 3.0: wel||fuzzy,soft,flow|9
-biology|fen|bird; flying creature; winged animal|tp: waso; 3.0: wao||fuzzy,high,breath|10
-biology|wad|reptile; amphibian; scaly or creeping animal|tp: akesi; 3.0: tav||fuzzy,sharp,low|11
-biology|yom|fish; marine animal; aquatic creature|tp: kala; 3.0: ked||fuzzy,flow,soft|12
-biology|jar|bug; insect; ant; spider; small arthropod|tp: pipi; 3.0: mum||fuzzy,high,sharp|13
-biology|sor|head; skull; upper extremity; leading part|tp: lawa; 3.0: yob||fuzzy,low|14
-biology|gum|mouth; lips; oral cavity; jaw; beak|tp: uta; 3.0: uta||fuzzy,inward,low|15
-biology|yal|hand; arm; tactile organ; forelimb; branch-limb|tp: luka; 3.0: uka||fuzzy,soft|16
-biology|bam|foot; leg; organ of locomotion; lower limb|tp: noka; 3.0: ven||fuzzy,low|17
-biology|yuv|internal organ; stomach; belly; viscera; womb|tp: insa; 3.0: mem||fuzzy,inward,soft|18
-biology|von|heartbeating; heart; pulse organ; core vitality|tp: pilin; 3.0: gin||fuzzy,inward,soft|19
-biology|bel|skin; bark; peel; shell; hide; outer membrane|tp: selo; 3.0: bun/lin||fuzzy,flow,soft|20
-biology|nos|eat; drink; consume; swallow; ingest; nourishment|tp: moku; 3.0: neg/yod||fuzzy,inward,soft|21
-biology|lib|sleep; rest; slumber; dormant state|tp: lape; 3.0: den/pid||fuzzy,soft,breath|22
-biology|yam|sex; sexual or intimate bodily union; mate|tp: unpa; 3.0: upa||fuzzy,soft|23
-biology|lan|dead; dying; death; lifeless; fatal|tp: moli; 3.0: wul||fuzzy,low,soft|24
-biology|yul|female; woman; feminine; maternal|tp: meli; 3.0: mel||fuzzy,soft|25
-biology|nuf|male; man; masculine; paternal|tp: mije; 3.0: men||fuzzy,soft|26
-biology|meb|non-binary; transgender; gender-diverse; queer|tp: tonsi (ku); 3.0: ton||fuzzy,soft|27
+biology|yun|fruit; vegetable; edible plant part; berry; nut|tp: kili; 3.0: fid||soft|7
+biology|mag|fungus; mushroom; mold; lichen; spore-bearer|tp: soko (ku); 3.0: sok||low,soft|8
+biology|won|land animal; mammal; beast; fuzzy creature|tp: soweli; 3.0: wel||flow,soft|9
+biology|fen|bird; flying creature; winged animal|tp: waso; 3.0: wao||flow,high|10
+biology|wad|reptile; amphibian; scaly or creeping animal|tp: akesi; 3.0: tav||low,sharp|11
+biology|yom|fish; marine animal; aquatic creature|tp: kala; 3.0: ked||flow,soft|12
+biology|jar|bug; insect; ant; spider; small arthropod|tp: pipi; 3.0: mum||high,sharp|13
+biology|sor|head; skull; upper extremity; leading part|tp: lawa; 3.0: yob||low|14
+biology|gum|mouth; lips; oral cavity; jaw; beak|tp: uta; 3.0: uta||low|15
+biology|yal|hand; arm; tactile organ; forelimb; branch-limb|tp: luka; 3.0: uka||soft|16
+biology|bam|foot; leg; organ of locomotion; lower limb|tp: noka; 3.0: ven||low|17
+biology|yuv|internal organ; stomach; belly; viscera; womb|tp: insa; 3.0: mem||soft|18
+biology|von|heartbeating; heart; pulse organ; core vitality|tp: pilin; 3.0: gin||soft|19
+biology|bel|skin; bark; peel; shell; hide; outer membrane|tp: selo; 3.0: bun/lin||flow,soft|20
+biology|nos|eat; drink; consume; swallow; ingest; nourishment|tp: moku; 3.0: neg/yod||soft|21
+biology|lib|sleep; rest; slumber; dormant state|tp: lape; 3.0: den/pid||flow,soft|22
+biology|yam|sex; sexual or intimate bodily union; mate|tp: unpa; 3.0: upa||soft|23
+biology|lan|dead; dying; death; lifeless; fatal|tp: moli; 3.0: wul||low,soft|24
+biology|yul|female; woman; feminine; maternal|tp: meli; 3.0: mel||soft|25
+biology|nuf|male; man; masculine; paternal|tp: mije; 3.0: men||soft|26
+biology|meb|non-binary; transgender; gender-diverse; queer|tp: tonsi (ku); 3.0: ton||soft|27
 biology|tiv|wing fin||||28
 biology|hul|tail rudder||||29
 biology|tok|tooth|||sharp|30
@@ -435,24 +445,24 @@ biology|beg|shell||||33
 biology|jeg|antenna||||34
 biology|wud|bone||||35
 biology|ver|heartbeating|||flow|36
-biology|for|breathing|||soft,flow|37
+biology|for|breathing|||flow,soft|37
 biology|bon|digesting metabolize|||soft|38
 biology||dog||||39
 biology||cat||||40
 biology||horse||||41
-motion|ral|move; motion; travel; go; shift; kinetic displacement|tp: tawa; 3.0: pim||fuzzy,flow|1
-motion|lur|arrive; come; become; emerge; happen; summon|tp: kama; 3.0: mog||fuzzy,flow|2
-motion|mol|stay; wait; endure; remain; keep; protect; conserve|tp: awen; 3.0: wog||fuzzy,soft,inward|3
-motion|yic|do; act; work; make; build; construct; labor|tp: pali; 3.0: fam||fuzzy,sharp|4
-motion|wif|give; send; emit; release; put; provide; transfer|tp: pana; 3.0: fap||fuzzy,breath,flow|5
-motion|nob|have; hold; carry; contain; grasp; retain|tp: jo; 3.0: tus||fuzzy,inward,soft|6
-motion|sum|take; seize; grab; capture; catch; appropriate|tp: lanpan (ku); 3.0: lan||fuzzy,sharp,high|7
-motion|sir|hunt; forage; search for; pursue; gather|tp: alasa; 3.0: kog||fuzzy,flow,sharp|8
-motion|rab|split; cut; slice; divide; sever; chop; piece|tp: kipisi (ku); 3.0: isi||fuzzy,sharp,high|9
-motion|mac|break; damage; shatter; botch; harm; disrupt|tp: pakala; 3.0: fis||fuzzy,sharp|10
-motion|hiv|fight; battle; struggle; compete; collide; challenge|tp: utala; 3.0: gal||fuzzy,sharp|11
-motion|zem|open; begin; start; turn on; initiate; unlock|tp: open; 3.0: pes||fuzzy,sharp,breath|12
-motion|lun|finish; end; close; complete; stop; extinguish|tp: pini; 3.0: gon||fuzzy,low,inward|13
+motion|ral|move; motion; travel; go; shift; kinetic displacement|tp: tawa; 3.0: pim||flow|1
+motion|lur|arrive; come; become; emerge; happen; summon|tp: kama; 3.0: mog||flow|2
+motion|mol|stay; wait; endure; remain; keep; protect; conserve|tp: awen; 3.0: wog||soft|3
+motion|yic|do; act; work; make; build; construct; labor|tp: pali; 3.0: fam||sharp|4
+motion|wif|give; send; emit; release; put; provide; transfer|tp: pana; 3.0: fap||flow|5
+motion|nob|have; hold; carry; contain; grasp; retain|tp: jo; 3.0: tus||soft|6
+motion|sum|take; seize; grab; capture; catch; appropriate|tp: lanpan (ku); 3.0: lan||high,sharp|7
+motion|sir|hunt; forage; search for; pursue; gather|tp: alasa; 3.0: kog||flow,sharp|8
+motion|rab|split; cut; slice; divide; sever; chop; piece|tp: kipisi (ku); 3.0: isi||high,sharp|9
+motion|mac|break; damage; shatter; botch; harm; disrupt|tp: pakala; 3.0: fis||sharp|10
+motion|hiv|fight; battle; struggle; compete; collide; challenge|tp: utala; 3.0: gal||sharp|11
+motion|zem|open; begin; start; turn on; initiate; unlock|tp: open; 3.0: pes||flow,sharp|12
+motion|lun|finish; end; close; complete; stop; extinguish|tp: pini; 3.0: gon||low|13
 motion|bub|crawl|||low|14
 motion|vuf|walk||||15
 motion|zas|run||||16
@@ -467,18 +477,18 @@ motion||push compress||||24
 motion||pull stretch||||25
 motion||expand diffuse||||26
 motion||contract concentrate||||27
-artifact|tun|tool; implement; machine; device; apparatus|tp: ilo; 3.0: vus||fuzzy,sharp|1
-artifact|lad|container; vessel; bag; box; bowl; cup; drawer|tp: poki; 3.0: kos||fuzzy,inward,low|2
-artifact|wom|indoor space; room; house; building; shelter; chamber|tp: tomo; 3.0: pob||fuzzy,low,inward|3
-artifact|lom|flat surface; horizontal surface; table; bed; floor; platform; stage|tp: supa; 3.0: nav||fuzzy|4
-artifact|wir|cloth; fabric; clothing; textile; curtain; privacy layer|tp: len; 3.0: len||fuzzy,flow,soft|5
-artifact|yip|flat object; flat thin object; page; book; card; document; screen|tp: lipu; 3.0: seg||fuzzy,soft,high|6
-artifact|kal|cord; string; rope; thread; hair; wire; filament|tp: linja; 3.0: yul||fuzzy,flow,soft|7
-artifact|mud|rod; stick; branch; pole; shaft; long rigid object|tp: palisa; 3.0: nig||fuzzy,sharp|8
-artifact|kek|block; cube; square; brick; angular polyhedron; step|tp: leko (ku); 3.0: vav||fuzzy,sharp,sym|9
+artifact|tun|tool; implement; machine; device; apparatus|tp: ilo; 3.0: vus||sharp|1
+artifact|lad|container; vessel; bag; box; bowl; cup; drawer|tp: poki; 3.0: kos||low|2
+artifact|wom|indoor space; room; house; building; shelter; chamber|tp: tomo; 3.0: pob||low|3
+artifact|lom|flat surface; horizontal surface; table; bed; floor; platform; stage|tp: supa; 3.0: nav|||4
+artifact|wir|cloth; fabric; clothing; textile; curtain; privacy layer|tp: len; 3.0: len||flow,soft|5
+artifact|yip|flat object; flat thin object; page; book; card; document; screen|tp: lipu; 3.0: seg||high,soft|6
+artifact|kal|cord; string; rope; thread; hair; wire; filament|tp: linja; 3.0: yul||flow,soft|7
+artifact|mud|rod; stick; branch; pole; shaft; long rigid object|tp: palisa; 3.0: nig||sharp|8
+artifact|kek|block; cube; square; brick; angular polyhedron; step|tp: leko (ku); 3.0: vav||sharp|9
 artifact|nem|ball||||10
 artifact|lin|wheel||||11
-artifact|lut|money; currency; wealth; trade medium; resource store|tp: mani; 3.0: gan||fuzzy,low|12
+artifact|lut|money; currency; wealth; trade medium; resource store|tp: mani; 3.0: gan||low|12
 artifact|sip|arch|||high|13
 artifact|zet|machine||||14
 artifact|cor|ramp incline||||15
@@ -492,64 +502,64 @@ artifact||drain||||22
 artifact||basin tub||||23
 artifact||vehicle ship||||24
 artifact||ornament gem||||25
-sense|ran|see; look; watch; observe; examine; visual perception|tp: lukin; 3.0: som||fuzzy,high|1
-sense|wev|hear; listen; auditory perception; attend to sound|tp: kute; 3.0: tun||fuzzy,high,flow|2
-sense|lel|sound; noise; voice; resonance; acoustic vibration|tp: kalama; 3.0: sul||fuzzy,flow,breath|3
-sense|mul|color; hue; pigment; dye; chromatic quality|tp: kule; 3.0: non||fuzzy,flow|4
-sense|wil|white; pale; light-colored; bleached|tp: walo; 3.0: kap||fuzzy,soft,breath|5
-sense|tom|black; dark; unlit; shadow-colored|tp: pimeja; 3.0: kev||fuzzy,low,inward|6
+sense|ran|see; look; watch; observe; examine; visual perception|tp: lukin; 3.0: som||high|1
+sense|wev|hear; listen; auditory perception; attend to sound|tp: kute; 3.0: tun||flow,high|2
+sense|lel|sound; noise; voice; resonance; acoustic vibration|tp: kalama; 3.0: sul||flow|3
+sense|mul|color; hue; pigment; dye; chromatic quality|tp: kule; 3.0: non||flow|4
+sense|wil|white; pale; light-colored; bleached|tp: walo; 3.0: kap||flow,soft|5
+sense|tom|black; dark; unlit; shadow-colored|tp: pimeja; 3.0: kev||low|6
 sense||grey||||7
 sense||brown||||8
-sense|nif|red; crimson; warm-hued; scarlet|tp: loje; 3.0: tes||fuzzy,sharp,high|9
-sense|den|yellow; amber; golden; sunlit-hued|tp: jelo; 3.0: gus||fuzzy,high,flow|10
-sense|nel|blue; cool-hued; azure|tp: laso; 3.0: fev/tos||fuzzy,flow,soft|11
+sense|nif|red; crimson; warm-hued; scarlet|tp: loje; 3.0: tes||high,sharp|9
+sense|den|yellow; amber; golden; sunlit-hued|tp: jelo; 3.0: gus||flow,high|10
+sense|nel|blue; cool-hued; azure|tp: laso; 3.0: fev/tos||flow,soft|11
 sense||green; viridian||||12
 sense||magenta; violet; purple||||13
 sense||cyan||||14
 sense|zed|taste||||15
-sense|mev|sweet; fragrant; pleasant-tasting; cute; gentle|tp: suwi; 3.0: pap/tip/hip||fuzzy,soft,high|16
+sense|mev|sweet; fragrant; pleasant-tasting; cute; gentle|tp: suwi; 3.0: pap/tip/hip||high,soft|16
 sense||salty||||17
-sense|mut|spice; seasoning; ornament; extra sensory zest|tp: namako (ku); 3.0: ako||fuzzy,sharp,flow|18
-sense|ras|disgusting; foul; toxic; rotting; unsanitary; filthy|tp: jaki; 3.0: wub||fuzzy,sharp,low|19
-sense|lig|new; fresh; young; novel; unspoiled|tp: sin; 3.0: sin/ful||fuzzy,high,sharp|20
-sense|yef|strange; unusual; eccentric; altered; intoxicated|tp: nasa; 3.0: yem||fuzzy,flow|21
-sense|lor|strong; powerful; intense; energetic; forceful|tp: wawa; 3.0: dun||fuzzy,low|22
+sense|mut|spice; seasoning; ornament; extra sensory zest|tp: namako (ku); 3.0: ako||flow,sharp|18
+sense|ras|disgusting; foul; toxic; rotting; unsanitary; filthy|tp: jaki; 3.0: wub||low,sharp|19
+sense|lig|new; fresh; young; novel; unspoiled|tp: sin; 3.0: sin/ful||high,sharp|20
+sense|yef|strange; unusual; eccentric; altered; intoxicated|tp: nasa; 3.0: yem||flow|21
+sense|lor|strong; powerful; intense; energetic; forceful|tp: wawa; 3.0: dun||low|22
 sense|ged|feel-touch|||soft|23
 sense|ket|warm||||24
-sense|tet|cold; cool; frigid; chilled; raw/uncooked|tp: lete; 3.0: rap/kun||fuzzy,sharp,high|25
+sense|tet|cold; cool; frigid; chilled; raw/uncooked|tp: lete; 3.0: rap/kun||high,sharp|25
 sense||harmony||||26
-mind|fum|feel; emotion; experience; intuition; internal state|tp: pilin; 3.0: tad||fuzzy,inward,soft|1
-mind|pom|know; understand; skill; wisdom; cognition; memory|tp: sona; 3.0: son||fuzzy,inward|2
-mind|wor|control; lead; guide; plan; regulate; govern; decide|tp: lawa; 3.0: lam||fuzzy,low|3
-mind|sun|love; affection; compassion; care; deep respect|tp: olin; 3.0: sen||fuzzy,soft,inward|4
-mind|zar|fear; terror; horror; dread; monster; alarm|tp: monsuta (ku); 3.0: bod/pav||fuzzy,sharp,low|5
-mind|mim|play; game; art; recreation; amusement; humor|tp: musi; 3.0: umi||fuzzy,soft,high|6
-mind|miv|sacred; awe-inspiring; transcendent; spiritual; lofty|tp: sewi; 3.0: ewi||fuzzy,breath,high|7
-mind|yag|bad; harmful; negative; defective; problematic|tp: ike; 3.0: rum||fuzzy,sharp|8
-mind|zom|good; positive; harmonious; beneficial; simple; valid|tp: pona; 3.0: hol/fud||fuzzy,soft,sym|9
-mind|wag|awesome; epic; marvelous; extraordinary; sublime|tp: epiku (ku); 3.0: tag||fuzzy,high|10
+mind|fum|feel; emotion; experience; intuition; internal state|tp: pilin; 3.0: tad||soft|1
+mind|pom|know; understand; skill; wisdom; cognition; memory|tp: sona; 3.0: son|||2
+mind|wor|control; lead; guide; plan; regulate; govern; decide|tp: lawa; 3.0: lam||low|3
+mind|sun|love; affection; compassion; care; deep respect|tp: olin; 3.0: sen||soft|4
+mind|zar|fear; terror; horror; dread; monster; alarm|tp: monsuta (ku); 3.0: bod/pav||low,sharp|5
+mind|mim|play; game; art; recreation; amusement; humor|tp: musi; 3.0: umi||high,soft|6
+mind|miv|sacred; awe-inspiring; transcendent; spiritual; lofty|tp: sewi; 3.0: ewi||flow,high|7
+mind|yag|bad; harmful; negative; defective; problematic|tp: ike; 3.0: rum||sharp|8
+mind|zom|good; positive; harmonious; beneficial; simple; valid|tp: pona; 3.0: hol/fud||soft|9
+mind|wag|awesome; epic; marvelous; extraordinary; sublime|tp: epiku (ku); 3.0: tag||high|10
 mind|zag|think; ponder; reflect||||11
 mind||memory remember||||12
-society|wol|person; human; somebody; conscious agent|tp: jan; 3.0: yan||fuzzy,soft|1
-society|non|parent; ancestor; creator; caretaker; sustainer; origin|tp: mama; 3.0: leg||fuzzy,inward,sym|2
-society|mat|group; community; society; team; company; tribe|tp: kulupu; 3.0: kua||fuzzy,low,inward|3
-society|zir|communicate; speak; say; language; discourse|tp: toki; 3.0: tok||fuzzy,flow|4
-society|bim|name; word; term; title; lexical identifier|tp: nimi; 3.0: nim||fuzzy,inward|5
-society|wot|image; picture; symbol; mark; writing; representation|tp: sitelen; 3.0: mev||fuzzy,high|6
-society|fir|way; path; method; custom; doctrine; tradition; system|tp: nasin; 3.0: bed||fuzzy,flow|7
-society|ror|market; trade; exchange; shop; business transaction|tp: esun; 3.0: esu||fuzzy,flow|8
-form|tul|size; magnitude; scale; dimension; extent; bulk|tp: suli/lili; neutral scale root||fuzzy,low|1
-form|wak|time; duration; moment; period; occasion; tempo|tp: tenpo; 3.0: epo||fuzzy,flow|2
-form|rol|center; inside; interior; core; midst|tp: insa; 3.0: yin||fuzzy,inward|3
-form|ren|front; face; anterior; wall; foremost surface|tp: sinpin; 3.0: pin/vog||fuzzy,high|4
-form|wod|back; rear; behind; posterior|tp: monsi; 3.0: his||fuzzy,low|5
-form|vum|side; hip; edge; vicinity; adjacency; flank|tp: poka; 3.0: ben||fuzzy,soft|6
-form|wit|top; area above; summit; elevation; upper part|tp: sewi; 3.0: lub||fuzzy,high|7
-form|nag|bottom; area below; base; foundation; downward|tp: anpa; 3.0: yim/rid||fuzzy,low|8
-form|hum|round; circle; sphere; ball; wheel; cycle; loop|tp: sike; 3.0: big||fuzzy,flow,sym|9
-form|mem|same; similar; equal; parallel; peer; counterpart|tp: sama; 3.0: sam||fuzzy,sym|10
-form|hil|different; other; altered; distinct; change; variation|tp: ante; 3.0: yig||fuzzy,sharp|11
-form|tar|number; count; quantity; math; rank|tp: nanpa; 3.0: bis||fuzzy|12
+society|wol|person; human; somebody; conscious agent|tp: jan; 3.0: yan||soft|1
+society|non|parent; ancestor; creator; caretaker; sustainer; origin|tp: mama; 3.0: leg|||2
+society|mat|group; community; society; team; company; tribe|tp: kulupu; 3.0: kua||low|3
+society|zir|communicate; speak; say; language; discourse|tp: toki; 3.0: tok||flow|4
+society|bim|name; word; term; title; lexical identifier|tp: nimi; 3.0: nim|||5
+society|wot|image; picture; symbol; mark; writing; representation|tp: sitelen; 3.0: mev||high|6
+society|fir|way; path; method; custom; doctrine; tradition; system|tp: nasin; 3.0: bed||flow|7
+society|ror|market; trade; exchange; shop; business transaction|tp: esun; 3.0: esu||flow|8
+form|tul|size; magnitude; scale; dimension; extent; bulk|tp: suli/lili; neutral scale root||low|1
+form|wak|time; duration; moment; period; occasion; tempo|tp: tenpo; 3.0: epo||flow|2
+form|rol|center; inside; interior; core; midst|tp: insa; 3.0: yin|||3
+form|ren|front; face; anterior; wall; foremost surface|tp: sinpin; 3.0: pin/vog||high|4
+form|wod|back; rear; behind; posterior|tp: monsi; 3.0: his||low|5
+form|vum|side; hip; edge; vicinity; adjacency; flank|tp: poka; 3.0: ben||soft|6
+form|wit|top; area above; summit; elevation; upper part|tp: sewi; 3.0: lub||high|7
+form|nag|bottom; area below; base; foundation; downward|tp: anpa; 3.0: yim/rid||low|8
+form|hum|round; circle; sphere; ball; wheel; cycle; loop|tp: sike; 3.0: big||flow|9
+form|mem|same; similar; equal; parallel; peer; counterpart|tp: sama; 3.0: sam|||10
+form|hil|different; other; altered; distinct; change; variation|tp: ante; 3.0: yig||sharp|11
+form|tar|number; count; quantity; math; rank|tp: nanpa; 3.0: bis|||12
 form|lub|logical and; logical and (conjunction: TT). both A and B. 2-place truth gate|3.1: no|||13
 form|kum|logical or; logical or (inclusive disjunction: TT; TF; FT). A; B; or both. 2-place truth gate|3.1: ya|||14
 form|zek|logical xor; logical xor (exclusive disjunction: TF; FT). either A or B; but not both. 2-place truth gate|3.1: vu|||15
@@ -562,7 +572,7 @@ form|lag|knot||||21
 form|wis|spiral||||22
 form|zic|twist||||23
 form|ber|bend||||24
-form|sen|order organized|||sym|25
+form|sen|order organized||||25
 form|cod|chaos||||26
 form|ced|sequence||||27
 form|bem|level layer||||28
@@ -882,145 +892,163 @@ ye|x_transform|yex
 ================================================================================
 ## table: examples
 ================================================================================
-key|zirkekpemim|english|tokipona|ithkuil
-e001||as a child, i lived near the sea.||
-e002||everyone came except sam.||
-e003||he signed the letter on her behalf.||
-e004||i am cold.||
-e005||i am thinking about the journey.||
-e006||i bought bread for five coins.||
-e007||i broke the cup.||
-e008||i cooked dinner for my sister.||
-e009||i cut the bread with a knife.||
-e010||i drank tea instead of coffee.||
-e011||i drink tea with milk.||
-e012||i fear the dark.||
-e013|MiEs WifGuAt YipOm WolZomViMiOs|i gave my friend the book.||
-e014||i have worked here since dawn.||
-e015||i looked at a bird.||
-e016||i read until midnight.||
-e017||i saw a bird.||
-e018||i slept for three hours.||
-e019||i sold the book for five coins.||
-e020||i thanked her for the help.||
-e021||i think this: it will rain.||
-e022||i traded a coat for a hat.||
-e023||i walked with my friend.||
-e024||i wrote the essay spending two hours.||
-e025||in case of rain, we stay inside.||
-e026||in terms of cost, it is cheap.||
-e027||it might rain. if so, we stay inside.||
-e028||it rained hard. however, we went out.||
-e029||it rained. therefore, we stayed inside.||
-e030||koalas survive on leaves.||
-e031||sadly, the train left.||
-e032||sam, come here.||
-e033||she baked bread using flour.||
-e034||she cooked. meanwhile, i cleaned.||
-e035||she ran like a deer.||
-e036||she ran quickly.||
-e037||she sent the message by mail.||
-e038||she shouted toward the valley.||
-e039||she told sam a story about the war.||
-e040||she walked from the house to the river.||
-e041||she works as a doctor.||
-e042||strangely, the door was open.||
-e043||the ice melted from a solid into water.||
-e044||the lamp runs on oil.||
-e045||the rain stopped. after that, we went outside.||
-e046||the river flows.||
-e047||the sun rose. until then, we waited.||
-e048||the tree is taller than the house.||
-e049||the water is cold.||
-e050||the water is in the cup.||
-e051||to me, it is cold.||
-e052||we could walk. instead of that, let us rest.||
-e053||we met at noon.||
-e054||we need food. for that purpose, we went out.||
-e055||we solved the problem using math.||
-e056||we stayed inside because of the rain.||
-e057||we traveled without a map.||
-e058||we walked for five kilometers.||
-e059||we walked through the forest.||
-e060||we went out despite the rain.||
-e061||we went out for food.||
+key|zirkekpemim|english|tokipona|ithkuil|sort_order
+e001|MiEs WifGuAt YipOm WolZomViMiOs|i gave my friend the book.|||1
+e002||she ran quickly.|||2
+e003||the tree is taller than the house.|||3
+e004||i broke the cup.|||4
+e005||i saw a bird.|||5
+e006||the water is cold.|||6
+e007||the river flows.|||7
+e008||i think this: it will rain.|||8
+e009||she told sam a story about the war.|||9
+e010||i cooked dinner for my sister.|||10
+e011||he signed the letter on her behalf.|||11
+e012||i am thinking about the journey.|||12
+e013||i fear the dark.|||13
+e014||i am cold.|||14
+e015||the water is in the cup.|||15
+e016||we met at noon.|||16
+e017||she cooked. meanwhile, i cleaned.|||17
+e018||we walked for five kilometers.|||18
+e019||i slept for three hours.|||19
+e020||she walked from the house to the river.|||20
+e021||i have worked here since dawn.|||21
+e022||the ice melted from a solid into water.|||22
+e023||the rain stopped. after that, we went outside.|||23
+e024||she shouted toward the valley.|||24
+e025||i read until midnight.|||25
+e026||i sold the book for five coins.|||26
+e027||the sun rose. until then, we waited.|||27
+e028||we walked through the forest.|||28
+e029||she sent the message by mail.|||29
+e030||she ran like a deer.|||30
+e031||i cut the bread with a knife.|||31
+e032||we solved the problem using math.|||32
+e033||i walked with my friend.|||33
+e034||i drink tea with milk.|||34
+e035||we traveled without a map.|||35
+e036||everyone came except sam.|||36
+e037||we stayed inside because of the rain.|||37
+e038||i thanked her for the help.|||38
+e039||it rained. therefore, we stayed inside.|||39
+e040||we went out for food.|||40
+e041||we need food. for that purpose, we went out.|||41
+e042||in case of rain, we stay inside.|||42
+e043||it might rain. if so, we stay inside.|||43
+e044||we went out despite the rain.|||44
+e045||it rained hard. however, we went out.|||45
+e046||sam, come here.|||46
+e047||sadly, the train left.|||47
+e048||strangely, the door was open.|||48
+e049||she works as a doctor.|||49
+e050||as a child, i lived near the sea.|||50
+e051||to me, it is cold.|||51
+e052||in terms of cost, it is cheap.|||52
+e053||i drank tea instead of coffee.|||53
+e054||we could walk. instead of that, let us rest.|||54
+e055||the lamp runs on oil.|||55
+e056||she baked bread using flour.|||56
+e057||i wrote the essay spending two hours.|||57
+e058||i bought bread for five coins.|||58
+e059||koalas survive on leaves.|||59
+e060||i looked at a bird.|||60
+e061||i traded a coat for a hat.|||61
 
 ================================================================================
 ## table: word_examples
 ================================================================================
 word|example|highlight
-oc|e001|case.essive.stage
-un|e002|case.abessive.exclusory
-on|e003|case.beneficiary.proxy
-et|e004|case.experiencer.sensation
-ok|e005|case.topic.cognition
-af|e006|case.consumptive.trade.away
-om|e007|case.accusative.patient
-on|e008|case.beneficiary.benefit
-ur|e009|case.instrumental.tool
-og|e010|case.substitutive.replacement
-is|e011|case.comitative.accompaniment
-et|e012|case.experiencer.emotion
-es|e013|case.nominative.agent
-om|e013|case.accusative.theme.transferred
-os|e013|case.recipient.transfer
-ac|e014|case.ablative.temporal.start
-es|e015|case.nominative.agent
-om|e015|case.accusative.theme.stimulus
-an|e016|case.allative.temporal.end
-et|e017|case.experiencer.perception
-om|e017|case.accusative.theme.stimulus
-ik|e018|case.extent.temporal
-an|e019|case.allative.exchange.gain
-ot|e020|case.causal.reciprocity
-om|e021|case.accusative.clause.object
-af|e022|case.consumptive.trade.away
-es|e022|case.nominative.agent
-om|e022|case.accusative.theme.transferred
-is|e023|case.comitative.companion
-af|e024|case.consumptive.expenditure
-av|e025|case.conditional.condition
-ov|e026|case.perspective.domain
-av|e027|case.conditional.discourse.condition
-ib|e028|case.concessive.discourse.contrast
-ot|e029|case.causal.discourse.consequence
-af|e030|case.consumptive.sustenance
-uv|e031|case.affective.attitude
-as|e032|case.vocative.address
-af|e033|case.consumptive.material
-in|e034|case.locative.discourse.concurrent
-us|e035|case.manner.similative
-es|e036|case.nominative.actor
-us|e036|case.manner.quality
-ut|e037|case.perlative.channel
-an|e038|case.allative.spatial.direction
-ok|e039|case.topic.discourse
-os|e039|case.recipient.communication
-ac|e040|case.ablative.spatial.origin
-an|e040|case.allative.spatial.destination
-oc|e041|case.essive.capacity
-ic|e042|case.assessive.evaluation
-ac|e043|case.ablative.state.origin
-an|e043|case.allative.state.result
-af|e044|case.consumptive.fuel
-ac|e045|case.ablative.discourse.sequence
-om|e046|case.accusative.subject.process
-an|e047|case.allative.discourse.endpoint
-es|e048|case.nominative.comparee
-om|e048|case.accusative.standard
-om|e049|case.accusative.subject.stative
-in|e050|case.locative.spatial
+es|e001|case.nominative.agent
+om|e001|case.accusative.theme.transferred
+os|e001|case.recipient.transfer
+es|e002|case.nominative.actor
+us|e002|case.manner.quality
+es|e003|case.nominative.comparee
+om|e003|case.accusative.standard
+om|e004|case.accusative.patient
+et|e005|case.experiencer.perception
+om|e005|case.accusative.theme.stimulus
+om|e006|case.accusative.subject.stative
+om|e007|case.accusative.subject.process
+om|e008|case.accusative.clause.object
+ok|e009|case.topic.discourse
+os|e009|case.recipient.communication
+on|e010|case.beneficiary.benefit
+on|e011|case.beneficiary.proxy
+ok|e012|case.topic.cognition
+et|e013|case.experiencer.emotion
+et|e014|case.experiencer.sensation
+in|e015|case.locative.spatial
+in|e016|case.locative.temporal
+in|e017|case.locative.discourse.concurrent
+ik|e018|case.extent.spatial
+ik|e019|case.extent.temporal
+ac|e020|case.ablative.spatial.origin
+an|e020|case.allative.spatial.destination
+ac|e021|case.ablative.temporal.start
+ac|e022|case.ablative.state.origin
+an|e022|case.allative.state.result
+ac|e023|case.ablative.discourse.sequence
+an|e024|case.allative.spatial.direction
+an|e025|case.allative.temporal.end
+an|e026|case.allative.exchange.gain
+an|e027|case.allative.discourse.endpoint
+ut|e028|case.perlative.spatial.path
+ut|e029|case.perlative.channel
+us|e030|case.manner.similative
+ur|e031|case.instrumental.tool
+ur|e032|case.instrumental.means
+is|e033|case.comitative.companion
+is|e034|case.comitative.accompaniment
+un|e035|case.abessive.absence
+un|e036|case.abessive.exclusory
+ot|e037|case.causal.cause
+ot|e038|case.causal.reciprocity
+ot|e039|case.causal.discourse.consequence
+ob|e040|case.purposive.goal
+ob|e041|case.purposive.discourse.purpose
+av|e042|case.conditional.condition
+av|e043|case.conditional.discourse.condition
+ib|e044|case.concessive.obstacle
+ib|e045|case.concessive.discourse.contrast
+as|e046|case.vocative.address
+uv|e047|case.affective.attitude
+ic|e048|case.assessive.evaluation
+oc|e049|case.essive.capacity
+oc|e050|case.essive.stage
 ov|e051|case.perspective.viewpoint
-og|e052|case.substitutive.discourse.alternative
-in|e053|case.locative.temporal
-ob|e054|case.purposive.discourse.purpose
-ur|e055|case.instrumental.means
-ot|e056|case.causal.cause
-un|e057|case.abessive.absence
-ik|e058|case.extent.spatial
-ut|e059|case.perlative.spatial.path
-ib|e060|case.concessive.obstacle
-ob|e061|case.purposive.goal
+ov|e052|case.perspective.domain
+og|e053|case.substitutive.replacement
+og|e054|case.substitutive.discourse.alternative
+af|e055|case.consumptive.fuel
+af|e056|case.consumptive.material
+af|e057|case.consumptive.expenditure
+af|e058|case.consumptive.trade.away
+af|e059|case.consumptive.sustenance
+es|e060|case.nominative.agent
+om|e060|case.accusative.theme.stimulus
+af|e061|case.consumptive.trade.away
+es|e061|case.nominative.agent
+om|e061|case.accusative.theme.transferred
+
+================================================================================
+## table: example_groups
+================================================================================
+example|group
+e001|core arguments
+e002|core arguments
+e003|core arguments
+e004|core arguments
+e005|core arguments
+e037|reason quartet
+e040|reason quartet
+e042|reason quartet
+e044|reason quartet
+e015|space & time
+e016|space & time
+e020|space & time
+e028|space & time
 
 ================================================================================
 ## table: pages
