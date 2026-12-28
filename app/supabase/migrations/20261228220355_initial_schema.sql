@@ -71,6 +71,17 @@ CREATE TABLE "public"."pages" (
 ALTER TABLE "public"."pages"
   ENABLE ROW LEVEL SECURITY;
 
+CREATE TABLE "public"."phoneme_sound_features" (
+  "phoneme_id"       uuid                     NOT NULL,
+  "sound_feature_id" uuid                     NOT NULL,
+  "created_at"       timestamp with time zone NOT NULL DEFAULT now(),
+  "updated_at"       timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT "phoneme_sound_features_pkey" PRIMARY KEY (phoneme_id, sound_feature_id)
+);
+
+ALTER TABLE "public"."phoneme_sound_features"
+  ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE "public"."phonemes" (
   "id" uuid NOT NULL DEFAULT gen_random_uuid(),
   CONSTRAINT "phonemes_pkey" PRIMARY KEY (id)
@@ -92,6 +103,21 @@ CREATE TABLE "public"."relation_types" (
 );
 
 ALTER TABLE "public"."relation_types"
+  ENABLE ROW LEVEL SECURITY;
+
+CREATE TABLE "public"."sound_features" (
+  "id"                  uuid                     NOT NULL DEFAULT gen_random_uuid(),
+  "name"                text                     NOT NULL,
+  "description"         text                     NOT NULL DEFAULT ''::text,
+  "opposite_feature_id" uuid,
+  "created_at"          timestamp with time zone NOT NULL DEFAULT now(),
+  "updated_at"          timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT "sound_features_name_key" UNIQUE (name),
+  CONSTRAINT "sound_features_no_self_opposite" CHECK ((opposite_feature_id <> id)),
+  CONSTRAINT "sound_features_pkey" PRIMARY KEY (id)
+);
+
+ALTER TABLE "public"."sound_features"
   ENABLE ROW LEVEL SECURITY;
 
 CREATE TABLE "public"."word_examples" (
@@ -134,14 +160,28 @@ CREATE TABLE "public"."word_relations" (
 ALTER TABLE "public"."word_relations"
   ENABLE ROW LEVEL SECURITY;
 
+CREATE TABLE "public"."word_sound_features" (
+  "word_id"          uuid                     NOT NULL,
+  "sound_feature_id" uuid                     NOT NULL,
+  "created_at"       timestamp with time zone NOT NULL DEFAULT now(),
+  "updated_at"       timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT "word_sound_features_pkey" PRIMARY KEY (word_id, sound_feature_id)
+);
+
+ALTER TABLE "public"."word_sound_features"
+  ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE "public"."words" (
-  "id"          uuid   NOT NULL DEFAULT gen_random_uuid(),
-  "category_id" uuid   NOT NULL,
+  "id"          uuid                     NOT NULL DEFAULT gen_random_uuid(),
+  "category_id" uuid                     NOT NULL,
   "spelling"    text,
-  "definition"  text[] NOT NULL DEFAULT '{}'::text[],
-  "expanded_md" text   NOT NULL DEFAULT ''::text,
-  "origins"     text   NOT NULL DEFAULT ''::text,
+  "definition"  text[]                   NOT NULL DEFAULT '{}'::text[],
+  "expanded_md" text                     NOT NULL DEFAULT ''::text,
+  "origins"     text                     NOT NULL DEFAULT ''::text,
   "derivation"  jsonb,
+  "sort_order"  integer                  NOT NULL DEFAULT 0,
+  "created_at"  timestamp with time zone NOT NULL DEFAULT now(),
+  "updated_at"  timestamp with time zone NOT NULL DEFAULT now(),
   CONSTRAINT "words_pkey" PRIMARY KEY (id),
   CONSTRAINT "words_spelling_key" UNIQUE (spelling)
 );
@@ -175,37 +215,10 @@ ALTER TABLE "public"."phonemes"
 ALTER TABLE "public"."phonemes"
   ADD COLUMN "complement_phoneme_id" uuid NOT NULL;
 
-CREATE TYPE "public"."enum_sound_feature" AS ENUM (
-  'fuzzy',
-  'soft',
-  'sharp',
-  'high',
-  'low',
-  'flow',
-  'inward',
-  'breath',
-  'sym'
-);
-
-ALTER TABLE "public"."phonemes"
-  ADD COLUMN "sound_features" public.enum_sound_feature[] NOT NULL DEFAULT '{}'::public.enum_sound_feature[];
-
 ALTER TABLE "public"."phonemes"
   ADD COLUMN "created_at" timestamp WITH time zone NOT NULL DEFAULT now();
 
 ALTER TABLE "public"."phonemes"
-  ADD COLUMN "updated_at" timestamp WITH time zone NOT NULL DEFAULT now();
-
-ALTER TABLE "public"."words"
-  ADD COLUMN "sound_tags" public.enum_sound_feature[] NOT NULL DEFAULT '{}'::public.enum_sound_feature[];
-
-ALTER TABLE "public"."words"
-  ADD COLUMN "sort_order" integer NOT NULL DEFAULT 0;
-
-ALTER TABLE "public"."words"
-  ADD COLUMN "created_at" timestamp WITH time zone NOT NULL DEFAULT now();
-
-ALTER TABLE "public"."words"
   ADD COLUMN "updated_at" timestamp WITH time zone NOT NULL DEFAULT now();
 
 CREATE TYPE "public"."enum_spelling_rule" AS ENUM (
@@ -349,14 +362,20 @@ ALTER TABLE "public"."groups"
 ALTER TABLE "public"."example_groups"
   ADD CONSTRAINT "example_groups_group_id_fkey" FOREIGN KEY (group_id) REFERENCES public.groups(id) ON DELETE CASCADE;
 
-ALTER TABLE "public"."phonemes"
-  ADD CONSTRAINT "phonemes_complement_phoneme_id_key" UNIQUE (complement_phoneme_id);
+ALTER TABLE "public"."phoneme_sound_features"
+  ADD CONSTRAINT "phoneme_sound_features_phoneme_id_fkey" FOREIGN KEY (phoneme_id) REFERENCES public.phonemes(id) ON DELETE CASCADE;
 
 ALTER TABLE "public"."phonemes"
   ADD CONSTRAINT "phonemes_complement_phoneme_id_fkey" FOREIGN KEY (complement_phoneme_id) REFERENCES public.phonemes(id) DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "public"."phonemes"
   ADD CONSTRAINT "phonemes_unique_pos_char" UNIQUE ("position", "character");
+
+ALTER TABLE "public"."phoneme_sound_features"
+  ADD CONSTRAINT "phoneme_sound_features_sound_feature_id_fkey" FOREIGN KEY (sound_feature_id) REFERENCES public.sound_features(id) ON DELETE CASCADE;
+
+ALTER TABLE "public"."sound_features"
+  ADD CONSTRAINT "sound_features_opposite_feature_id_fkey" FOREIGN KEY (opposite_feature_id) REFERENCES public.sound_features(id) ON DELETE SET NULL DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE "public"."word_examples"
   ADD CONSTRAINT "word_examples_example_id_fkey" FOREIGN KEY (example_id) REFERENCES public.examples(id) ON DELETE CASCADE;
@@ -366,6 +385,9 @@ ALTER TABLE "public"."word_groups"
 
 ALTER TABLE "public"."word_relations"
   ADD CONSTRAINT "word_relations_relation_type_id_fkey" FOREIGN KEY (relation_type_id) REFERENCES public.relation_types(id) ON DELETE RESTRICT;
+
+ALTER TABLE "public"."word_sound_features"
+  ADD CONSTRAINT "word_sound_features_sound_feature_id_fkey" FOREIGN KEY (sound_feature_id) REFERENCES public.sound_features(id) ON DELETE CASCADE;
 
 ALTER TABLE "public"."words"
   ADD CONSTRAINT "words_category_id_fkey" FOREIGN KEY (category_id) REFERENCES public.categories(id) ON DELETE RESTRICT;
@@ -382,11 +404,16 @@ ALTER TABLE "public"."word_relations"
 ALTER TABLE "public"."word_relations"
   ADD CONSTRAINT "word_relations_target_word_id_fkey" FOREIGN KEY (target_word_id) REFERENCES public.words(id) ON DELETE CASCADE;
 
+ALTER TABLE "public"."word_sound_features"
+  ADD CONSTRAINT "word_sound_features_word_id_fkey" FOREIGN KEY (word_id) REFERENCES public.words(id) ON DELETE CASCADE;
+
 CREATE INDEX idx_example_groups_group_id ON public.example_groups USING btree (group_id);
 
 CREATE INDEX idx_examples_formula_tokens_gin ON public.examples USING gin (formula_tokens);
 
 CREATE INDEX idx_groups_category_id ON public.groups USING btree (category_id);
+
+CREATE INDEX idx_phoneme_sound_features_feature_id ON public.phoneme_sound_features USING btree (sound_feature_id);
 
 CREATE INDEX idx_word_examples_example_id ON public.word_examples USING btree (example_id);
 
@@ -400,13 +427,13 @@ CREATE INDEX idx_word_relations_target ON public.word_relations USING btree (tar
 
 CREATE INDEX idx_word_relations_type ON public.word_relations USING btree (relation_type_id);
 
+CREATE INDEX idx_word_sound_features_feature_id ON public.word_sound_features USING btree (sound_feature_id);
+
 CREATE INDEX idx_words_category_id ON public.words USING btree (category_id);
 
 CREATE INDEX idx_words_definition_gin ON public.words USING gin (definition);
 
 CREATE INDEX idx_words_derivation_gin ON public.words USING gin (derivation);
-
-CREATE INDEX idx_words_sound_tags_gin ON public.words USING gin (sound_tags);
 
 CREATE TRIGGER trg_categories_updated_at
   BEFORE UPDATE ON public.categories
@@ -433,6 +460,11 @@ CREATE TRIGGER trg_pages_updated_at
   FOR EACH ROW
   EXECUTE FUNCTION public.set_updated_at();
 
+CREATE TRIGGER trg_phoneme_sound_features_updated_at
+  BEFORE UPDATE ON public.phoneme_sound_features
+  FOR EACH ROW
+  EXECUTE FUNCTION public.set_updated_at();
+
 CREATE TRIGGER trg_phonemes_updated_at
   BEFORE UPDATE ON public.phonemes
   FOR EACH ROW
@@ -445,6 +477,11 @@ CREATE TRIGGER trg_phonemes_validate_strokes
 
 CREATE TRIGGER trg_relation_types_updated_at
   BEFORE UPDATE ON public.relation_types
+  FOR EACH ROW
+  EXECUTE FUNCTION public.set_updated_at();
+
+CREATE TRIGGER trg_sound_features_updated_at
+  BEFORE UPDATE ON public.sound_features
   FOR EACH ROW
   EXECUTE FUNCTION public.set_updated_at();
 
@@ -465,6 +502,11 @@ CREATE TRIGGER trg_word_relations_rules
 
 CREATE TRIGGER trg_word_relations_updated_at
   BEFORE UPDATE ON public.word_relations
+  FOR EACH ROW
+  EXECUTE FUNCTION public.set_updated_at();
+
+CREATE TRIGGER trg_word_sound_features_updated_at
+  BEFORE UPDATE ON public.word_sound_features
   FOR EACH ROW
   EXECUTE FUNCTION public.set_updated_at();
 
@@ -578,6 +620,27 @@ CREATE POLICY "Public read pages" ON "public"."pages"
   TO "anon", "authenticated"
   USING (true);
 
+CREATE POLICY "Owner delete phoneme_sound_features" ON "public"."phoneme_sound_features"
+  FOR DELETE
+  TO "authenticated"
+  USING ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Owner insert phoneme_sound_features" ON "public"."phoneme_sound_features"
+  FOR INSERT
+  TO "authenticated"
+  WITH CHECK ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Owner update phoneme_sound_features" ON "public"."phoneme_sound_features"
+  FOR UPDATE
+  TO "authenticated"
+  USING ((auth.uid() IS NOT NULL))
+  WITH CHECK ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Public read phoneme_sound_features" ON "public"."phoneme_sound_features"
+  FOR SELECT
+  TO "anon", "authenticated"
+  USING (true);
+
 CREATE POLICY "Owner delete phonemes" ON "public"."phonemes"
   FOR DELETE
   TO "authenticated"
@@ -616,6 +679,27 @@ CREATE POLICY "Owner update relation_types" ON "public"."relation_types"
   WITH CHECK ((auth.uid() IS NOT NULL));
 
 CREATE POLICY "Public read relation_types" ON "public"."relation_types"
+  FOR SELECT
+  TO "anon", "authenticated"
+  USING (true);
+
+CREATE POLICY "Owner delete sound_features" ON "public"."sound_features"
+  FOR DELETE
+  TO "authenticated"
+  USING ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Owner insert sound_features" ON "public"."sound_features"
+  FOR INSERT
+  TO "authenticated"
+  WITH CHECK ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Owner update sound_features" ON "public"."sound_features"
+  FOR UPDATE
+  TO "authenticated"
+  USING ((auth.uid() IS NOT NULL))
+  WITH CHECK ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Public read sound_features" ON "public"."sound_features"
   FOR SELECT
   TO "anon", "authenticated"
   USING (true);
@@ -679,6 +763,27 @@ CREATE POLICY "Owner update word_relations" ON "public"."word_relations"
   WITH CHECK ((auth.uid() IS NOT NULL));
 
 CREATE POLICY "Public read word_relations" ON "public"."word_relations"
+  FOR SELECT
+  TO "anon", "authenticated"
+  USING (true);
+
+CREATE POLICY "Owner delete word_sound_features" ON "public"."word_sound_features"
+  FOR DELETE
+  TO "authenticated"
+  USING ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Owner insert word_sound_features" ON "public"."word_sound_features"
+  FOR INSERT
+  TO "authenticated"
+  WITH CHECK ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Owner update word_sound_features" ON "public"."word_sound_features"
+  FOR UPDATE
+  TO "authenticated"
+  USING ((auth.uid() IS NOT NULL))
+  WITH CHECK ((auth.uid() IS NOT NULL));
+
+CREATE POLICY "Public read word_sound_features" ON "public"."word_sound_features"
   FOR SELECT
   TO "anon", "authenticated"
   USING (true);
@@ -770,6 +875,14 @@ GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON
 
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."pages" TO "service_role";
 
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."phoneme_sound_features" TO "anon", "authenticated";
+
+REVOKE ALL ON TABLE "public"."phoneme_sound_features" FROM "postgres";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."phoneme_sound_features" TO "postgres";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."phoneme_sound_features" TO "service_role";
+
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."phonemes" TO "anon", "authenticated";
 
 REVOKE ALL ON TABLE "public"."phonemes" FROM "postgres";
@@ -785,6 +898,14 @@ REVOKE ALL ON TABLE "public"."relation_types" FROM "postgres";
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."relation_types" TO "postgres";
 
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."relation_types" TO "service_role";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."sound_features" TO "anon", "authenticated";
+
+REVOKE ALL ON TABLE "public"."sound_features" FROM "postgres";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."sound_features" TO "postgres";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."sound_features" TO "service_role";
 
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."word_examples" TO "anon", "authenticated";
 
@@ -809,6 +930,14 @@ REVOKE ALL ON TABLE "public"."word_relations" FROM "postgres";
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."word_relations" TO "postgres";
 
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."word_relations" TO "service_role";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."word_sound_features" TO "anon", "authenticated";
+
+REVOKE ALL ON TABLE "public"."word_sound_features" FROM "postgres";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."word_sound_features" TO "postgres";
+
+GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."word_sound_features" TO "service_role";
 
 GRANT DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE "public"."words" TO "anon", "authenticated";
 

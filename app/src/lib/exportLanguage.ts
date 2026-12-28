@@ -35,6 +35,23 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
   const wordsById = new Map(snapshot.words.map((w) => [w.id, w]))
   const relTypesById = new Map(snapshot.relation_types.map((rt) => [rt.id, rt]))
   const phonemesById = new Map(snapshot.phonemes.map((p) => [p.id, p]))
+  const soundFeaturesById = new Map(snapshot.sound_features.map((sf) => [sf.id, sf]))
+  const featureNamesByPhonemeId = new Map<string, string[]>()
+  for (const psf of snapshot.phoneme_sound_features) {
+    const name = soundFeaturesById.get(psf.sound_feature_id)?.name
+    if (!name) continue
+    const list = featureNamesByPhonemeId.get(psf.phoneme_id) ?? []
+    list.push(name)
+    featureNamesByPhonemeId.set(psf.phoneme_id, list)
+  }
+  const featureNamesByWordId = new Map<string, string[]>()
+  for (const wsf of snapshot.word_sound_features) {
+    const name = soundFeaturesById.get(wsf.sound_feature_id)?.name
+    if (!name) continue
+    const list = featureNamesByWordId.get(wsf.word_id) ?? []
+    list.push(name)
+    featureNamesByWordId.set(wsf.word_id, list)
+  }
 
   const typeRank: Record<string, number> = { function: 0, content: 1 }
   const sortedCats = [...snapshot.categories].sort(
@@ -75,6 +92,16 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
   }
   out.push('')
 
+  // 0.5 Sound Features
+  out.push(sectionHeader('table: sound_features'))
+  out.push('name|opposite|description')
+  const sortedSF = [...snapshot.sound_features].sort((a, b) => a.name.localeCompare(b.name))
+  for (const sf of sortedSF) {
+    const opp = sf.opposite_feature_id ? soundFeaturesById.get(sf.opposite_feature_id)?.name ?? '' : ''
+    out.push([escPsv(sf.name), escPsv(opp), escPsv(sf.description)].join('|'))
+  }
+  out.push('')
+
   // 1. Phonemes
   out.push(sectionHeader('table: phonemes'))
   out.push('position|character|stroke_segments|complement|sound_features')
@@ -84,13 +111,14 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
   )
   for (const p of sortedPhonemes) {
     const comp = phonemesById.get(p.complement_phoneme_id)?.character ?? ''
+    const pFeats = (featureNamesByPhonemeId.get(p.id) ?? []).sort()
     out.push(
       [
         p.position,
         escPsv(p.character),
         escPsv(p.stroke_segments.join('-')),
         escPsv(comp),
-        escPsv(p.sound_features.join(',')),
+        escPsv(pFeats.join(',')),
       ].join('|')
     )
   }
@@ -174,7 +202,7 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
         escPsv(w.definition.join('; ')),
         escPsv(w.origins),
         escPsv(derivText),
-        escPsv(w.sound_tags.join(',')),
+        escPsv((featureNamesByWordId.get(w.id) ?? []).sort().join(',')),
         String(w.sort_order),
       ].join('|')
     )

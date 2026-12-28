@@ -17,6 +17,7 @@ export function ExploreWordPage() {
     groupsByWordId,
     relationsByWordId,
     examplesByWordId,
+    soundFeaturesByWordId,
     loading,
   } = useLexicon()
 
@@ -42,6 +43,7 @@ export function ExploreWordPage() {
   const groups = groupsByWordId.get(word.id) ?? []
   const relations = relationsByWordId.get(word.id) ?? []
   const examples = examplesByWordId.get(word.id) ?? []
+  const soundFeatures = soundFeaturesByWordId.get(word.id) ?? []
   const derivationTokens = parseFormulaTokens(word.derivation)
 
   return (
@@ -92,12 +94,12 @@ export function ExploreWordPage() {
             </div>
           )}
 
-          {/* Origins & sound tags */}
-          {(word.origins || word.sound_tags.length > 0) && (
+          {/* Origins & sound features */}
+          {(word.origins || soundFeatures.length > 0) && (
             <div className="border-t border-fg px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
               {word.origins && <span>origin: {word.origins}</span>}
-              {word.sound_tags.length > 0 && (
-                <span>{word.sound_tags.join(', ')}</span>
+              {soundFeatures.length > 0 && (
+                <span>{soundFeatures.map((sf) => sf.name).join(', ')}</span>
               )}
             </div>
           )}

@@ -22,16 +22,20 @@ OUT_PATH = REPO_ROOT / "app" / "supabase" / "seed.sql"
 NS = uuid.UUID("7f3c8c5e-2e3b-4c6e-9f44-2c2e0a5d8e11")
 
 VALID_SOUND_FEATURES = {
-    "fuzzy",
     "soft",
     "sharp",
     "high",
     "low",
     "flow",
-    "inward",
-    "breath",
-    "sym",
 }
+
+SOUND_FEATURE_DEFS = [
+    ("soft", "rounded, smooth, gentle, yielding", "sharp"),
+    ("sharp", "pointy, angular, crisp, forceful", "soft"),
+    ("high", "high, small, bright, light, quick", "low"),
+    ("low", "low, big, heavy, dark, grounded", "high"),
+    ("flow", "flowing, airy, liquid, continuous motion", None),
+]
 
 POS_MAP = {0: "onset", 1: "vowel", 2: "coda"}
 
@@ -60,13 +64,13 @@ CONS_COMPLEMENTS = {
 }
 
 PHONEME_FEATURES: Dict[str, List[str]] = {
-    "p": ["sharp", "breath"],
+    "p": ["sharp"],
     "b": ["soft", "low"],
-    "f": ["sharp", "flow", "breath"],
+    "f": ["sharp", "flow"],
     "v": ["soft", "flow"],
     "t": ["sharp", "high"],
     "d": ["low"],
-    "s": ["sharp", "flow", "high", "breath"],
+    "s": ["sharp", "flow", "high"],
     "z": ["flow"],
     "c": ["sharp", "high"],
     "j": ["high"],
@@ -74,11 +78,11 @@ PHONEME_FEATURES: Dict[str, List[str]] = {
     "y": ["soft", "high"],
     "k": ["sharp"],
     "g": ["low"],
-    "h": ["flow", "breath"],
+    "h": ["flow"],
     "r": ["flow"],
     "w": ["soft", "flow", "low"],
-    "n": ["soft", "inward"],
-    "m": ["soft", "low", "inward"],
+    "n": ["soft"],
+    "m": ["soft", "low"],
     "l": ["soft", "flow"],
     "i": ["high"],
     "e": ["high"],
@@ -183,6 +187,8 @@ def parse_sound_tags(tag_str: str) -> List[str]:
     out: List[str] = []
     for raw in re.split(r"[,;\s]+", tag_str):
         t = raw.strip().lower()
+        if t == "breath":
+            t = "flow"
         if t in VALID_SOUND_FEATURES and t not in out:
             out.append(t)
     return out
@@ -195,7 +201,39 @@ def main() -> None:
         "",
         "begin;",
         "",
+        "-- Clear existing data cleanly before re-seeding",
+        "truncate table",
+        "  public.word_sound_features,",
+        "  public.phoneme_sound_features,",
+        "  public.sound_features,",
+        "  public.example_groups,",
+        "  public.word_examples,",
+        "  public.examples,",
+        "  public.word_relations,",
+        "  public.relation_types,",
+        "  public.word_groups,",
+        "  public.groups,",
+        "  public.words,",
+        "  public.categories,",
+        "  public.phonemes,",
+        "  public.pages",
+        "cascade;",
+        "",
     ]
+
+    # 0. Sound Features
+    sf_ids: Dict[str, str] = {
+        name: stable_uuid("sound_feature", name) for name, _, _ in SOUND_FEATURE_DEFS
+    }
+    lines.append("-- Sound Features")
+    for name, desc, opp_name in SOUND_FEATURE_DEFS:
+        sfid = sf_ids[name]
+        opp_id = sf_ids[opp_name] if opp_name else None
+        lines.append(
+            "insert into public.sound_features (id, name, description, opposite_feature_id) values "
+            f"({sql_str(sfid)}, {sql_str(name)}, {sql_str(desc)}, {sql_str(opp_id)});"
+        )
+    lines.append("")
 
     # 1. Phonemes (from 00-display.psv)
     display_rows = load_psv(DATA_DIR / "00-display.psv")
@@ -213,13 +251,16 @@ def main() -> None:
         segs = [s.strip() for s in row["lines"].split("-") if s.strip()]
         comp_ch = VOWEL_COMPLEMENTS[ch] if pos == "vowel" else CONS_COMPLEMENTS[ch]
         comp_id = phoneme_ids[(pos, comp_ch)]
-        feats = PHONEME_FEATURES.get(ch, [])
         lines.append(
-            "insert into public.phonemes (id, position, character, stroke_segments, complement_phoneme_id, sound_features) values "
+            "insert into public.phonemes (id, position, character, stroke_segments, complement_phoneme_id) values "
             f"({sql_str(pid)}, {sql_str(pos)}::public.enum_phoneme_position, {sql_str(ch)}, "
-            f"{sql_text_array(segs, 'text[]')}, {sql_str(comp_id)}, "
-            f"{sql_text_array(feats, 'public.enum_sound_feature[]')});"
+            f"{sql_text_array(segs, 'text[]')}, {sql_str(comp_id)});"
         )
+        for feat in PHONEME_FEATURES.get(ch, []):
+            lines.append(
+                "insert into public.phoneme_sound_features (phoneme_id, sound_feature_id) values "
+                f"({sql_str(pid)}, {sql_str(sf_ids[feat])});"
+            )
     lines.append("")
 
     # 2. Categories (from 01-categories.psv) + Words (from 02-grammar.psv & 03-roots.psv)
@@ -269,11 +310,16 @@ def main() -> None:
         origins = row.get("notes", "")
         sound_tags = parse_sound_tags(row.get("tags", ""))
         lines.append(
-            "insert into public.words (id, category_id, spelling, definition, expanded_md, origins, derivation, sound_tags, sort_order) values "
+            "insert into public.words (id, category_id, spelling, definition, expanded_md, origins, derivation, sort_order) values "
             f"({sql_str(wid)}, {sql_str(cid)}, {sql_str(spelling)}, "
             f"{sql_text_array(defs, 'text[]')}, {sql_str(exp)}, {sql_str(origins)}, NULL, "
-            f"{sql_text_array(sound_tags, 'public.enum_sound_feature[]')}, {per_cat_order[cid]});"
+            f"{per_cat_order[cid]});"
         )
+        for feat in sound_tags:
+            lines.append(
+                "insert into public.word_sound_features (word_id, sound_feature_id) values "
+                f"({sql_str(wid)}, {sql_str(sf_ids[feat])});"
+            )
 
     # Starter x-transformed words (CV -> CVx, VN -> xVN) stored as CVN words in `form` (c2.08)
     x_samples = [
@@ -294,10 +340,10 @@ def main() -> None:
         x_word_ids[base_legacy] = x_wid
         per_cat_order[form_cid] = per_cat_order.get(form_cid, 0) + 1
         lines.append(
-            "insert into public.words (id, category_id, spelling, definition, expanded_md, origins, derivation, sound_tags, sort_order) values "
+            "insert into public.words (id, category_id, spelling, definition, expanded_md, origins, derivation, sort_order) values "
             f"({sql_str(x_wid)}, {sql_str(form_cid)}, {sql_str(x_spelling)}, "
             f"{sql_text_array(x_defs, 'text[]')}, '', 'x-transform of {word_by_legacy[base_legacy]['spelling']}', NULL, "
-            f"'{{}}'::public.enum_sound_feature[], {per_cat_order[form_cid]});"
+            f"{per_cat_order[form_cid]});"
         )
     lines.append("")
 

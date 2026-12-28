@@ -12,6 +12,9 @@ import type { Tables } from './database.types'
 
 export interface LexiconSnapshot {
   phonemes: Tables<'phonemes'>[]
+  sound_features: Tables<'sound_features'>[]
+  word_sound_features: Tables<'word_sound_features'>[]
+  phoneme_sound_features: Tables<'phoneme_sound_features'>[]
   categories: Tables<'categories'>[]
   groups: Tables<'groups'>[]
   word_groups: Tables<'word_groups'>[]
@@ -55,6 +58,9 @@ export interface LexiconContextValue {
   groupsByExampleId: Map<string, Tables<'groups'>[]>
   wordExamplesByExampleId: Map<string, Tables<'word_examples'>[]>
   phonemesByKey: Map<string, Tables<'phonemes'>>
+  soundFeaturesById: Map<string, Tables<'sound_features'>>
+  soundFeaturesByWordId: Map<string, Tables<'sound_features'>[]>
+  soundFeaturesByPhonemeId: Map<string, Tables<'sound_features'>[]>
   vowels: Set<string>
   pagesBySlug: Map<string, Tables<'pages'>>
 }
@@ -64,6 +70,9 @@ const LexiconContext = createContext<LexiconContextValue | null>(null)
 export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
   const [
     phonemes,
+    sound_features,
+    word_sound_features,
+    phoneme_sound_features,
     categories,
     groups,
     word_groups,
@@ -76,6 +85,9 @@ export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
     pages,
   ] = await Promise.all([
     supabase.from('phonemes').select('*').order('position').order('character'),
+    supabase.from('sound_features').select('*').order('name'),
+    supabase.from('word_sound_features').select('*'),
+    supabase.from('phoneme_sound_features').select('*'),
     supabase.from('categories').select('*').order('sort_order').order('name'),
     supabase.from('groups').select('*').order('sort_order').order('name'),
     supabase.from('word_groups').select('*'),
@@ -90,6 +102,9 @@ export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
 
   const firstError =
     phonemes.error ||
+    sound_features.error ||
+    word_sound_features.error ||
+    phoneme_sound_features.error ||
     categories.error ||
     groups.error ||
     word_groups.error ||
@@ -130,6 +145,9 @@ export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
 
   return {
     phonemes: phonemes.data ?? [],
+    sound_features: sound_features.data ?? [],
+    word_sound_features: word_sound_features.data ?? [],
+    phoneme_sound_features: phoneme_sound_features.data ?? [],
     categories: sortedCategories,
     groups: sortedGroups,
     word_groups: word_groups.data ?? [],
@@ -190,13 +208,24 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
     const groupsByExampleId = new Map<string, Tables<'groups'>[]>()
     const wordExamplesByExampleId = new Map<string, Tables<'word_examples'>[]>()
     const phonemesByKey = new Map<string, Tables<'phonemes'>>()
+    const soundFeaturesById = new Map<string, Tables<'sound_features'>>()
+    const soundFeaturesByWordId = new Map<string, Tables<'sound_features'>[]>()
+    const soundFeaturesByPhonemeId = new Map<string, Tables<'sound_features'>[]>()
     const vowels = new Set<string>()
     const pagesBySlug = new Map<string, Tables<'pages'>>()
 
     if (snapshot) {
+      for (const sf of snapshot.sound_features) {
+        soundFeaturesById.set(sf.id, sf)
+      }
       for (const p of snapshot.phonemes) {
         phonemesByKey.set(`${p.position}:${p.character}`, p)
+        soundFeaturesByPhonemeId.set(p.id, [])
         if (p.position === 'vowel') vowels.add(p.character)
+      }
+      for (const psf of snapshot.phoneme_sound_features) {
+        const sf = soundFeaturesById.get(psf.sound_feature_id)
+        if (sf) soundFeaturesByPhonemeId.get(psf.phoneme_id)?.push(sf)
       }
       for (const c of snapshot.categories) {
         categoriesById.set(c.id, c)
@@ -220,6 +249,11 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
         groupsByWordId.set(w.id, [])
         relationsByWordId.set(w.id, [])
         examplesByWordId.set(w.id, [])
+        soundFeaturesByWordId.set(w.id, [])
+      }
+      for (const wsf of snapshot.word_sound_features) {
+        const sf = soundFeaturesById.get(wsf.sound_feature_id)
+        if (sf) soundFeaturesByWordId.get(wsf.word_id)?.push(sf)
       }
       for (const wg of snapshot.word_groups) {
         const w = wordsById.get(wg.word_id)
@@ -332,6 +366,9 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
       groupsByExampleId,
       wordExamplesByExampleId,
       phonemesByKey,
+      soundFeaturesById,
+      soundFeaturesByWordId,
+      soundFeaturesByPhonemeId,
       vowels,
       pagesBySlug,
     }

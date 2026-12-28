@@ -38,6 +38,18 @@ create trigger trg_phonemes_updated_at
   before update on public.phonemes
   for each row execute function public.set_updated_at();
 
+create trigger trg_sound_features_updated_at
+  before update on public.sound_features
+  for each row execute function public.set_updated_at();
+
+create trigger trg_word_sound_features_updated_at
+  before update on public.word_sound_features
+  for each row execute function public.set_updated_at();
+
+create trigger trg_phoneme_sound_features_updated_at
+  before update on public.phoneme_sound_features
+  for each row execute function public.set_updated_at();
+
 create trigger trg_pages_updated_at
   before update on public.pages
   for each row execute function public.set_updated_at();

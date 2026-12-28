@@ -19,7 +19,6 @@ create table public.words (
   expanded_md text not null default '',
   origins text not null default '',
   derivation jsonb,
-  sound_tags public.enum_sound_feature[] not null default '{}',
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -105,10 +104,35 @@ create table public.phonemes (
   character text not null,
   stroke_segments text[] not null default '{}',
   complement_phoneme_id uuid not null references public.phonemes(id) deferrable initially deferred,
-  sound_features public.enum_sound_feature[] not null default '{}',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint phonemes_unique_pos_char unique (position, character)
+);
+
+create table public.sound_features (
+  id uuid primary key default gen_random_uuid(),
+  name text not null unique,
+  description text not null default '',
+  opposite_feature_id uuid references public.sound_features(id) on delete set null deferrable initially deferred,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint sound_features_no_self_opposite check (opposite_feature_id <> id)
+);
+
+create table public.word_sound_features (
+  word_id uuid not null references public.words(id) on delete cascade,
+  sound_feature_id uuid not null references public.sound_features(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (word_id, sound_feature_id)
+);
+
+create table public.phoneme_sound_features (
+  phoneme_id uuid not null references public.phonemes(id) on delete cascade,
+  sound_feature_id uuid not null references public.sound_features(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (phoneme_id, sound_feature_id)
 );
 
 create table public.pages (

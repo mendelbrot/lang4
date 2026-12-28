@@ -12,6 +12,9 @@ alter table public.examples enable row level security;
 alter table public.word_examples enable row level security;
 alter table public.example_groups enable row level security;
 alter table public.phonemes enable row level security;
+alter table public.sound_features enable row level security;
+alter table public.word_sound_features enable row level security;
+alter table public.phoneme_sound_features enable row level security;
 alter table public.pages enable row level security;
 
 -- categories
@@ -113,6 +116,36 @@ create policy "Owner update phonemes"
   on public.phonemes for update to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
 create policy "Owner delete phonemes"
   on public.phonemes for delete to authenticated using (auth.uid() is not null);
+
+-- sound_features
+create policy "Public read sound_features"
+  on public.sound_features for select to anon, authenticated using (true);
+create policy "Owner insert sound_features"
+  on public.sound_features for insert to authenticated with check (auth.uid() is not null);
+create policy "Owner update sound_features"
+  on public.sound_features for update to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
+create policy "Owner delete sound_features"
+  on public.sound_features for delete to authenticated using (auth.uid() is not null);
+
+-- word_sound_features
+create policy "Public read word_sound_features"
+  on public.word_sound_features for select to anon, authenticated using (true);
+create policy "Owner insert word_sound_features"
+  on public.word_sound_features for insert to authenticated with check (auth.uid() is not null);
+create policy "Owner update word_sound_features"
+  on public.word_sound_features for update to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
+create policy "Owner delete word_sound_features"
+  on public.word_sound_features for delete to authenticated using (auth.uid() is not null);
+
+-- phoneme_sound_features
+create policy "Public read phoneme_sound_features"
+  on public.phoneme_sound_features for select to anon, authenticated using (true);
+create policy "Owner insert phoneme_sound_features"
+  on public.phoneme_sound_features for insert to authenticated with check (auth.uid() is not null);
+create policy "Owner update phoneme_sound_features"
+  on public.phoneme_sound_features for update to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
+create policy "Owner delete phoneme_sound_features"
+  on public.phoneme_sound_features for delete to authenticated using (auth.uid() is not null);
 
 -- pages
 create policy "Public read pages"

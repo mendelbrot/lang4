@@ -7,7 +7,7 @@ import { useAuth } from '../auth/AuthContext'
 import {
   computeComplementSpelling,
   computeXTransform,
-  drawRandomSpellings,
+  drawWeightedSpellings,
   getAvailableSpellings,
 } from '../../lib/spellingRules'
 import { applyPositionOrder, getInitialPosition } from '../../lib/sortOrder'
@@ -31,12 +31,17 @@ export function EditWordPage() {
     categoriesById,
     groupsByWordId,
     relationsByWordId,
+    phonemesByKey,
+    soundFeaturesById,
+    soundFeaturesByWordId,
+    soundFeaturesByPhonemeId,
     vowels,
     reload,
   } = useLexicon()
 
   const categories = snapshot?.categories ?? []
   const allGroups = snapshot?.groups ?? []
+  const allSoundFeatures = snapshot?.sound_features ?? []
   const relationTypes = snapshot?.relation_types ?? []
   const phonemes = snapshot?.phonemes ?? []
   const existing = !isNew && id ? wordsById.get(id) : undefined
@@ -49,6 +54,7 @@ export function EditWordPage() {
   const [positionBeforeId, setPositionBeforeId] = useState<string>('end')
   const [expandedMd, setExpandedMd] = useState('')
   const [selectedGroupIds, setSelectedGroupIds] = useState<Set<string>>(new Set())
+  const [selectedFeatureIds, setSelectedFeatureIds] = useState<Set<string>>(new Set())
   const [candidates, setCandidates] = useState<string[]>([])
   const [relPickerOpen, setRelPickerOpen] = useState(false)
   const [newRelTypeId, setNewRelTypeId] = useState('')
@@ -73,13 +79,15 @@ export function EditWordPage() {
       setExpandedMd(existing.expanded_md)
       const gids = (groupsByWordId.get(existing.id) ?? []).map((g) => g.id)
       setSelectedGroupIds(new Set(gids))
+      const sfids = (soundFeaturesByWordId.get(existing.id) ?? []).map((sf) => sf.id)
+      setSelectedFeatureIds(new Set(sfids))
     } else if (isNew && categories.length > 0) {
       initializedForRef.current = 'new'
       const defaultCat = categories.find((c) => c.type === 'content') ?? categories[0]
       setCategoryId(defaultCat.id)
       setPositionBeforeId('end')
     }
-  }, [existing, isNew, categories, groupsByWordId, wordsByCategoryId])
+  }, [existing, isNew, categories, groupsByWordId, soundFeaturesByWordId, wordsByCategoryId])
 
   useEffect(() => {
     if (!newRelTypeId && relationTypes.length > 0) {
@@ -105,10 +113,27 @@ export function EditWordPage() {
     )
   }, [selectedCategory, phonemes, usedSpellings, existing?.spelling])
 
-  // Draw initial candidates whenever the category/shape changes
+  // Draw weighted candidates whenever category/shape or selected sound features change
   useEffect(() => {
-    setCandidates(drawRandomSpellings(availablePool, 6))
-  }, [availablePool])
+    setCandidates(
+      drawWeightedSpellings(
+        availablePool,
+        selectedFeatureIds,
+        phonemesByKey,
+        soundFeaturesByPhonemeId,
+        soundFeaturesById,
+        vowels,
+        6
+      )
+    )
+  }, [
+    availablePool,
+    selectedFeatureIds,
+    phonemesByKey,
+    soundFeaturesByPhonemeId,
+    soundFeaturesById,
+    vowels,
+  ])
 
   const duplicateWarning = useMemo(() => {
     const clean = spelling.trim().toLowerCase()
@@ -135,6 +160,15 @@ export function EditWordPage() {
       const next = new Set(prev)
       if (next.has(gid)) next.delete(gid)
       else next.add(gid)
+      return next
+    })
+  }
+
+  function toggleSoundFeature(sfid: string) {
+    setSelectedFeatureIds((prev) => {
+      const next = new Set(prev)
+      if (next.has(sfid)) next.delete(sfid)
+      else next.add(sfid)
       return next
     })
   }
@@ -215,6 +249,36 @@ export function EditWordPage() {
         .in('group_id', toRemove)
       if (remErr) {
         setError(remErr.message)
+        setSaving(false)
+        return
+      }
+    }
+
+    // Sync word_sound_features
+    const prevFeatureIds = new Set(
+      existing ? (soundFeaturesByWordId.get(existing.id) ?? []).map((sf) => sf.id) : []
+    )
+    const sfToAdd = [...selectedFeatureIds].filter((fid) => !prevFeatureIds.has(fid))
+    const sfToRemove = [...prevFeatureIds].filter((fid) => !selectedFeatureIds.has(fid))
+
+    if (sfToAdd.length > 0) {
+      const { error: sfAddErr } = await supabase
+        .from('word_sound_features')
+        .insert(sfToAdd.map((fid) => ({ word_id: savedId, sound_feature_id: fid })))
+      if (sfAddErr) {
+        setError(sfAddErr.message)
+        setSaving(false)
+        return
+      }
+    }
+    if (sfToRemove.length > 0) {
+      const { error: sfRemErr } = await supabase
+        .from('word_sound_features')
+        .delete()
+        .eq('word_id', savedId)
+        .in('sound_feature_id', sfToRemove)
+      if (sfRemErr) {
+        setError(sfRemErr.message)
         setSaving(false)
         return
       }
@@ -378,7 +442,31 @@ export function EditWordPage() {
             <p className="text-xs text-warning">{duplicateWarning}</p>
           )}
 
-          {/* Random candidate picker */}
+          {/* Sound feature toggles for weighted sound symbolism */}
+          {allSoundFeatures.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {allSoundFeatures.map((sf) => {
+                const active = selectedFeatureIds.has(sf.id)
+                return (
+                  <button
+                    key={sf.id}
+                    type="button"
+                    title={sf.description}
+                    onClick={() => toggleSoundFeature(sf.id)}
+                    className={`rounded-[6px] border px-2 py-0.5 text-xs font-mono cursor-pointer surface-hover ${
+                      active
+                        ? 'border-fg surface-active font-semibold'
+                        : 'border-fg-muted text-fg-muted'
+                    }`}
+                  >
+                    {sf.name}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+
+          {/* Weighted random candidate picker */}
           <div className="pt-1 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-fg-muted">
@@ -386,7 +474,19 @@ export function EditWordPage() {
               </span>
               <button
                 type="button"
-                onClick={() => setCandidates(drawRandomSpellings(availablePool, 6))}
+                onClick={() =>
+                  setCandidates(
+                    drawWeightedSpellings(
+                      availablePool,
+                      selectedFeatureIds,
+                      phonemesByKey,
+                      soundFeaturesByPhonemeId,
+                      soundFeaturesById,
+                      vowels,
+                      6
+                    )
+                  )
+                }
                 disabled={availablePool.length === 0}
                 className="inline-flex items-center gap-1.5 rounded-[6px] border border-fg px-2.5 py-1 text-xs font-mono cursor-pointer surface-hover disabled:border-fg-muted disabled:text-fg-muted"
               >

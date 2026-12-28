@@ -111,16 +111,42 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"phonemes": {
+                },"phoneme_sound_features": {
                   Row: {
-                    "character": string,"complement_phoneme_id": string,"created_at": string,"id": string,"position": Database["public"]['Enums']["enum_phoneme_position"],"sound_features": (Database["public"]['Enums']["enum_sound_feature"])[],"stroke_segments": (string)[],"updated_at": string
+                    "created_at": string,"phoneme_id": string,"sound_feature_id": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "character": string,"complement_phoneme_id": string,"created_at"?: string,"id"?: string,"position": Database["public"]['Enums']["enum_phoneme_position"],"sound_features"?: (Database["public"]['Enums']["enum_sound_feature"])[],"stroke_segments"?: (string)[],"updated_at"?: string
+                    "created_at"?: string,"phoneme_id": string,"sound_feature_id": string,"updated_at"?: string
                   }
                   Update: {
-                    "character"?: string,"complement_phoneme_id"?: string,"created_at"?: string,"id"?: string,"position"?: Database["public"]['Enums']["enum_phoneme_position"],"sound_features"?: (Database["public"]['Enums']["enum_sound_feature"])[],"stroke_segments"?: (string)[],"updated_at"?: string
+                    "created_at"?: string,"phoneme_id"?: string,"sound_feature_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "phoneme_sound_features_phoneme_id_fkey"
+      columns: ["phoneme_id"]
+isOneToOne: false
+      referencedRelation: "phonemes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "phoneme_sound_features_sound_feature_id_fkey"
+      columns: ["sound_feature_id"]
+isOneToOne: false
+      referencedRelation: "sound_features"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"phonemes": {
+                  Row: {
+                    "character": string,"complement_phoneme_id": string,"created_at": string,"id": string,"position": Database["public"]['Enums']["enum_phoneme_position"],"stroke_segments": (string)[],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "character": string,"complement_phoneme_id": string,"created_at"?: string,"id"?: string,"position": Database["public"]['Enums']["enum_phoneme_position"],"stroke_segments"?: (string)[],"updated_at"?: string
+                  }
+                  Update: {
+                    "character"?: string,"complement_phoneme_id"?: string,"created_at"?: string,"id"?: string,"position"?: Database["public"]['Enums']["enum_phoneme_position"],"stroke_segments"?: (string)[],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -144,6 +170,26 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"sound_features": {
+                  Row: {
+                    "created_at": string,"description": string,"id": string,"name": string,"opposite_feature_id": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"description"?: string,"id"?: string,"name": string,"opposite_feature_id"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"description"?: string,"id"?: string,"name"?: string,"opposite_feature_id"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sound_features_opposite_feature_id_fkey"
+      columns: ["opposite_feature_id"]
+isOneToOne: false
+      referencedRelation: "sound_features"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"word_examples": {
                   Row: {
@@ -229,16 +275,42 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"words": {
+                },"word_sound_features": {
                   Row: {
-                    "category_id": string,"created_at": string,"definition": (string)[],"derivation": Json | null,"expanded_md": string,"id": string,"origins": string,"sort_order": number,"sound_tags": (Database["public"]['Enums']["enum_sound_feature"])[],"spelling": string | null,"updated_at": string
+                    "created_at": string,"sound_feature_id": string,"updated_at": string,"word_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_id": string,"created_at"?: string,"definition"?: (string)[],"derivation"?: Json | null,"expanded_md"?: string,"id"?: string,"origins"?: string,"sort_order"?: number,"sound_tags"?: (Database["public"]['Enums']["enum_sound_feature"])[],"spelling"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"sound_feature_id": string,"updated_at"?: string,"word_id": string
                   }
                   Update: {
-                    "category_id"?: string,"created_at"?: string,"definition"?: (string)[],"derivation"?: Json | null,"expanded_md"?: string,"id"?: string,"origins"?: string,"sort_order"?: number,"sound_tags"?: (Database["public"]['Enums']["enum_sound_feature"])[],"spelling"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"sound_feature_id"?: string,"updated_at"?: string,"word_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "word_sound_features_sound_feature_id_fkey"
+      columns: ["sound_feature_id"]
+isOneToOne: false
+      referencedRelation: "sound_features"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "word_sound_features_word_id_fkey"
+      columns: ["word_id"]
+isOneToOne: false
+      referencedRelation: "words"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"words": {
+                  Row: {
+                    "category_id": string,"created_at": string,"definition": (string)[],"derivation": Json | null,"expanded_md": string,"id": string,"origins": string,"sort_order": number,"spelling": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_id": string,"created_at"?: string,"definition"?: (string)[],"derivation"?: Json | null,"expanded_md"?: string,"id"?: string,"origins"?: string,"sort_order"?: number,"spelling"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "category_id"?: string,"created_at"?: string,"definition"?: (string)[],"derivation"?: Json | null,"expanded_md"?: string,"id"?: string,"origins"?: string,"sort_order"?: number,"spelling"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -258,7 +330,7 @@ isOneToOne: false
             [_ in never]: never
           }
           Enums: {
-            "enum_category_type": "function"|"content","enum_phoneme_position": "onset"|"vowel"|"coda","enum_sound_feature": "fuzzy"|"soft"|"sharp"|"high"|"low"|"flow"|"inward"|"breath"|"sym","enum_spelling_rule": "none"|"x_transform"|"complement","enum_syllable_shape": "V"|"CV"|"VN"|"CVN"
+            "enum_category_type": "function"|"content","enum_phoneme_position": "onset"|"vowel"|"coda","enum_spelling_rule": "none"|"x_transform"|"complement","enum_syllable_shape": "V"|"CV"|"VN"|"CVN"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -378,7 +450,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "enum_category_type": ["function", "content"],"enum_phoneme_position": ["onset", "vowel", "coda"],"enum_sound_feature": ["fuzzy", "soft", "sharp", "high", "low", "flow", "inward", "breath", "sym"],"enum_spelling_rule": ["none", "x_transform", "complement"],"enum_syllable_shape": ["V", "CV", "VN", "CVN"]
+            "enum_category_type": ["function", "content"],"enum_phoneme_position": ["onset", "vowel", "coda"],"enum_spelling_rule": ["none", "x_transform", "complement"],"enum_syllable_shape": ["V", "CV", "VN", "CVN"]
           }
         }
 } as const

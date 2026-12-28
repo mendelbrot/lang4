@@ -64,6 +64,79 @@ export function drawRandomSpellings(pool: string[], count = 6): string[] {
 }
 
 /**
+ * Draw up to `count` unique spellings statistically favoring the selected sound features
+ * (boosting matching phoneme features and down-weighting their opposite_feature_id).
+ * Falls back to flat uniform random when no features are selected.
+ */
+export function drawWeightedSpellings(
+  pool: string[],
+  selectedFeatureIds: Set<string>,
+  phonemesByKey: Map<string, Tables<'phonemes'>>,
+  soundFeaturesByPhonemeId: Map<string, Tables<'sound_features'>[]>,
+  soundFeaturesById: Map<string, Tables<'sound_features'>>,
+  vowels: Set<string>,
+  count = 6
+): string[] {
+  if (selectedFeatureIds.size === 0 || pool.length <= count) {
+    return drawRandomSpellings(pool, count)
+  }
+
+  const oppositeIds = new Set<string>()
+  for (const fid of selectedFeatureIds) {
+    const opp = soundFeaturesById.get(fid)?.opposite_feature_id
+    if (opp && !selectedFeatureIds.has(opp)) {
+      oppositeIds.add(opp)
+    }
+  }
+
+  function scoreSpelling(sp: string): number {
+    let weight = 10
+    const posChars: [Enums<'enum_phoneme_position'>, string][] = []
+    if (sp.length === 3) {
+      posChars.push(['onset', sp[0]], ['vowel', sp[1]], ['coda', sp[2]])
+    } else if (sp.length === 2) {
+      if (vowels.has(sp[0])) posChars.push(['vowel', sp[0]], ['coda', sp[1]])
+      else posChars.push(['onset', sp[0]], ['vowel', sp[1]])
+    } else if (sp.length === 1) {
+      posChars.push(['vowel', sp[0]])
+    }
+
+    for (const [pos, ch] of posChars) {
+      const p = phonemesByKey.get(`${pos}:${ch}`)
+      if (!p) continue
+      const feats = soundFeaturesByPhonemeId.get(p.id) ?? []
+      for (const f of feats) {
+        if (selectedFeatureIds.has(f.id)) weight *= 2.5
+        else if (oppositeIds.has(f.id)) weight *= 0.35
+      }
+    }
+    return Math.max(weight, 0.01)
+  }
+
+  const remaining = pool.map((sp) => ({ sp, w: scoreSpelling(sp) }))
+  const picked: string[] = []
+  const n = Math.min(count, remaining.length)
+
+  for (let k = 0; k < n; k++) {
+    let total = 0
+    for (const item of remaining) total += item.w
+    let r = Math.random() * total
+    let chosenIdx = remaining.length - 1
+    for (let i = 0; i < remaining.length; i++) {
+      r -= remaining[i].w
+      if (r <= 0) {
+        chosenIdx = i
+        break
+      }
+    }
+    picked.push(remaining[chosenIdx].sp)
+    remaining.splice(chosenIdx, 1)
+  }
+
+  return picked
+}
+
+/**
  * Compute expected x-transformed spelling (CV -> CVx, VN -> xVN).
  */
 export function computeXTransform(
