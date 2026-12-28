@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import { Copy } from 'lucide-react'
 import { useLexicon } from '../../lib/lexicon'
 import { formatLanguageExport } from '../../lib/exportLanguage'
-import { PageNav } from '../../components/PageNav'
 
 export function ExportPage() {
   const { snapshot, loading, error } = useLexicon()
@@ -23,11 +22,7 @@ export function ExportPage() {
 
   return (
     <main className="mx-auto flex h-[100dvh] max-w-[625px] flex-col px-4 py-4">
-      <PageNav className="mb-5 shrink-0" />
-
-      <h1 className="mb-4 shrink-0 pb-1.5 text-[2rem] font-medium border-b border-fg">
-        export
-      </h1>
+      <h1 className="mb-4 shrink-0 text-[2rem] font-medium">export</h1>
 
       {loading && <p className="text-sm text-fg-muted">loading...</p>}
       {error && <p className="text-sm text-error">{error}</p>}
@@ -50,8 +45,6 @@ export function ExportPage() {
           </pre>
         </div>
       )}
-
-      <PageNav className="mt-5 shrink-0" />
     </main>
   )
 }

@@ -28,14 +28,15 @@ ALTER TABLE "public"."examples"
   ENABLE ROW LEVEL SECURITY;
 
 CREATE TABLE "public"."groups" (
-  "id"             uuid                     NOT NULL DEFAULT gen_random_uuid(),
-  "category_id"    uuid                     NOT NULL,
-  "slug"           text                     NOT NULL,
-  "name"           text                     NOT NULL,
-  "description_md" text                     NOT NULL DEFAULT ''::text,
-  "sort_order"     integer                  NOT NULL DEFAULT 0,
-  "created_at"     timestamp with time zone NOT NULL DEFAULT now(),
-  "updated_at"     timestamp with time zone NOT NULL DEFAULT now(),
+  "id"          uuid                     NOT NULL DEFAULT gen_random_uuid(),
+  "category_id" uuid                     NOT NULL,
+  "slug"        text                     NOT NULL,
+  "name"        text                     NOT NULL,
+  "description" text                     NOT NULL DEFAULT ''::text,
+  "expanded_md" text                     NOT NULL DEFAULT ''::text,
+  "sort_order"  integer                  NOT NULL DEFAULT 0,
+  "created_at"  timestamp with time zone NOT NULL DEFAULT now(),
+  "updated_at"  timestamp with time zone NOT NULL DEFAULT now(),
   CONSTRAINT "groups_pkey" PRIMARY KEY (id),
   CONSTRAINT "groups_slug_key" UNIQUE (slug)
 );
@@ -136,6 +137,14 @@ CREATE TABLE "public"."words" (
 ALTER TABLE "public"."words"
   ENABLE ROW LEVEL SECURITY;
 
+CREATE TYPE "public"."enum_category_type" AS ENUM (
+  'function',
+  'content'
+);
+
+ALTER TABLE "public"."categories"
+  ADD COLUMN "type" public.enum_category_type NOT NULL;
+
 CREATE TYPE "public"."enum_phoneme_position" AS ENUM (
   'onset',
   'vowel',
@@ -219,7 +228,10 @@ ALTER TABLE "public"."categories"
   ADD COLUMN "sort_order" integer NOT NULL DEFAULT 0;
 
 ALTER TABLE "public"."categories"
-  ADD COLUMN "description_md" text NOT NULL DEFAULT ''::text;
+  ADD COLUMN "description" text NOT NULL DEFAULT ''::text;
+
+ALTER TABLE "public"."categories"
+  ADD COLUMN "expanded_md" text NOT NULL DEFAULT ''::text;
 
 ALTER TABLE "public"."categories"
   ADD COLUMN "created_at" timestamp WITH time zone NOT NULL DEFAULT now();

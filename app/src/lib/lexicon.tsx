@@ -218,24 +218,33 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
       for (const ex of snapshot.examples) {
         examplesById.set(ex.id, ex)
       }
-      const exMapPerWord = new Map<string, Map<string, string[]>>()
+      const highlightsByExampleId = new Map<string, string[]>()
+      const exampleIdsByWord = new Map<string, Set<string>>()
       for (const we of snapshot.word_examples) {
-        let byEx = exMapPerWord.get(we.word_id)
-        if (!byEx) {
-          byEx = new Map()
-          exMapPerWord.set(we.word_id, byEx)
+        if (we.highlight) {
+          const hls = highlightsByExampleId.get(we.example_id) ?? []
+          if (!hls.includes(we.highlight)) {
+            hls.push(we.highlight)
+          }
+          highlightsByExampleId.set(we.example_id, hls)
         }
-        const hls = byEx.get(we.example_id) ?? []
-        if (we.highlight && !hls.includes(we.highlight)) {
-          hls.push(we.highlight)
+        let exSet = exampleIdsByWord.get(we.word_id)
+        if (!exSet) {
+          exSet = new Set()
+          exampleIdsByWord.set(we.word_id, exSet)
         }
-        byEx.set(we.example_id, hls)
+        exSet.add(we.example_id)
       }
-      for (const [wid, byEx] of exMapPerWord) {
+      for (const [wid, exSet] of exampleIdsByWord) {
         const list = examplesByWordId.get(wid) ?? []
-        for (const [eid, highlights] of byEx) {
+        for (const eid of exSet) {
           const ex = examplesById.get(eid)
-          if (ex) list.push({ example: ex, highlights })
+          if (ex) {
+            list.push({
+              example: ex,
+              highlights: highlightsByExampleId.get(eid) ?? [],
+            })
+          }
         }
         examplesByWordId.set(wid, list)
       }

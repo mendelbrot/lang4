@@ -237,11 +237,6 @@ details[open] > .toc-summary .toc-name::before {
   border-color: var(--fg);
 }
 
-.fab-theme {
-  bottom: 32px;
-  left: max(32px, calc((100% - var(--page-max-width)) / 2 + 32px));
-}
-
 .fab-explore-nav {
   top: 50%;
   transform: translateY(-50%);

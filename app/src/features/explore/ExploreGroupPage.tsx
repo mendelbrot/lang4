@@ -2,12 +2,11 @@ import { Link, useParams } from 'react-router'
 import { useLexicon } from '../../lib/lexicon'
 import { Glyph } from '../../components/Glyph'
 import { ExpandableMarkdown } from '../../components/ExpandableMarkdown'
-import { PageNav } from '../../components/PageNav'
-import { ExploreNavFab } from './ExploreNavFab'
+import type { Tables } from '../../lib/database.types'
 
 export function ExploreGroupPage() {
   const { slug } = useParams<{ slug: string }>()
-  const { groupsBySlug, wordsByGroupId, loading } = useLexicon()
+  const { groupsBySlug, categoriesById, wordsByGroupId, loading } = useLexicon()
 
   const group = slug ? groupsBySlug.get(slug) : undefined
 
@@ -21,52 +20,109 @@ export function ExploreGroupPage() {
 
   if (!group) {
     return (
-      <main className="app-shell space-y-4">
-        <Link to="/explore">back to explore</Link>
-        <p className="text-error">Group not found.</p>
+      <main className="app-shell">
+        <p className="text-error">group not found.</p>
       </main>
     )
   }
 
+  const parentCat = categoriesById.get(group.category_id)
   const words = wordsByGroupId.get(group.id) ?? []
+  const hasBody = Boolean(group.description.trim() || group.expanded_md.trim())
+
+  // Partition words by their category, ordered by category.sort_order
+  const wordsByCat = new Map<string, { category: Tables<'categories'>; words: Tables<'words'>[] }>()
+  for (const w of words) {
+    const cat = categoriesById.get(w.category_id)
+    if (!cat) continue
+    let bucket = wordsByCat.get(cat.id)
+    if (!bucket) {
+      bucket = { category: cat, words: [] }
+      wordsByCat.set(cat.id, bucket)
+    }
+    bucket.words.push(w)
+  }
+  const categoryBuckets = Array.from(wordsByCat.values()).sort(
+    (a, b) =>
+      a.category.sort_order - b.category.sort_order ||
+      a.category.name.localeCompare(b.category.name)
+  )
 
   return (
     <main className="app-shell">
-      <PageNav className="mb-5" />
-      <h1 className="mb-4 text-[2rem] font-medium">
-        group: {group.name}
-      </h1>
-
-      {group.description_md.trim() && (
-        <ExpandableMarkdown source={group.description_md} className="mb-5" />
-      )}
-
-      <div className="flex flex-wrap gap-2.5">
-        {words.map((w) => (
-          <Link
-            key={w.id}
-            to={`/explore/word/${w.id}`}
-            className="flex flex-col items-center w-[84px] rounded-[6px] border border-fg p-1.5 text-center surface-hover"
+      <div className="space-y-6">
+        {/* Structured group info box */}
+        <section className="rounded-[6px] border border-fg overflow-hidden">
+          <div
+            className={`grid grid-cols-[1fr_auto] items-stretch ${
+              hasBody ? 'border-b border-fg' : ''
+            }`}
           >
-            {w.spelling ? (
-              <Glyph spelling={w.spelling} className="w-[52px] h-[52px]" />
+            <div className="flex items-center px-3 py-2 font-semibold border-r border-fg">
+              group: {group.name}
+            </div>
+            {parentCat ? (
+              <Link
+                to={`/explore/category/${parentCat.slug}`}
+                className="flex items-center px-3 py-2 font-mono text-sm surface-hover"
+              >
+                {parentCat.name}
+              </Link>
             ) : (
-              <span className="flex w-[52px] h-[52px] items-center justify-center text-sm text-fg-muted">
-                —
-              </span>
+              <div className="flex items-center px-3 py-2 font-mono text-sm" />
             )}
-            <span className="mt-1.5 font-mono text-sm font-bold leading-tight">
-              {w.spelling ?? '—'}
-            </span>
-            <span className="mt-0.5 text-[0.72rem] leading-tight break-words">
-              {w.definition[0] ?? ''}
-            </span>
-          </Link>
-        ))}
-      </div>
+          </div>
 
-      <PageNav className="mt-8" />
-      <ExploreNavFab context={{ kind: 'group', groupId: group.id }} />
+          {group.description.trim() && (
+            <div className="px-3 py-2.5 text-sm">{group.description}</div>
+          )}
+
+          {group.expanded_md.trim() && (
+            <div className={group.description.trim() ? 'border-t border-fg' : ''}>
+              <ExpandableMarkdown source={group.expanded_md} framed={false} />
+            </div>
+          )}
+        </section>
+
+        {/* Words grouped in boxes by category */}
+        <section className="space-y-3">
+          <h2 className="text-sm font-mono tracking-wider">words</h2>
+          {categoryBuckets.map(({ category, words: catWords }) => (
+            <div
+              key={category.id}
+              className="rounded-[6px] border border-fg overflow-hidden"
+            >
+              <Link
+                to={`/explore/category/${category.slug}`}
+                className="block border-b border-fg px-3 py-2 text-sm font-semibold surface-hover"
+              >
+                {category.name}
+              </Link>
+              <div className="p-2.5 grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2.5">
+                {catWords.map((w) => (
+                  <Link
+                    key={w.id}
+                    to={`/explore/word/${w.id}`}
+                    className="flex flex-col items-center rounded-[6px] border border-fg p-1.5 text-center surface-hover"
+                  >
+                    {w.spelling ? (
+                      <Glyph spelling={w.spelling} className="w-[52px] h-[52px]" />
+                    ) : (
+                      <span className="block w-[52px] h-[52px]" />
+                    )}
+                    <span className="mt-1.5 min-h-[1.2em] font-mono text-sm font-bold leading-tight">
+                      {w.spelling ?? ''}
+                    </span>
+                    <span className="mt-0.5 text-[0.72rem] leading-tight break-words">
+                      {w.definition[0] ?? ''}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      </div>
     </main>
   )
 }

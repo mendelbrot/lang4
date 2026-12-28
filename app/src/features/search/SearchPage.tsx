@@ -3,7 +3,6 @@ import { Link } from 'react-router'
 import { X } from 'lucide-react'
 import { useLexicon } from '../../lib/lexicon'
 import { Glyph } from '../../components/Glyph'
-import { PageNav } from '../../components/PageNav'
 
 export function SearchPage() {
   const { snapshot, loading, error } = useLexicon()
@@ -29,10 +28,8 @@ export function SearchPage() {
 
   return (
     <div className="app-shell--search">
-      {/* Stationary header + dual search inputs outside the scroll area */}
+      {/* Stationary dual search inputs outside the scroll area */}
       <div className="shrink-0 pb-3 border-b border-fg">
-        <PageNav className="mb-4" />
-
         <div className="grid grid-cols-[140px_1fr] gap-3">
           <div className="flex items-center rounded-[6px] border border-fg bg-bg overflow-hidden">
             <input
@@ -95,12 +92,10 @@ export function SearchPage() {
                   {w.spelling ? (
                     <Glyph spelling={w.spelling} className="w-8 h-8" />
                   ) : (
-                    <span className="inline-flex w-8 h-8 items-center justify-center rounded-[4px] border border-fg text-xs text-fg-muted">
-                      —
-                    </span>
+                    <span className="inline-block w-8 h-8 shrink-0" />
                   )}
                   <span className="font-mono font-bold truncate">
-                    {w.spelling ?? '—'}
+                    {w.spelling ?? ''}
                   </span>
                 </span>
                 <span className="text-sm leading-snug">
@@ -115,7 +110,6 @@ export function SearchPage() {
             </li>
           )}
         </ul>
-        <PageNav className="mt-8" />
       </div>
     </div>
   )

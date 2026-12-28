@@ -1,3 +1,8 @@
+create type public.enum_category_type as enum (
+  'function',
+  'content'
+);
+
 create type public.enum_syllable_shape as enum (
   'V',
   'CV',

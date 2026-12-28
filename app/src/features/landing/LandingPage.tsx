@@ -12,7 +12,7 @@ export function LandingPage() {
       <div className="min-h-[72px] flex items-center">
         <ScriptLine text="zir kek pe mim" glyphClassName="w-[68px] h-[68px]" />
       </div>
-      <h1 className="mt-2 mb-4 pb-1.5 text-[2rem] font-medium border-b border-fg">
+      <h1 className="mt-2 mb-4 text-[2rem] font-medium">
         ZirKekPeMim
       </h1>
 

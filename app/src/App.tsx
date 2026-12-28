@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router'
-import { ThemeFab } from './lib/theme'
+import { GlobalNavFab } from './components/GlobalNavFab'
 import { LandingPage } from './features/landing/LandingPage'
 import { ContentPage } from './features/pages/ContentPage'
 import { SearchPage } from './features/search/SearchPage'
@@ -24,7 +24,7 @@ export default function App() {
         <Route path="/export" element={<ExportPage />} />
         <Route path="/signin" element={<SignInPage />} />
       </Routes>
-      <ThemeFab />
+      <GlobalNavFab />
     </>
   )
 }

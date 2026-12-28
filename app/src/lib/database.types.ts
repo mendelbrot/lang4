@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "categories": {
                   Row: {
-                    "created_at": string,"description_md": string,"id": string,"name": string,"shape": Database["public"]['Enums']["enum_syllable_shape"],"slug": string,"sort_order": number,"updated_at": string
+                    "created_at": string,"description": string,"expanded_md": string,"id": string,"name": string,"shape": Database["public"]['Enums']["enum_syllable_shape"],"slug": string,"sort_order": number,"type": Database["public"]['Enums']["enum_category_type"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"description_md"?: string,"id"?: string,"name": string,"shape": Database["public"]['Enums']["enum_syllable_shape"],"slug": string,"sort_order"?: number,"updated_at"?: string
+                    "created_at"?: string,"description"?: string,"expanded_md"?: string,"id"?: string,"name": string,"shape": Database["public"]['Enums']["enum_syllable_shape"],"slug": string,"sort_order"?: number,"type": Database["public"]['Enums']["enum_category_type"],"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"description_md"?: string,"id"?: string,"name"?: string,"shape"?: Database["public"]['Enums']["enum_syllable_shape"],"slug"?: string,"sort_order"?: number,"updated_at"?: string
+                    "created_at"?: string,"description"?: string,"expanded_md"?: string,"id"?: string,"name"?: string,"shape"?: Database["public"]['Enums']["enum_syllable_shape"],"slug"?: string,"sort_order"?: number,"type"?: Database["public"]['Enums']["enum_category_type"],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -53,14 +53,14 @@ export type Database = {
                   ]
                 },"groups": {
                   Row: {
-                    "category_id": string,"created_at": string,"description_md": string,"id": string,"name": string,"slug": string,"sort_order": number,"updated_at": string
+                    "category_id": string,"created_at": string,"description": string,"expanded_md": string,"id": string,"name": string,"slug": string,"sort_order": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_id": string,"created_at"?: string,"description_md"?: string,"id"?: string,"name": string,"slug": string,"sort_order"?: number,"updated_at"?: string
+                    "category_id": string,"created_at"?: string,"description"?: string,"expanded_md"?: string,"id"?: string,"name": string,"slug": string,"sort_order"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "category_id"?: string,"created_at"?: string,"description_md"?: string,"id"?: string,"name"?: string,"slug"?: string,"sort_order"?: number,"updated_at"?: string
+                    "category_id"?: string,"created_at"?: string,"description"?: string,"expanded_md"?: string,"id"?: string,"name"?: string,"slug"?: string,"sort_order"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -232,7 +232,7 @@ isOneToOne: false
             [_ in never]: never
           }
           Enums: {
-            "enum_phoneme_position": "onset"|"vowel"|"coda","enum_sound_feature": "fuzzy"|"soft"|"sharp"|"high"|"low"|"flow"|"inward"|"breath"|"sym","enum_spelling_rule": "none"|"x_transform"|"complement","enum_syllable_shape": "V"|"CV"|"VN"|"CVN"
+            "enum_category_type": "function"|"content","enum_phoneme_position": "onset"|"vowel"|"coda","enum_sound_feature": "fuzzy"|"soft"|"sharp"|"high"|"low"|"flow"|"inward"|"breath"|"sym","enum_spelling_rule": "none"|"x_transform"|"complement","enum_syllable_shape": "V"|"CV"|"VN"|"CVN"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -352,7 +352,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "enum_phoneme_position": ["onset", "vowel", "coda"],"enum_sound_feature": ["fuzzy", "soft", "sharp", "high", "low", "flow", "inward", "breath", "sym"],"enum_spelling_rule": ["none", "x_transform", "complement"],"enum_syllable_shape": ["V", "CV", "VN", "CVN"]
+            "enum_category_type": ["function", "content"],"enum_phoneme_position": ["onset", "vowel", "coda"],"enum_sound_feature": ["fuzzy", "soft", "sharp", "high", "low", "flow", "inward", "breath", "sym"],"enum_spelling_rule": ["none", "x_transform", "complement"],"enum_syllable_shape": ["V", "CV", "VN", "CVN"]
           }
         }
 } as const

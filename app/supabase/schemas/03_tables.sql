@@ -2,9 +2,11 @@ create table public.categories (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique,
   name text not null,
+  type public.enum_category_type not null,
   shape public.enum_syllable_shape not null,
   sort_order integer not null default 0,
-  description_md text not null default '',
+  description text not null default '',
+  expanded_md text not null default '',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -28,7 +30,8 @@ create table public.groups (
   category_id uuid not null references public.categories(id) on delete restrict,
   slug text not null unique,
   name text not null,
-  description_md text not null default '',
+  description text not null default '',
+  expanded_md text not null default '',
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

@@ -3,9 +3,11 @@ erDiagram
         uuid id PK
         text slug UK
         text name
+        enum_category_type type
         enum_syllable_shape shape
         int sort_order
-        text description_md "replaces definitions/categories/*.md"
+        text description "short plaintext"
+        text expanded_md "optional markdown"
         timestamptz created_at
         timestamptz updated_at
     }
@@ -29,7 +31,8 @@ erDiagram
         uuid category_id FK "NOT NULL"
         text slug UK
         text name
-        text description_md
+        text description "short plaintext"
+        text expanded_md "optional markdown"
         int sort_order
         timestamptz created_at
         timestamptz updated_at
@@ -103,6 +106,11 @@ erDiagram
         int sort_order
         timestamptz created_at
         timestamptz updated_at
+    }
+
+    enum_category_type {
+        enum function
+        enum content
     }
 
     enum_syllable_shape {

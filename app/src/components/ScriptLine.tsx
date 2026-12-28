@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { useLexicon } from '../lib/lexicon'
 import type { FormulaToken } from '../lib/tokens'
 import { Glyph } from './Glyph'
+import { InteractiveGlyph } from './InteractiveGlyph'
 
 const TEXT_TOKEN_RE = /_|\.|[A-Z][a-z]*|[a-z]+|[0-9]+|\S/g
 
@@ -71,42 +71,28 @@ export function ScriptLine({
               )
             }
             const word = tok.type === 'word' ? wordsById.get(tok.word_id) : undefined
-            const spelling = tok.type === 'word' ? word?.spelling ?? null : tok.text
-            const isOpen = interactive && selectedIdx === idx
+            const fallbackSpelling = tok.type === 'literal' ? tok.text : null
 
             if (!interactive) {
-              return <Glyph key={idx} spelling={spelling} className={glyphClassName} />
+              return (
+                <Glyph
+                  key={idx}
+                  spelling={word?.spelling ?? fallbackSpelling}
+                  className={glyphClassName}
+                />
+              )
             }
 
             return (
-              <span key={idx} className="relative inline-flex">
-                <button
-                  type="button"
-                  onClick={() => setSelectedIdx(isOpen ? null : idx)}
-                  className={`inline-flex items-center justify-center rounded-[6px] p-0.5 cursor-pointer surface-hover ${
-                    isOpen ? 'surface-active' : ''
-                  }`}
-                >
-                  <Glyph spelling={spelling} className={glyphClassName} />
-                </button>
-                {isOpen && (
-                  <div className="absolute left-0 top-full z-50 mt-1.5 min-w-36 rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 text-left text-sm text-fg">
-                    <div className="font-bold">{spelling ?? '—'}</div>
-                    {word && (
-                      <>
-                        <div className="text-xs">{word.definition[0] ?? ''}</div>
-                        <Link
-                          to={`/explore/word/${word.id}`}
-                          onClick={() => setSelectedIdx(null)}
-                          className="mt-1 inline-block text-xs"
-                        >
-                          open word
-                        </Link>
-                      </>
-                    )}
-                  </div>
-                )}
-              </span>
+              <InteractiveGlyph
+                key={idx}
+                word={word}
+                fallbackSpelling={fallbackSpelling}
+                glyphClassName={glyphClassName}
+                open={selectedIdx === idx}
+                onToggle={() => setSelectedIdx(selectedIdx === idx ? null : idx)}
+                onClose={() => setSelectedIdx((cur) => (cur === idx ? null : cur))}
+              />
             )
           })}
         </div>

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useAuth } from './AuthContext'
-import { PageNav } from '../../components/PageNav'
 
 export function SignInPage() {
   const { user, signIn, signOut } = useAuth()
@@ -20,13 +19,9 @@ export function SignInPage() {
 
   return (
     <main className="app-shell">
-      <PageNav className="mb-5" />
-
       {user ? (
         <div className="space-y-4">
-          <h1 className="pb-1.5 text-[2rem] font-medium border-b border-fg">
-            signed in
-          </h1>
+          <h1 className="text-[2rem] font-medium">signed in</h1>
           <p className="text-sm text-success">{user.email}</p>
           <button
             type="button"
@@ -38,9 +33,7 @@ export function SignInPage() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <h1 className="pb-1.5 text-[2rem] font-medium border-b border-fg">
-            sign in
-          </h1>
+          <h1 className="text-[2rem] font-medium">sign in</h1>
           <div className="space-y-1">
             <label className="block text-sm" htmlFor="email">
               email
@@ -77,8 +70,6 @@ export function SignInPage() {
           </button>
         </form>
       )}
-
-      <PageNav className="mt-8" />
     </main>
   )
 }

@@ -242,12 +242,15 @@ def main() -> None:
     for idx, row in enumerate(cat_rows, start=1):
         cid = cat_id_map[row["id"]]
         slug = slugify(row["name"])
-        desc_raw = cat_md.get(row["id"], "") or row.get("notes", "")
-        desc = convert_md_macros(desc_raw, word_id_map, word_label_map)
+        cat_type = "function" if row.get("type", "").strip().lower() == "grammar" else "content"
+        desc = row.get("notes", "").strip()
+        exp_raw = cat_md.get(row["id"], "")
+        exp = convert_md_macros(exp_raw, word_id_map, word_label_map)
         lines.append(
-            "insert into public.categories (id, slug, name, shape, sort_order, description_md) values "
+            "insert into public.categories (id, slug, name, type, shape, sort_order, description, expanded_md) values "
             f"({sql_str(cid)}, {sql_str(slug)}, {sql_str(row['name'])}, "
-            f"{sql_str(row['shape'])}::public.enum_syllable_shape, {idx}, {sql_str(desc)});"
+            f"{sql_str(cat_type)}::public.enum_category_type, "
+            f"{sql_str(row['shape'])}::public.enum_syllable_shape, {idx}, {sql_str(desc)}, {sql_str(exp)});"
         )
     lines.append("")
 
@@ -333,8 +336,8 @@ def main() -> None:
         gid = stable_uuid("group", slug)
         cid = cat_id_map[cat_legacy]
         lines.append(
-            "insert into public.groups (id, category_id, slug, name, description_md, sort_order) values "
-            f"({sql_str(gid)}, {sql_str(cid)}, {sql_str(slug)}, {sql_str(name)}, {sql_str(desc)}, {idx});"
+            "insert into public.groups (id, category_id, slug, name, description, expanded_md, sort_order) values "
+            f"({sql_str(gid)}, {sql_str(cid)}, {sql_str(slug)}, {sql_str(name)}, {sql_str(desc)}, '', {idx});"
         )
         for m_legacy in member_ids:
             if m_legacy in word_id_map:
