@@ -8,7 +8,7 @@ export function EditorFabs() {
   const { isEditor } = useAuth()
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const { categoriesBySlug, groupsBySlug, wordsById, pagesBySlug } = useLexicon()
+  const { categoriesBySlug, groupsBySlug, wordsById, wordsBySpelling, pagesBySlug } = useLexicon()
   const [addOpen, setAddOpen] = useState(false)
 
   useEffect(() => {
@@ -25,13 +25,15 @@ export function EditorFabs() {
 
   // Determine if current page has an editable item
   let editPath: string | null = null
-  const wordMatch = matchPath('/explore/word/:id', pathname)
+  const wordMatch = matchPath('/explore/word/:wordKey', pathname)
   const catMatch = matchPath('/explore/category/:slug', pathname)
   const groupMatch = matchPath('/explore/group/:slug', pathname)
   const pageMatch = matchPath('/page/:slug', pathname)
 
-  if (wordMatch?.params.id && wordsById.has(wordMatch.params.id)) {
-    editPath = `/edit/word/${wordMatch.params.id}`
+  if (wordMatch?.params.wordKey) {
+    const key = decodeURIComponent(wordMatch.params.wordKey)
+    const w = wordsBySpelling.get(key.toLowerCase()) ?? wordsById.get(key)
+    if (w) editPath = `/edit/word/${w.id}`
   } else if (catMatch?.params.slug) {
     const cat = categoriesBySlug.get(catMatch.params.slug)
     if (cat) editPath = `/edit/category/${cat.id}`

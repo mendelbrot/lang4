@@ -3,6 +3,7 @@ import remarkDirective from 'remark-directive'
 import { visit } from 'unist-util-visit'
 import { Link } from 'react-router'
 import { useLexicon } from '../lib/lexicon'
+import { wordUrl } from '../lib/wordUrl'
 import { parseFormulaTokens, renderRomanizedFormula } from '../lib/tokens'
 import { Glyph } from './Glyph'
 import { ScriptLine } from './ScriptLine'
@@ -69,7 +70,7 @@ export function MarkdownRenderer({ source, className = '' }: MarkdownRendererPro
               const showGlyph = glyph !== undefined && glyph !== 'false'
               return (
                 <Link
-                  to={`/explore/word/${word.id}`}
+                  to={wordUrl(word)}
                   className="inline-flex items-center gap-1 rounded-[4px] border border-fg px-1.5 py-0.5 text-sm !no-underline surface-hover align-baseline"
                   title={word.definition.join(', ')}
                 >

@@ -27,7 +27,7 @@ export default function App() {
         <Route path="/explore" element={<ExploreRootPage />} />
         <Route path="/explore/category/:slug" element={<ExploreCategoryPage />} />
         <Route path="/explore/group/:slug" element={<ExploreGroupPage />} />
-        <Route path="/explore/word/:id" element={<ExploreWordPage />} />
+        <Route path="/explore/word/:wordKey" element={<ExploreWordPage />} />
         <Route path="/export" element={<ExportPage />} />
         <Route path="/signin" element={<SignInPage />} />
         <Route path="/edit/category/:id" element={<EditCategoryPage />} />

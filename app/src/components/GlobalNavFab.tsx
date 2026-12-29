@@ -14,11 +14,7 @@ import {
 } from 'lucide-react'
 import { useLexicon } from '../lib/lexicon'
 import { useTheme } from '../lib/theme'
-
-interface NavTarget {
-  to: string
-  label: string
-}
+import { wordUrl } from '../lib/wordUrl'
 
 export function GlobalNavFab() {
   const [open, setOpen] = useState(false)
@@ -33,6 +29,7 @@ export function GlobalNavFab() {
     groupsBySlug,
     groupsByCategoryId,
     wordsById,
+    wordsBySpelling,
     wordsByCategoryId,
   } = useLexicon()
 
@@ -50,94 +47,79 @@ export function GlobalNavFab() {
     navigate(to)
   }
 
-  let upTarget: NavTarget | null = null
-  let prevTarget: NavTarget | null = null
-  let nextTarget: NavTarget | null = null
+  let orientation = 'zirkekpemim'
+  let upTo: string | null = null
+  let prevTo: string | null = null
+  let nextTo: string | null = null
 
   const pageMatch = matchPath('/page/:slug', pathname)
   const catMatch = matchPath('/explore/category/:slug', pathname)
   const groupMatch = matchPath('/explore/group/:slug', pathname)
-  const wordMatch = matchPath('/explore/word/:id', pathname)
+  const wordMatch = matchPath('/explore/word/:wordKey', pathname)
 
   if (pageMatch?.params.slug) {
-    upTarget = { to: '/', label: 'home' }
     const pages = snapshot?.pages ?? []
     const current = pagesBySlug.get(pageMatch.params.slug)
+    orientation = `page: ${current?.title ?? pageMatch.params.slug}`
+    upTo = '/'
     const idx = current ? pages.findIndex((p) => p.id === current.id) : -1
-    if (idx > 0) {
-      prevTarget = { to: `/page/${pages[idx - 1].slug}`, label: `page: ${pages[idx - 1].title}` }
-    }
-    if (idx >= 0 && idx < pages.length - 1) {
-      nextTarget = { to: `/page/${pages[idx + 1].slug}`, label: `page: ${pages[idx + 1].title}` }
-    }
+    if (idx > 0) prevTo = `/page/${pages[idx - 1].slug}`
+    if (idx >= 0 && idx < pages.length - 1) nextTo = `/page/${pages[idx + 1].slug}`
   } else if (catMatch?.params.slug) {
-    upTarget = { to: '/explore', label: 'explore' }
     const categories = snapshot?.categories ?? []
     const current = categoriesBySlug.get(catMatch.params.slug)
+    orientation = `category: ${current?.name ?? catMatch.params.slug}`
+    upTo = '/explore'
     const idx = current ? categories.findIndex((c) => c.id === current.id) : -1
-    if (idx > 0) {
-      prevTarget = {
-        to: `/explore/category/${categories[idx - 1].slug}`,
-        label: `category: ${categories[idx - 1].name}`,
-      }
-    }
+    if (idx > 0) prevTo = `/explore/category/${categories[idx - 1].slug}`
     if (idx >= 0 && idx < categories.length - 1) {
-      nextTarget = {
-        to: `/explore/category/${categories[idx + 1].slug}`,
-        label: `category: ${categories[idx + 1].name}`,
-      }
+      nextTo = `/explore/category/${categories[idx + 1].slug}`
     }
   } else if (groupMatch?.params.slug) {
     const current = groupsBySlug.get(groupMatch.params.slug)
+    orientation = `group: ${current?.name ?? groupMatch.params.slug}`
     const parentCat = current ? categoriesById.get(current.category_id) : undefined
     if (parentCat) {
-      upTarget = {
-        to: `/explore/category/${parentCat.slug}`,
-        label: `category: ${parentCat.name}`,
-      }
+      upTo = `/explore/category/${parentCat.slug}`
       const siblings = groupsByCategoryId.get(parentCat.id) ?? []
       const idx = current ? siblings.findIndex((g) => g.id === current.id) : -1
-      if (idx > 0) {
-        prevTarget = {
-          to: `/explore/group/${siblings[idx - 1].slug}`,
-          label: `group: ${siblings[idx - 1].name}`,
-        }
-      }
+      if (idx > 0) prevTo = `/explore/group/${siblings[idx - 1].slug}`
       if (idx >= 0 && idx < siblings.length - 1) {
-        nextTarget = {
-          to: `/explore/group/${siblings[idx + 1].slug}`,
-          label: `group: ${siblings[idx + 1].name}`,
-        }
+        nextTo = `/explore/group/${siblings[idx + 1].slug}`
       }
     }
-  } else if (wordMatch?.params.id) {
-    const current = wordsById.get(wordMatch.params.id)
+  } else if (wordMatch?.params.wordKey) {
+    const rawKey = decodeURIComponent(wordMatch.params.wordKey)
+    const current = wordsBySpelling.get(rawKey.toLowerCase()) ?? wordsById.get(rawKey)
+    orientation = `word: ${current?.spelling ?? current?.definition[0] ?? rawKey}`
     const parentCat = current ? categoriesById.get(current.category_id) : undefined
     if (parentCat) {
-      upTarget = {
-        to: `/explore/category/${parentCat.slug}`,
-        label: `category: ${parentCat.name}`,
-      }
+      upTo = `/explore/category/${parentCat.slug}`
       const siblings = wordsByCategoryId.get(parentCat.id) ?? []
       const idx = current ? siblings.findIndex((w) => w.id === current.id) : -1
-      if (idx > 0) {
-        const w = siblings[idx - 1]
-        prevTarget = {
-          to: `/explore/word/${w.id}`,
-          label: `word: ${w.spelling ?? w.definition[0] ?? ''}`,
-        }
-      }
-      if (idx >= 0 && idx < siblings.length - 1) {
-        const w = siblings[idx + 1]
-        nextTarget = {
-          to: `/explore/word/${w.id}`,
-          label: `word: ${w.spelling ?? w.definition[0] ?? ''}`,
-        }
-      }
+      if (idx > 0) prevTo = wordUrl(siblings[idx - 1])
+      if (idx >= 0 && idx < siblings.length - 1) nextTo = wordUrl(siblings[idx + 1])
     }
-  } else if (pathname !== '/') {
-    upTarget = { to: '/', label: 'home' }
+  } else if (pathname === '/explore') {
+    orientation = 'explore'
+    upTo = '/'
+  } else if (pathname === '/search') {
+    orientation = 'search'
+    upTo = '/'
+  } else if (pathname === '/export') {
+    orientation = 'export'
+    upTo = '/'
+  } else if (pathname === '/signin') {
+    orientation = 'sign in'
+    upTo = '/'
+  } else if (pathname.startsWith('/edit')) {
+    orientation = 'edit'
+    upTo = '/'
   }
+
+  const squareBtn =
+    'place-self-center inline-flex h-16 w-16 max-h-full max-w-full items-center justify-center rounded-[6px] border border-fg cursor-pointer icon-btn disabled:border-fg-muted disabled:text-fg-muted disabled:cursor-default'
+  const iconClass = 'h-10 w-10'
 
   return (
     <>
@@ -153,123 +135,141 @@ export function GlobalNavFab() {
 
       {open && (
         <div
-          className="fixed inset-0 z-[1000] bg-bg text-fg flex justify-center overflow-hidden"
+          className="fixed inset-0 z-[1000] bg-bg text-fg flex items-center justify-center p-4 overflow-hidden"
           role="dialog"
           aria-modal="true"
           aria-label="navigation menu"
         >
-          <div className="w-full max-w-[625px] h-[100dvh] flex flex-col justify-between px-4 py-4">
-            {/* Top row: close on right */}
-            <div className="flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="close navigation"
-                title="close"
-                className="inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-fg cursor-pointer icon-btn"
-              >
-                <X className="h-5 w-5" />
-              </button>
+          {/* 9 rows x 5 columns proportional square-cell grid (0-indexed x=col, y=row) */}
+          <div className="nav-menu-grid">
+            {/* (0,0) back */}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false)
+                navigate(-1)
+              }}
+              aria-label="back"
+              title="back"
+              className={`col-start-1 row-start-1 ${squareBtn}`}
+            >
+              <ArrowLeft className={iconClass} />
+            </button>
+
+            {/* (1,0) forward */}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false)
+                navigate(1)
+              }}
+              aria-label="forward"
+              title="forward"
+              className={`col-start-2 row-start-1 ${squareBtn}`}
+            >
+              <ArrowRight className={iconClass} />
+            </button>
+
+            {/* (4,0) theme switcher */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="toggle color theme"
+              title="theme"
+              className={`col-start-5 row-start-1 ${squareBtn}`}
+            >
+              <SunMoon className={iconClass} />
+            </button>
+
+            {/* Row y=1 (all 5 columns combined): nav menu title */}
+            <div className="col-start-1 col-span-5 row-start-2 flex items-center justify-center px-2 text-[2rem] font-medium truncate">
+              nav menu
             </div>
 
-            {/* Middle: vertically centered directional stack */}
-            <div className="flex flex-col gap-2.5">
-              <button
-                type="button"
-                disabled={!upTarget}
-                onClick={() => upTarget && go(upTarget.to)}
-                className="flex items-center gap-3 rounded-[6px] border border-fg px-3.5 py-3 text-left text-sm cursor-pointer surface-hover disabled:border-fg-muted disabled:text-fg-muted disabled:cursor-default disabled:hover:bg-transparent"
-              >
-                <SquareChevronUp className="h-5 w-5 shrink-0" />
-                <span className="truncate">{upTarget?.label ?? ''}</span>
-              </button>
-
-              <button
-                type="button"
-                disabled={!prevTarget}
-                onClick={() => prevTarget && go(prevTarget.to)}
-                className="flex items-center gap-3 rounded-[6px] border border-fg px-3.5 py-3 text-left text-sm cursor-pointer surface-hover disabled:border-fg-muted disabled:text-fg-muted disabled:cursor-default disabled:hover:bg-transparent"
-              >
-                <SquareChevronLeft className="h-5 w-5 shrink-0" />
-                <span className="truncate">{prevTarget?.label ?? ''}</span>
-              </button>
-
-              <button
-                type="button"
-                disabled={!nextTarget}
-                onClick={() => nextTarget && go(nextTarget.to)}
-                className="flex items-center gap-3 rounded-[6px] border border-fg px-3.5 py-3 text-left text-sm cursor-pointer surface-hover disabled:border-fg-muted disabled:text-fg-muted disabled:cursor-default disabled:hover:bg-transparent"
-              >
-                <SquareChevronRight className="h-5 w-5 shrink-0" />
-                <span className="truncate">{nextTarget?.label ?? ''}</span>
-              </button>
+            {/* Row y=2 (all 5 columns combined): orientation heading */}
+            <div className="col-start-1 col-span-5 row-start-3 flex items-center justify-center px-2 text-[2rem] font-medium truncate">
+              {orientation}
             </div>
 
-            {/* Bottom nav row: nav buttons left, theme toggle right */}
-            <div className="flex items-center justify-between gap-2 pb-2">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(false)
-                    navigate(-1)
-                  }}
-                  aria-label="back"
-                  title="back"
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-fg cursor-pointer icon-btn"
-                >
-                  <ArrowLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(false)
-                    navigate(1)
-                  }}
-                  aria-label="forward"
-                  title="forward"
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-fg cursor-pointer icon-btn"
-                >
-                  <ArrowRight className="h-5 w-5" />
-                </button>
-                <Link
-                  to="/"
-                  onClick={() => setOpen(false)}
-                  aria-label="home"
-                  title="home"
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-fg icon-btn"
-                >
-                  <Home className="h-5 w-5" />
-                </Link>
-                <Link
-                  to="/explore"
-                  onClick={() => setOpen(false)}
-                  aria-label="explore"
-                  title="explore"
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-fg icon-btn"
-                >
-                  <MapIcon className="h-5 w-5" />
-                </Link>
-                <Link
-                  to="/search"
-                  onClick={() => setOpen(false)}
-                  aria-label="search"
-                  title="search"
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-fg icon-btn"
-                >
-                  <Search className="h-5 w-5" />
-                </Link>
-              </div>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label="toggle color theme"
-                title="theme"
-                className="inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-fg cursor-pointer icon-btn"
-              >
-                <SunMoon className="h-5 w-5" />
-              </button>
-            </div>
+            {/* (2,4) up */}
+            <button
+              type="button"
+              disabled={!upTo}
+              onClick={() => upTo && go(upTo)}
+              aria-label="up"
+              title="up"
+              className={`col-start-3 row-start-5 ${squareBtn}`}
+            >
+              <SquareChevronUp className={iconClass} />
+            </button>
+
+            {/* (4,4) close x */}
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="close navigation"
+              title="close"
+              className={`col-start-5 row-start-5 ${squareBtn}`}
+            >
+              <X className={iconClass} />
+            </button>
+
+            {/* (1,5) prev */}
+            <button
+              type="button"
+              disabled={!prevTo}
+              onClick={() => prevTo && go(prevTo)}
+              aria-label="previous"
+              title="previous"
+              className={`col-start-2 row-start-6 ${squareBtn}`}
+            >
+              <SquareChevronLeft className={iconClass} />
+            </button>
+
+            {/* (2,5) next */}
+            <button
+              type="button"
+              disabled={!nextTo}
+              onClick={() => nextTo && go(nextTo)}
+              aria-label="next"
+              title="next"
+              className={`col-start-3 row-start-6 ${squareBtn}`}
+            >
+              <SquareChevronRight className={iconClass} />
+            </button>
+
+            {/* (1,7) home */}
+            <Link
+              to="/"
+              onClick={() => setOpen(false)}
+              aria-label="home"
+              title="home"
+              className={`col-start-2 row-start-8 ${squareBtn}`}
+            >
+              <Home className={iconClass} />
+            </Link>
+
+            {/* (2,7) explore */}
+            <Link
+              to="/explore"
+              onClick={() => setOpen(false)}
+              aria-label="explore"
+              title="explore"
+              className={`col-start-3 row-start-8 ${squareBtn}`}
+            >
+              <MapIcon className={iconClass} />
+            </Link>
+
+            {/* (3,7) search */}
+            <Link
+              to="/search"
+              onClick={() => setOpen(false)}
+              aria-label="search"
+              title="search"
+              className={`col-start-4 row-start-8 ${squareBtn}`}
+            >
+              <Search className={iconClass} />
+            </Link>
           </div>
         </div>
       )}
