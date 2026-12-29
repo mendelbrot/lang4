@@ -9,10 +9,11 @@ import { ExpandableMarkdown } from '../../components/ExpandableMarkdown'
 import { ExampleCard } from '../../components/ExampleCard'
 
 export function ExploreWordPage() {
-  const { id } = useParams<{ id: string }>()
+  const { wordKey } = useParams<{ wordKey: string }>()
   const [openRelKey, setOpenRelKey] = useState<string | null>(null)
   const {
     wordsById,
+    wordsBySpelling,
     categoriesById,
     groupsByWordId,
     relationsByWordId,
@@ -21,7 +22,10 @@ export function ExploreWordPage() {
     loading,
   } = useLexicon()
 
-  const word = id ? wordsById.get(id) : undefined
+  const decodedKey = wordKey ? decodeURIComponent(wordKey) : undefined
+  const word = decodedKey
+    ? wordsBySpelling.get(decodedKey.toLowerCase()) ?? wordsById.get(decodedKey)
+    : undefined
 
   if (loading && !word) {
     return (

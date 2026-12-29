@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
 import type { Tables } from '../lib/database.types'
+import { wordUrl } from '../lib/wordUrl'
 import { Glyph } from './Glyph'
 
 interface InteractiveGlyphProps {
@@ -107,7 +108,7 @@ export function InteractiveGlyph({
             ref={(el) => {
               popupRef.current = el
             }}
-            to={`/explore/word/${word.id}`}
+            to={wordUrl(word)}
             onClick={onClose}
             style={popupStyle}
             className="fixed z-[600] min-w-36 max-w-[min(240px,calc(100vw-32px))] rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 text-left text-sm text-fg surface-hover"

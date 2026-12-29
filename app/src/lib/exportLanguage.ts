@@ -37,12 +37,23 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
   const phonemesById = new Map(snapshot.phonemes.map((p) => [p.id, p]))
   const soundFeaturesById = new Map(snapshot.sound_features.map((sf) => [sf.id, sf]))
   const featureNamesByPhonemeId = new Map<string, string[]>()
+  const phonemeCharsByFeatureId = new Map<string, Set<string>>()
   for (const psf of snapshot.phoneme_sound_features) {
     const name = soundFeaturesById.get(psf.sound_feature_id)?.name
-    if (!name) continue
-    const list = featureNamesByPhonemeId.get(psf.phoneme_id) ?? []
-    list.push(name)
-    featureNamesByPhonemeId.set(psf.phoneme_id, list)
+    if (name) {
+      const list = featureNamesByPhonemeId.get(psf.phoneme_id) ?? []
+      list.push(name)
+      featureNamesByPhonemeId.set(psf.phoneme_id, list)
+    }
+    const ch = phonemesById.get(psf.phoneme_id)?.character
+    if (ch) {
+      let chars = phonemeCharsByFeatureId.get(psf.sound_feature_id)
+      if (!chars) {
+        chars = new Set()
+        phonemeCharsByFeatureId.set(psf.sound_feature_id, chars)
+      }
+      chars.add(ch)
+    }
   }
   const featureNamesByWordId = new Map<string, string[]>()
   for (const wsf of snapshot.word_sound_features) {
@@ -94,11 +105,12 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
 
   // 0.5 Sound Features
   out.push(sectionHeader('table: sound_features'))
-  out.push('name|opposite|description')
+  out.push('name|opposite|phonemes|description')
   const sortedSF = [...snapshot.sound_features].sort((a, b) => a.name.localeCompare(b.name))
   for (const sf of sortedSF) {
     const opp = sf.opposite_feature_id ? soundFeaturesById.get(sf.opposite_feature_id)?.name ?? '' : ''
-    out.push([escPsv(sf.name), escPsv(opp), escPsv(sf.description)].join('|'))
+    const chars = Array.from(phonemeCharsByFeatureId.get(sf.id) ?? []).sort().join(',')
+    out.push([escPsv(sf.name), escPsv(opp), escPsv(chars), escPsv(sf.description)].join('|'))
   }
   out.push('')
 

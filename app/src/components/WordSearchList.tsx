@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { X } from 'lucide-react'
 import { useLexicon } from '../lib/lexicon'
+import { wordUrl } from '../lib/wordUrl'
 import type { Tables } from '../lib/database.types'
 import { Glyph } from './Glyph'
 
@@ -126,7 +127,7 @@ export function WordSearchList({
                   </button>
                 ) : (
                   <Link
-                    to={`/explore/word/${w.id}`}
+                    to={wordUrl(w)}
                     className="grid grid-cols-[140px_1fr] items-center gap-3 px-2 py-2.5 surface-hover"
                   >
                     {rowContent}

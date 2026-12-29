@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { useLexicon } from '../../lib/lexicon'
+import { wordUrl } from '../../lib/wordUrl'
 import { Glyph } from '../../components/Glyph'
 import { ExpandableMarkdown } from '../../components/ExpandableMarkdown'
 import { ExampleCard } from '../../components/ExampleCard'
@@ -110,7 +111,7 @@ export function ExploreGroupPage() {
                 {catWords.map((w) => (
                   <Link
                     key={w.id}
-                    to={`/explore/word/${w.id}`}
+                    to={wordUrl(w)}
                     className="flex flex-col items-center rounded-[6px] border border-fg p-1.5 text-center surface-hover"
                   >
                     {w.spelling ? (

@@ -12,6 +12,7 @@ import {
 } from '../../lib/spellingRules'
 import { applyPositionOrder, getInitialPosition } from '../../lib/sortOrder'
 import { parseFormulaTokens, type FormulaToken } from '../../lib/tokens'
+import { wordUrl } from '../../lib/wordUrl'
 import { Glyph } from '../../components/Glyph'
 import { MarkdownEditor } from '../../components/MarkdownEditor'
 import { TokenFormulaEditor } from '../../components/TokenFormulaEditor'
@@ -285,7 +286,7 @@ export function EditWordPage() {
     }
 
     await reload()
-    navigate(`/explore/word/${savedId}`, { replace: true })
+    navigate(wordUrl(res.data), { replace: true })
   }
 
   async function handleDelete() {
