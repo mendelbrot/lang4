@@ -52,8 +52,8 @@ CONS_COMPLEMENTS = {
     "m": "n",
     "n": "m",
     "h": "h",
-    "w": "w",
-    "y": "y",
+    "w": "y",
+    "y": "w",
     "x": "x",
 }
 

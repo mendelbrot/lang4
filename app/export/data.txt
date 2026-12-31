@@ -63,9 +63,9 @@ onset|r|02.11|l|flow
 onset|s|00.02-00.11|z|flow,high,sharp
 onset|t|00.02|d|high,sharp
 onset|v|00.10-00.11-02.11|f|flow,soft
-onset|w|00.10-02.12|w|flow,low,soft
+onset|w|00.10-02.12|y|flow,low,soft
 onset|x|00.02-00.11-00.10|x|
-onset|y|00.11-02.11|y|high,soft
+onset|y|00.11-02.11|w|high,soft
 onset|z|00.02-00.11-02.11|s|flow
 vowel|a|01.11-10.11-12.11-21.11|a|low
 vowel|e|01.11-10.11-21.11|o|high
@@ -88,9 +88,9 @@ coda|r|22.11|l|flow
 coda|s|20.22-20.11|z|flow,high,sharp
 coda|t|20.22|d|high,sharp
 coda|v|20.10-20.11-22.11|f|flow,soft
-coda|w|20.10-22.12|w|flow,low,soft
+coda|w|20.10-22.12|y|flow,low,soft
 coda|x|20.22-20.11-20.10|x|
-coda|y|20.11-22.11|y|high,soft
+coda|y|20.11-22.11|w|high,soft
 coda|z|20.22-20.11-22.11|s|flow
 
 ================================================================================
@@ -256,13 +256,13 @@ category|slug|name|sort_order|description
 case|core-arguments|core arguments|1|Fluid-S core clause roles.
 case|space-and-time|space & time|2|Spatiotemporal cases and anchors.
 case|reason-quartet|reason quartet|3|Causal, purposive, conditional, and concessive linkers.
-biology|plants|plants|4|Flora and edible plant parts.
-biology|animals|animals|5|Living fauna across habitats.
-biology|body-parts|body parts|6|Anatomy and organs.
-motion|locomotion|locomotion|7|Ways of moving through space.
-motion|forces|forces|8|Push, pull, attraction, and expansion.
-sense|colors|colors|9|Chromatic hues and shades.
-sense|perception|perception|10|Senses and sensory verbs.
+biology|plants|plants|1|Flora and edible plant parts.
+biology|animals|animals|2|Living fauna across habitats.
+biology|body-parts|body parts|3|Anatomy and organs.
+motion|locomotion|locomotion|1|Ways of moving through space.
+motion|forces|forces|2|Push, pull, attraction, and expansion.
+sense|colors|colors|1|Chromatic hues and shades.
+sense|perception|perception|2|Senses and sensory verbs.
 
 ================================================================================
 ## table: words
@@ -275,7 +275,7 @@ case|os|recipient case; dative; receiver of transfer or communication|3.1: ip|||
 case|on|beneficiary case; for the benefit of; beneficiary|3.1: es|||5
 case|ok|topic case; about; regarding; concerning; subject matter of discourse; thought; or media|3.1: as|||6
 case|in|locative case; at; in; on; during; static location in space or time|3.1: un|||7
-case|ac|ablative case; from; origin; source; since; starting point in space; time; or state|3.1: on||sharp|8
+case|ac|ablative case; from; origin; source; since; starting point in space; time; or state|3.1: on|||8
 case|an|allative case; to; toward; destination; until; into; endpoint in space; time; state; or exchange gain|3.1: ec|||9
 case|ik|extent case; over; for the span of; spatial extent or temporal duration|3.1: oc|||10
 case|ut|perlative case; along; through; via; path or route traversed|3.1: ig|||11
