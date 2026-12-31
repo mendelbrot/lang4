@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
-Generate app/supabase/seed.sql (with batched multi-row INSERTs and TRUNCATE before seed)
-from the legacy data/*.psv and data/site-content/**/*.md files, plus starter
-sound_features, relation_types, groups, x_transform words, and word_relations.
+Generate app/supabase/seed.sql (batched multi-row INSERTs with TRUNCATE before seed)
+from the human-readable PSV and Markdown files in app/data/.
 """
 
 from __future__ import annotations
@@ -14,78 +13,18 @@ import uuid
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_DIR = REPO_ROOT / "data"
-CONTENT_DIR = DATA_DIR / "site-content"
-OUT_PATH = REPO_ROOT / "app" / "supabase" / "seed.sql"
+APP_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = APP_ROOT / "data"
+WORDS_DIR = DATA_DIR / "words"
+BRIDGE_DIR = DATA_DIR / "bridge-tables"
+MD_DIR = DATA_DIR / "markdown"
+OUT_PATH = APP_ROOT / "supabase" / "seed.sql"
 
 NS = uuid.UUID("7f3c8c5e-2e3b-4c6e-9f44-2c2e0a5d8e11")
 
-VALID_SOUND_FEATURES = {"soft", "sharp", "high", "low", "flow"}
-
-SOUND_FEATURE_DEFS = [
-    ("soft", "rounded, smooth, gentle, yielding", "sharp"),
-    ("sharp", "pointy, angular, crisp, forceful", "soft"),
-    ("high", "high, small, bright, light, quick", "low"),
-    ("low", "low, big, heavy, dark, grounded", "high"),
-    ("flow", "flowing, airy, liquid, continuous motion", None),
-]
-
-POS_MAP = {0: "onset", 1: "vowel", 2: "coda"}
-
-VOWEL_COMPLEMENTS = {"i": "u", "u": "i", "e": "o", "o": "e", "a": "a"}
-CONS_COMPLEMENTS = {
-    "p": "b",
-    "b": "p",
-    "t": "d",
-    "d": "t",
-    "k": "g",
-    "g": "k",
-    "f": "v",
-    "v": "f",
-    "c": "j",
-    "j": "c",
-    "s": "z",
-    "z": "s",
-    "r": "l",
-    "l": "r",
-    "m": "n",
-    "n": "m",
-    "h": "h",
-    "w": "y",
-    "y": "w",
-    "x": "x",
-}
-
-PHONEME_FEATURES: Dict[str, List[str]] = {
-    "p": ["sharp"],
-    "b": ["soft", "low"],
-    "f": ["sharp", "flow"],
-    "v": ["soft", "flow"],
-    "t": ["sharp", "high"],
-    "d": ["low"],
-    "s": ["sharp", "flow", "high"],
-    "z": ["flow"],
-    "c": ["sharp", "high"],
-    "j": ["high"],
-    "x": [],
-    "y": ["soft", "high"],
-    "k": ["sharp"],
-    "g": ["low"],
-    "h": ["flow"],
-    "r": ["flow"],
-    "w": ["soft", "flow", "low"],
-    "n": ["soft"],
-    "m": ["soft", "low"],
-    "l": ["soft", "flow"],
-    "i": ["high"],
-    "e": ["high"],
-    "a": ["low"],
-    "o": ["low"],
-    "u": ["low"],
-}
-
-SP_MACRO_RE = re.compile(r'\{\{\s*sp\(["\']([^"\']+)["\']\)\s*\}\}')
+# Matches :word[label] or :word[label]{attrs}
+WORD_DIRECTIVE_RE = re.compile(r":word\[([^\]]*)\](?:\{([^}]*)\})?")
+KEY_ATTR_RE = re.compile(r'\bkey=(?:"([^"]+)"|\'([^\']+)\'|([^\s}]+))')
 
 
 def stable_uuid(kind: str, key: str) -> str:
@@ -123,91 +62,75 @@ def emit_batch_insert(
 
 
 def load_psv(path: Path) -> List[Dict[str, str]]:
+    if not path.exists():
+        return []
     with path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f, delimiter="|")
-        return [
-            {k.strip(): (v or "").strip() for k, v in row.items() if k is not None}
-            for row in reader
-        ]
+        rows: List[Dict[str, str]] = []
+        for row in reader:
+            cleaned = {k.strip(): (v or "").strip() for k, v in row.items() if k is not None}
+            if any(cleaned.values()):
+                rows.append(cleaned)
+        return rows
 
 
-def parse_frontmatter(text: str) -> Tuple[Dict[str, str], str]:
-    lines = text.splitlines()
-    if not lines or lines[0].strip() != "---":
-        return {}, text
-    meta: Dict[str, str] = {}
-    end_idx = None
-    for i in range(1, len(lines)):
-        if lines[i].strip() == "---":
-            end_idx = i
-            break
-        if ":" in lines[i]:
-            k, v = lines[i].split(":", 1)
-            meta[k.strip()] = v.strip()
-    if end_idx is None:
-        return {}, text
-    body = "\n".join(lines[end_idx + 1 :]).lstrip("\n")
-    return meta, body
+def load_optional_md(path: Path) -> str:
+    if not path.exists():
+        return ""
+    return path.read_text(encoding="utf-8").strip()
 
 
-def load_md_defs(dirpath: Path) -> Dict[str, str]:
-    out: Dict[str, str] = {}
-    if not dirpath.exists():
-        return out
-    for p in sorted(dirpath.glob("*.md")):
-        meta, body = parse_frontmatter(p.read_text(encoding="utf-8"))
-        item_id = meta.get("id") or p.stem.split("-", 1)[0]
-        out[item_id] = body.strip()
-    return out
+def resolve_md_directives(md_text: str, word_id_by_key: Dict[str, str]) -> str:
+    if not md_text:
+        return ""
 
-
-def slugify(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-
-
-def convert_md_macros(
-    md_text: str, word_id_map: Dict[str, str], word_label_map: Dict[str, str]
-) -> str:
     def repl(match: re.Match[str]) -> str:
-        raw_ref = match.group(1).strip()
-        base_id = raw_ref.lstrip("*")
-        target_uuid = word_id_map.get(base_id)
-        if not target_uuid:
+        label = match.group(1)
+        attrs = (match.group(2) or "").strip()
+
+        # Already resolved with id="..."
+        if re.search(r"\bid=", attrs):
             return match.group(0)
-        label = word_label_map.get(base_id, base_id)
-        return f':word[{label}]{{id="{target_uuid}"}}'
 
-    return SP_MACRO_RE.sub(repl, md_text)
+        key_match = KEY_ATTR_RE.search(attrs)
+        if key_match:
+            wkey = (key_match.group(1) or key_match.group(2) or key_match.group(3) or "").strip()
+            rest = KEY_ATTR_RE.sub("", attrs).strip()
+        else:
+            wkey = label.strip()
+            rest = attrs
+
+        wid = word_id_by_key.get(wkey) or word_id_by_key.get(wkey.lower())
+        if not wid:
+            return match.group(0)
+
+        new_attrs = f'id="{wid}"' + (f" {rest}" if rest else "")
+        return f":word[{label}]{{{new_attrs}}}"
+
+    return WORD_DIRECTIVE_RE.sub(repl, md_text)
 
 
-def build_definition_array(short: str, definition: str) -> List[str]:
-    parts: List[str] = []
-    if short:
-        parts.append(short)
-    if definition:
-        for item in definition.split(","):
-            cleaned = item.strip()
-            if cleaned and cleaned.lower() not in {p.lower() for p in parts}:
-                parts.append(cleaned)
-    return parts
-
-
-def parse_sound_tags(tag_str: str) -> List[str]:
-    if not tag_str:
-        return []
-    out: List[str] = []
-    for raw in re.split(r"[,;\s]+", tag_str):
-        t = raw.strip().lower()
-        if t == "breath":
-            t = "flow"
-        if t in VALID_SOUND_FEATURES and t not in out:
-            out.append(t)
-    return out
+def parse_formula(formula: str, word_id_by_key: Dict[str, str]) -> List[Dict[str, str]]:
+    tokens: List[Dict[str, str]] = []
+    for tok in formula.split():
+        if tok == "$D":
+            tokens.append({"type": "special", "value": "dash"})
+        elif tok == "$S":
+            tokens.append({"type": "special", "value": "space"})
+        elif tok == "$N":
+            tokens.append({"type": "special", "value": "newline"})
+        else:
+            wid = word_id_by_key.get(tok) or word_id_by_key.get(tok.lower())
+            if wid:
+                tokens.append({"type": "word", "word_id": wid})
+            else:
+                tokens.append({"type": "literal", "text": tok})
+    return tokens
 
 
 def main() -> None:
     lines: List[str] = [
-        "-- Auto-generated starter seed (batched multi-row INSERTs)",
+        "-- Auto-generated seed from app/data/ (batched multi-row INSERTs)",
         "-- Re-generate with: python3 app/scripts/generate_seed.py",
         "",
         "begin;",
@@ -232,13 +155,13 @@ def main() -> None:
         "",
     ]
 
-    # 0. Sound Features
-    sf_ids: Dict[str, str] = {
-        name: stable_uuid("sound_feature", name) for name, _, _ in SOUND_FEATURE_DEFS
-    }
+    # 1. Sound Features
+    sf_rows = load_psv(DATA_DIR / "01-sound-features.psv")
+    sf_ids: Dict[str, str] = {r["name"]: stable_uuid("sound_feature", r["name"]) for r in sf_rows}
     sf_tuples = [
-        f"({sql_str(sf_ids[name])}, {sql_str(name)}, {sql_str(desc)}, {sql_str(sf_ids[opp] if opp else None)})"
-        for name, desc, opp in SOUND_FEATURE_DEFS
+        f"({sql_str(sf_ids[r['name']])}, {sql_str(r['name'])}, {sql_str(r['description'])}, "
+        f"{sql_str(sf_ids[r['opposite']] if r['opposite'] else None)})"
+        for r in sf_rows
     ]
     emit_batch_insert(
         lines,
@@ -247,29 +170,27 @@ def main() -> None:
         sf_tuples,
     )
 
-    # 1. Phonemes & Phoneme Sound Features
-    display_rows = load_psv(DATA_DIR / "00-display.psv")
+    # 2. Phonemes & Phoneme Sound Features
+    ph_rows = load_psv(DATA_DIR / "02-phonemes.psv")
     phoneme_ids: Dict[Tuple[str, str], str] = {
-        (POS_MAP[int(r["position"])], r["character"]): stable_uuid(
-            "phoneme", f"{POS_MAP[int(r['position'])]}:{r['character']}"
-        )
-        for r in display_rows
+        (r["position"], r["character"]): stable_uuid("phoneme", f"{r['position']}:{r['character']}")
+        for r in ph_rows
     }
     phoneme_tuples: List[str] = []
     psf_tuples: List[str] = []
-    for row in display_rows:
-        pos = POS_MAP[int(row["position"])]
+    for row in ph_rows:
+        pos = row["position"]
         ch = row["character"]
         pid = phoneme_ids[(pos, ch)]
-        segs = [s.strip() for s in row["lines"].split("-") if s.strip()]
-        comp_ch = VOWEL_COMPLEMENTS[ch] if pos == "vowel" else CONS_COMPLEMENTS[ch]
-        comp_id = phoneme_ids[(pos, comp_ch)]
+        segs = [s.strip() for s in row["stroke_segments"].split("-") if s.strip()]
+        comp_id = phoneme_ids[(pos, row["complement"])]
         phoneme_tuples.append(
             f"({sql_str(pid)}, {sql_str(pos)}::public.enum_phoneme_position, {sql_str(ch)}, "
             f"{sql_text_array(segs, 'text[]')}, {sql_str(comp_id)})"
         )
-        for feat in PHONEME_FEATURES.get(ch, []):
-            psf_tuples.append(f"({sql_str(pid)}, {sql_str(sf_ids[feat])})")
+        for feat in [f.strip() for f in row["sound_features"].split(",") if f.strip()]:
+            if feat in sf_ids:
+                psf_tuples.append(f"({sql_str(pid)}, {sql_str(sf_ids[feat])})")
 
     emit_batch_insert(
         lines,
@@ -284,36 +205,39 @@ def main() -> None:
         psf_tuples,
     )
 
-    # 2. Categories & Words
-    cat_rows = load_psv(DATA_DIR / "01-categories.psv")
-    gram_rows = load_psv(DATA_DIR / "02-grammar.psv")
-    root_rows = load_psv(DATA_DIR / "03-roots.psv")
+    # Pre-scan words across app/data/words/*.psv so word IDs are available for markdown & derivations
+    word_entries: List[Tuple[str, Dict[str, str]]] = []
+    word_id_by_key: Dict[str, str] = {}
+    for wpath in sorted(WORDS_DIR.glob("*.psv")):
+        for row in load_psv(wpath):
+            spelling = row["spelling"].strip().lower()
+            wkey = (row["key"].strip() or spelling)
+            if not wkey:
+                raise ValueError(f"Word row in {wpath.name} missing both key and spelling: {row}")
+            if wkey in word_id_by_key:
+                raise ValueError(f"Duplicate word key '{wkey}' in {wpath.name}")
+            word_id_by_key[wkey] = stable_uuid("word", wkey)
+            word_entries.append((wkey, row))
 
-    cat_id_map: Dict[str, str] = {r["id"]: stable_uuid("category", r["id"]) for r in cat_rows}
-    all_word_rows = gram_rows + root_rows
-    word_id_map: Dict[str, str] = {r["id"]: stable_uuid("word", r["id"]) for r in all_word_rows}
-    word_label_map: Dict[str, str] = {
-        r["id"]: (r.get("short") or r.get("spelling") or r["id"]) for r in all_word_rows
-    }
-    word_by_legacy: Dict[str, Dict[str, str]] = {r["id"]: r for r in all_word_rows}
-
-    cat_md = load_md_defs(CONTENT_DIR / "definitions" / "categories")
-    word_md = load_md_defs(CONTENT_DIR / "definitions" / "words")
-
+    # 3. Categories
+    cat_rows = load_psv(DATA_DIR / "03-categories.psv")
+    cat_id_by_slug: Dict[str, str] = {r["slug"]: stable_uuid("category", r["slug"]) for r in cat_rows}
     cat_tuples: List[str] = []
     per_type_order: Dict[str, int] = {}
     for row in cat_rows:
-        cid = cat_id_map[row["id"]]
-        slug = slugify(row["name"])
-        cat_type = "function" if row.get("type", "").strip().lower() == "grammar" else "content"
+        slug = row["slug"]
+        cid = cat_id_by_slug[slug]
+        cat_type = row["type"]
         per_type_order[cat_type] = per_type_order.get(cat_type, 0) + 1
-        desc = row.get("notes", "").strip()
-        exp = convert_md_macros(cat_md.get(row["id"], ""), word_id_map, word_label_map)
+        exp = resolve_md_directives(
+            load_optional_md(MD_DIR / "categories" / f"{slug}.md"),
+            word_id_by_key,
+        )
         cat_tuples.append(
             f"({sql_str(cid)}, {sql_str(slug)}, {sql_str(row['name'])}, "
             f"{sql_str(cat_type)}::public.enum_category_type, "
             f"{sql_str(row['shape'])}::public.enum_syllable_shape, "
-            f"{per_type_order[cat_type]}, {sql_str(desc)}, {sql_str(exp)})"
+            f"{per_type_order[cat_type]}, {sql_str(row['description'])}, {sql_str(exp)})"
         )
     emit_batch_insert(
         lines,
@@ -322,45 +246,41 @@ def main() -> None:
         cat_tuples,
     )
 
+    # 4. Words & Word Sound Features
     word_tuples: List[str] = []
     wsf_tuples: List[str] = []
     per_cat_order: Dict[str, int] = {}
-    for row in all_word_rows:
-        wid = word_id_map[row["id"]]
-        cid = cat_id_map[row["category"]]
+    for wkey, row in word_entries:
+        wid = word_id_by_key[wkey]
+        cat_slug = row["category"]
+        if cat_slug not in cat_id_by_slug:
+            raise ValueError(f"Word '{wkey}' references unknown category '{cat_slug}'")
+        cid = cat_id_by_slug[cat_slug]
         per_cat_order[cid] = per_cat_order.get(cid, 0) + 1
-        spelling = row["spelling"] or None
-        defs = build_definition_array(row.get("short", ""), row.get("definition", ""))
-        exp = convert_md_macros(word_md.get(row["id"], ""), word_id_map, word_label_map)
-        origins = row.get("notes", "")
+
+        spelling = row["spelling"].strip().lower() or None
+        defs = [d.strip() for d in row["definitions"].split(";") if d.strip()]
+        origins = row["origins"]
+        exp = resolve_md_directives(
+            load_optional_md(MD_DIR / "words" / f"{wkey}.md"),
+            word_id_by_key,
+        )
+
+        deriv_raw = row["derivation"].strip()
+        if deriv_raw:
+            deriv_tokens = parse_formula(deriv_raw, word_id_by_key)
+            deriv_sql = f"{sql_str(json.dumps(deriv_tokens, separators=(',', ':')))}::jsonb"
+        else:
+            deriv_sql = "NULL"
+
         word_tuples.append(
             f"({sql_str(wid)}, {sql_str(cid)}, {sql_str(spelling)}, "
-            f"{sql_text_array(defs, 'text[]')}, {sql_str(exp)}, {sql_str(origins)}, NULL, "
-            f"{per_cat_order[cid]})"
+            f"{sql_text_array(defs, 'text[]')}, {sql_str(exp)}, {sql_str(origins)}, "
+            f"{deriv_sql}, {per_cat_order[cid]})"
         )
-        for feat in parse_sound_tags(row.get("tags", "")):
-            wsf_tuples.append(f"({sql_str(wid)}, {sql_str(sf_ids[feat])})")
-
-    x_samples = [
-        ("g01.01", "xes", ["agency", "volitional actor concept"]),
-        ("g01.02", "xom", ["patienthood", "undergoer concept"]),
-        ("g03.01", "gux", ["the past", "bygone time"]),
-        ("g03.03", "yex", ["the future", "time ahead"]),
-        ("g10.01", "lax", ["abundance", "high degree concept"]),
-        ("g10.03", "tix", ["scarcity", "low degree concept"]),
-        ("g10.07", "six", ["opposition", "inverse concept"]),
-    ]
-    form_cid = cat_id_map["c2.08"]
-    x_word_ids: Dict[str, str] = {}
-    for base_legacy, x_spelling, x_defs in x_samples:
-        x_wid = stable_uuid("word", f"x:{base_legacy}")
-        x_word_ids[base_legacy] = x_wid
-        per_cat_order[form_cid] = per_cat_order.get(form_cid, 0) + 1
-        word_tuples.append(
-            f"({sql_str(x_wid)}, {sql_str(form_cid)}, {sql_str(x_spelling)}, "
-            f"{sql_text_array(x_defs, 'text[]')}, '', 'x-transform of {word_by_legacy[base_legacy]['spelling']}', NULL, "
-            f"{per_cat_order[form_cid]})"
-        )
+        for feat in [f.strip() for f in row["sound_features"].split(",") if f.strip()]:
+            if feat in sf_ids:
+                wsf_tuples.append(f"({sql_str(wid)}, {sql_str(sf_ids[feat])})")
 
     emit_batch_insert(
         lines,
@@ -375,18 +295,59 @@ def main() -> None:
         wsf_tuples,
     )
 
-    # 3. Relation Types
-    rel_types = [
-        ("taxonomical", "Taxonomical", "is a type of", "has subtype", False, False, "none", "Subtype-to-supertype hierarchy"),
-        ("part_whole", "Part / Whole", "is part of", "contains", False, False, "none", "Meronym-to-holonym composition"),
-        ("x_transform", "X-Transform", "x-derives to", "x-derived from", False, True, "x_transform", "Grammar morpheme to x-derived CVN root"),
-        ("complement", "Complement", "complements", "complements", True, True, "complement", "Complementary yin/yang pair"),
-    ]
-    rt_id_map: Dict[str, str] = {slug: stable_uuid("relation_type", slug) for slug, *_ in rel_types}
+    # 5. Groups
+    group_rows = load_psv(DATA_DIR / "04-groups.psv")
+    group_id_by_slug: Dict[str, str] = {r["slug"]: stable_uuid("group", r["slug"]) for r in group_rows}
+    group_tuples: List[str] = []
+    per_cat_group_order: Dict[str, int] = {}
+    for row in group_rows:
+        slug = row["slug"]
+        gid = group_id_by_slug[slug]
+        cid = cat_id_by_slug[row["category"]]
+        per_cat_group_order[cid] = per_cat_group_order.get(cid, 0) + 1
+        exp = resolve_md_directives(
+            load_optional_md(MD_DIR / "groups" / f"{slug}.md"),
+            word_id_by_key,
+        )
+        group_tuples.append(
+            f"({sql_str(gid)}, {sql_str(cid)}, {sql_str(slug)}, {sql_str(row['name'])}, "
+            f"{sql_str(row['description'])}, {sql_str(exp)}, {per_cat_group_order[cid]})"
+        )
+    emit_batch_insert(
+        lines,
+        "public.groups",
+        "id, category_id, slug, name, description, expanded_md, sort_order",
+        group_tuples,
+    )
+
+    # 6. Word Groups (bridge)
+    wg_tuples: List[str] = []
+    for row in load_psv(BRIDGE_DIR / "word-groups.psv"):
+        wkey, gslug = row["word"], row["group"]
+        if wkey not in word_id_by_key:
+            print(f"Warning: word-groups.psv unknown word '{wkey}'", flush=True)
+            continue
+        if gslug not in group_id_by_slug:
+            print(f"Warning: word-groups.psv unknown group '{gslug}'", flush=True)
+            continue
+        wg_tuples.append(f"({sql_str(word_id_by_key[wkey])}, {sql_str(group_id_by_slug[gslug])})")
+    emit_batch_insert(
+        lines,
+        "public.word_groups",
+        "word_id, group_id",
+        wg_tuples,
+        on_conflict="on conflict do nothing",
+    )
+
+    # 7. Relation Types
+    rt_rows = load_psv(DATA_DIR / "05-relation-types.psv")
+    rt_id_by_slug: Dict[str, str] = {r["slug"]: stable_uuid("relation_type", r["slug"]) for r in rt_rows}
     rt_tuples = [
-        f"({sql_str(rt_id_map[slug])}, {sql_str(slug)}, {sql_str(name)}, {sql_str(fwd)}, {sql_str(rev)}, "
-        f"{str(sym).lower()}, {str(oto).lower()}, {sql_str(rule)}::public.enum_spelling_rule, {sql_str(desc)})"
-        for slug, name, fwd, rev, sym, oto, rule, desc in rel_types
+        f"({sql_str(rt_id_by_slug[r['slug']])}, {sql_str(r['slug'])}, {sql_str(r['name'])}, "
+        f"{sql_str(r['forward_label'])}, {sql_str(r['reverse_label'])}, "
+        f"{r['is_symmetric'].lower()}, {r['is_one_to_one'].lower()}, "
+        f"{sql_str(r['spelling_rule'])}::public.enum_spelling_rule, {sql_str(r['description'])})"
+        for r in rt_rows
     ]
     emit_batch_insert(
         lines,
@@ -395,124 +356,38 @@ def main() -> None:
         rt_tuples,
     )
 
-    # 4. Groups & Word Groups
-    starter_groups = [
-        ("c1.01", "core-arguments", "core arguments", "Fluid-S core clause roles.", ["g01.01", "g01.02", "g01.03", "g01.04", "g01.05", "g01.06"]),
-        ("c1.01", "space-and-time", "space & time", "Spatiotemporal cases and anchors.", ["g01.07", "g01.08", "g01.09", "g01.10", "g01.11", "r08.02"]),
-        ("c1.01", "reason-quartet", "reason quartet", "Causal, purposive, conditional, and concessive linkers.", ["g01.17", "g01.18", "g01.19", "g01.20"]),
-        ("c2.02", "plants", "plants", "Flora and edible plant parts.", ["r02.02", "r02.03", "r02.04", "r02.05", "r02.06", "r02.07", "r01.11"]),
-        ("c2.02", "animals", "animals", "Living fauna across habitats.", ["r02.09", "r02.10", "r02.11", "r02.12", "r02.13"]),
-        ("c2.02", "body-parts", "body parts", "Anatomy and organs.", ["r02.14", "r02.15", "r02.16", "r02.17", "r02.18", "r02.19", "r02.20"]),
-        ("c2.03", "locomotion", "locomotion", "Ways of moving through space.", ["r03.01", "r03.14", "r03.15", "r03.16", "r03.17", "r03.18"]),
-        ("c2.03", "forces", "forces", "Push, pull, attraction, and expansion.", ["r03.22", "r03.23", "r03.24", "r03.25", "r03.26", "r03.27"]),
-        ("c2.05", "colors", "colors", "Chromatic hues and shades.", ["r05.04", "r05.05", "r05.06", "r05.07", "r05.08", "r05.09", "r05.10", "r05.11", "r05.12", "r05.13", "r05.14"]),
-        ("c2.05", "perception", "perception", "Senses and sensory verbs.", ["r05.01", "r05.02", "r05.03", "r05.15", "r05.23"]),
-    ]
-    group_tuples: List[str] = []
-    wg_tuples: List[str] = []
-    per_cat_group_order: Dict[str, int] = {}
-    for cat_legacy, slug, name, desc, member_ids in starter_groups:
-        gid = stable_uuid("group", slug)
-        cid = cat_id_map[cat_legacy]
-        per_cat_group_order[cid] = per_cat_group_order.get(cid, 0) + 1
-        group_tuples.append(
-            f"({sql_str(gid)}, {sql_str(cid)}, {sql_str(slug)}, {sql_str(name)}, "
-            f"{sql_str(desc)}, '', {per_cat_group_order[cid]})"
-        )
-        for m_legacy in member_ids:
-            if m_legacy in word_id_map:
-                wg_tuples.append(f"({sql_str(word_id_map[m_legacy])}, {sql_str(gid)})")
-
-    emit_batch_insert(
-        lines,
-        "public.groups",
-        "id, category_id, slug, name, description, expanded_md, sort_order",
-        group_tuples,
-    )
-    emit_batch_insert(lines, "public.word_groups", "word_id, group_id", wg_tuples)
-
-    # 5. Word Relations
-    starter_relations = [
-        ("r02.03", "r02.02", "taxonomical"),
-        ("r02.04", "r02.02", "taxonomical"),
-        ("r02.05", "r02.02", "taxonomical"),
-        ("r02.06", "r02.02", "taxonomical"),
-        ("r05.05", "r05.04", "taxonomical"),
-        ("r05.06", "r05.04", "taxonomical"),
-        ("r05.09", "r05.04", "taxonomical"),
-        ("r05.10", "r05.04", "taxonomical"),
-        ("r05.11", "r05.04", "taxonomical"),
-        ("r03.14", "r03.01", "taxonomical"),
-        ("r03.15", "r03.01", "taxonomical"),
-        ("r03.16", "r03.01", "taxonomical"),
-        ("r03.17", "r03.01", "taxonomical"),
-        ("r02.14", "r02.01", "part_whole"),
-        ("r02.15", "r02.01", "part_whole"),
-        ("r02.16", "r02.01", "part_whole"),
-        ("r02.17", "r02.01", "part_whole"),
-        ("r02.18", "r02.01", "part_whole"),
-        ("r02.20", "r02.01", "part_whole"),
-        ("r02.07", "r02.02", "part_whole"),
-        ("g01.08", "g01.09", "complement"),
-        ("g01.14", "g01.15", "complement"),
-        ("g11.02", "g11.03", "complement"),
-        ("r08.04", "r08.05", "complement"),
-        ("r08.07", "r08.08", "complement"),
-        ("r03.24", "r03.25", "complement"),
-    ]
+    # 8. Word Relations (bridge)
     rel_tuples: List[str] = []
-    for src_legacy, tgt_legacy, rt_slug in starter_relations:
-        if src_legacy in word_id_map and tgt_legacy in word_id_map:
-            rid = stable_uuid("word_relation", f"{src_legacy}:{tgt_legacy}:{rt_slug}")
-            rel_tuples.append(
-                f"({sql_str(rid)}, {sql_str(word_id_map[src_legacy])}, {sql_str(word_id_map[tgt_legacy])}, {sql_str(rt_id_map[rt_slug])})"
-            )
-    for base_legacy, x_wid in x_word_ids.items():
-        rid = stable_uuid("word_relation", f"{base_legacy}:x:{base_legacy}:x_transform")
+    for row in load_psv(BRIDGE_DIR / "word-relations.psv"):
+        src, rt_slug, tgt = row["source"], row["relation_type"], row["target"]
+        if src not in word_id_by_key or tgt not in word_id_by_key or rt_slug not in rt_id_by_slug:
+            print(f"Warning: word-relations.psv unresolved row {row}", flush=True)
+            continue
+        rid = stable_uuid("word_relation", f"{src}:{tgt}:{rt_slug}")
         rel_tuples.append(
-            f"({sql_str(rid)}, {sql_str(word_id_map[base_legacy])}, {sql_str(x_wid)}, {sql_str(rt_id_map['x_transform'])})"
+            f"({sql_str(rid)}, {sql_str(word_id_by_key[src])}, "
+            f"{sql_str(word_id_by_key[tgt])}, {sql_str(rt_id_by_slug[rt_slug])})"
         )
     emit_batch_insert(
         lines,
         "public.word_relations",
         "id, source_word_id, target_word_id, relation_type_id",
         rel_tuples,
+        on_conflict="on conflict do nothing",
     )
 
-    # 6. Examples, Example Groups, Word Examples
-    ex_rows = load_psv(DATA_DIR / "04-examples.psv")
-    conn_rows = load_psv(DATA_DIR / "05-word-example-connections.psv")
-    ex_id_map: Dict[str, str] = {r["id"]: stable_uuid("example", r["id"]) for r in ex_rows}
-
+    # 9. Examples
+    ex_rows = load_psv(DATA_DIR / "06-examples.psv")
+    ex_id_by_key: Dict[str, str] = {r["key"]: stable_uuid("example", r["key"]) for r in ex_rows}
     ex_tuples: List[str] = []
     for idx, row in enumerate(ex_rows, start=1):
-        eid = ex_id_map[row["id"]]
-        formula = row.get("formula", "").strip()
-        tokens: List[Dict[str, str]] = []
-        if formula:
-            for chunk in formula.split():
-                if chunk == "$N":
-                    tokens.append({"type": "special", "value": "newline"})
-                    continue
-                for part in chunk.split("-"):
-                    if not part:
-                        continue
-                    if part in ("$D", "PRD"):
-                        tokens.append({"type": "special", "value": "dash"})
-                    elif part == "$S":
-                        tokens.append({"type": "special", "value": "space"})
-                    elif part == "$N":
-                        tokens.append({"type": "special", "value": "newline"})
-                    else:
-                        base_id = part.lstrip("*")
-                        if base_id in word_id_map:
-                            tokens.append({"type": "word", "word_id": word_id_map[base_id]})
-                        else:
-                            tokens.append({"type": "literal", "text": part})
+        ekey = row["key"]
+        eid = ex_id_by_key[ekey]
+        tokens = parse_formula(row["formula"], word_id_by_key) if row["formula"] else []
         tokens_json = json.dumps(tokens, separators=(",", ":"))
         ex_tuples.append(
-            f"({sql_str(eid)}, {sql_str(tokens_json)}::jsonb, {sql_str(row.get('english', ''))}, "
-            f"{sql_str(row.get('tokipona', ''))}, {sql_str(row.get('ithkuil', ''))}, {idx})"
+            f"({sql_str(eid)}, {sql_str(tokens_json)}::jsonb, {sql_str(row['english'])}, "
+            f"{sql_str(row['tokipona'])}, {sql_str(row['ithkuil'])}, {idx})"
         )
     emit_batch_insert(
         lines,
@@ -521,17 +396,14 @@ def main() -> None:
         ex_tuples,
     )
 
-    starter_ex_groups = [
-        ("core-arguments", ["e0001", "e0002", "e0003", "e0004", "e0005"]),
-        ("space-and-time", ["e0015", "e0016", "e0020", "e0028"]),
-        ("reason-quartet", ["e0037", "e0040", "e0042", "e0044"]),
-    ]
-    eg_tuples = [
-        f"({sql_str(ex_id_map[ex_legacy])}, {sql_str(stable_uuid('group', g_slug))})"
-        for g_slug, ex_legacy_list in starter_ex_groups
-        for ex_legacy in ex_legacy_list
-        if ex_legacy in ex_id_map
-    ]
+    # 10. Example Groups (bridge)
+    eg_tuples: List[str] = []
+    for row in load_psv(BRIDGE_DIR / "example-groups.psv"):
+        ekey, gslug = row["example"], row["group"]
+        if ekey not in ex_id_by_key or gslug not in group_id_by_slug:
+            print(f"Warning: example-groups.psv unresolved row {row}", flush=True)
+            continue
+        eg_tuples.append(f"({sql_str(ex_id_by_key[ekey])}, {sql_str(group_id_by_slug[gslug])})")
     emit_batch_insert(
         lines,
         "public.example_groups",
@@ -540,16 +412,17 @@ def main() -> None:
         on_conflict="on conflict do nothing",
     )
 
+    # 11. Word Examples (bridge — explicit, no auto-linking)
     we_tuples: List[str] = []
-    for idx, row in enumerate(conn_rows, start=1):
-        w_legacy = row.get("word", "")
-        e_legacy = row.get("example", "")
-        hl = row.get("highlight", "")
-        if w_legacy in word_id_map and e_legacy in ex_id_map:
-            weid = stable_uuid("word_example", f"{w_legacy}:{e_legacy}:{hl}:{idx}")
-            we_tuples.append(
-                f"({sql_str(weid)}, {sql_str(word_id_map[w_legacy])}, {sql_str(ex_id_map[e_legacy])}, {sql_str(hl)})"
-            )
+    for idx, row in enumerate(load_psv(BRIDGE_DIR / "word-examples.psv"), start=1):
+        ekey, wkey, hl = row["example"], row["word"], row["highlight"]
+        if ekey not in ex_id_by_key or wkey not in word_id_by_key:
+            print(f"Warning: word-examples.psv unresolved row {row}", flush=True)
+            continue
+        weid = stable_uuid("word_example", f"{wkey}:{ekey}:{hl}:{idx}")
+        we_tuples.append(
+            f"({sql_str(weid)}, {sql_str(word_id_by_key[wkey])}, {sql_str(ex_id_by_key[ekey])}, {sql_str(hl)})"
+        )
     emit_batch_insert(
         lines,
         "public.word_examples",
@@ -558,21 +431,18 @@ def main() -> None:
         on_conflict="on conflict do nothing",
     )
 
-    # 7. Pages
-    page_order = ["about.md", "structural-overview.md", "sounds-and-writing.md"]
-    pages_dir = CONTENT_DIR / "pages"
+    # 12. Pages
+    page_rows = load_psv(DATA_DIR / "07-pages.psv")
     page_tuples: List[str] = []
-    for idx, fname in enumerate(page_order, start=1):
-        p = pages_dir / fname
-        if not p.exists():
-            continue
-        meta, body = parse_frontmatter(p.read_text(encoding="utf-8"))
-        slug = meta.get("slug") or p.stem
-        title = meta.get("title") or slug.replace("-", " ")
+    for idx, row in enumerate(page_rows, start=1):
+        slug = row["slug"]
         pid = stable_uuid("page", slug)
-        body_converted = convert_md_macros(body.strip(), word_id_map, word_label_map)
+        body = resolve_md_directives(
+            load_optional_md(MD_DIR / "pages" / f"{slug}.md"),
+            word_id_by_key,
+        )
         page_tuples.append(
-            f"({sql_str(pid)}, {sql_str(slug)}, {sql_str(title)}, {sql_str(body_converted)}, {idx})"
+            f"({sql_str(pid)}, {sql_str(slug)}, {sql_str(row['title'])}, {sql_str(body)}, {idx})"
         )
     emit_batch_insert(
         lines,
@@ -586,9 +456,13 @@ def main() -> None:
 
     OUT_PATH.write_text("\n".join(lines), encoding="utf-8")
     print(
-        f"Wrote batched {OUT_PATH} ({len(phoneme_tuples)} phonemes, {len(cat_tuples)} categories, "
-        f"{len(word_tuples)} words, {len(group_tuples)} groups, {len(rel_tuples)} relations, "
-        f"{len(ex_tuples)} examples, {len(we_tuples)} word_examples)."
+        f"Wrote {OUT_PATH} from app/data/ "
+        f"({len(sf_tuples)} sound_features, {len(phoneme_tuples)} phonemes, "
+        f"{len(cat_tuples)} categories, {len(word_tuples)} words, "
+        f"{len(group_tuples)} groups, {len(wg_tuples)} word_groups, "
+        f"{len(rel_tuples)} relations, {len(ex_tuples)} examples, "
+        f"{len(eg_tuples)} example_groups, {len(we_tuples)} word_examples, "
+        f"{len(page_tuples)} pages)."
     )
 
 

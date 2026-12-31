@@ -1,0 +1,1 @@
+lexical roots for the non-living physical world, raw materials, substances, chemical elements, states of matter, geological terrain, celestial bodies, and weather phenomena (for example: stone, water, fire, air, metal, clay, rain, wind, star). targeted by the matter domain postfix `:word[natural-world domain]{key="zu"}` (`g12.01`).

@@ -1,0 +1,1 @@
+lexical roots for sensory perception, physical qualities, colors, luminance, sound, taste, smell, tactile textures, thermal states, and aesthetic or functional evaluations (for example: see, hear, sound, color, cold, sweet, clean, strong, good, bad). targeted by the sense domain postfix `:word[sense domain]{key="ku"}` (`g12.05`).
