@@ -12,11 +12,11 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |natural-world|yok|grain; cereal; bread; pasta; rice; staple food|toki pona: pan||soft
 |natural-world|ler|medicine; cure; remedy; medical treatment; balm|toki pona: misikeke||soft,flow
 |natural-world|til|star|||high
-|natural-world|rep|moon|||high,soft
+|natural-world|wav|moon|||high,soft
 |natural-world|rek|lightning spark|||high,sharp
 sand|natural-world||sand|||
 mountain|natural-world||mountain|||
-nature|natural-world||nature; physical world; natural realm|||
+|natural-world|zux|nature; physical world; natural realm|||
 |biology|zil|body; physical form; torso; organism; physical state|toki pona: sijelo||soft
 |biology|nev|plant; vegetation; herb; grass; leaf; foliage|toki pona: kasi||soft,flow
 |biology|not|tree|||soft
@@ -32,7 +32,7 @@ nature|natural-world||nature; physical world; natural realm|||
 |biology|jar|bug; insect; ant; spider; small arthropod|toki pona: pipi||high,sharp
 |biology|sor|head; skull; upper extremity; leading part|toki pona: lawa||low
 |biology|gum|mouth; lips; oral cavity; jaw; beak|toki pona: uta||low
-|biology|yal|hand; arm; tactile organ; forelimb; branch-limb|toki pona: luka||soft
+|biology|pan|hand; arm; tactile organ; forelimb; branch-limb|toki pona: luka||soft
 |biology|bam|foot; leg; organ of locomotion; lower limb|toki pona: noka||low
 |biology|yuv|internal organ; stomach; belly; viscera; womb|toki pona: insa||soft
 |biology|von|heartbeating; heart; pulse organ; core vitality|toki pona: pilin||soft
@@ -55,8 +55,8 @@ nature|natural-world||nature; physical world; natural realm|||
 |biology|ver|heartbeating|||flow
 |biology|for|breathing|||soft,flow
 |biology|bon|digesting metabolize|||soft
-life|biology||life; living organism; biology|||
-|motion|ral|move; motion; travel; go; shift; kinetic displacement|toki pona: tawa||flow
+|biology|nox|life; living organism; biology|||
+|motion|rex|move; motion; travel; go; shift; kinetic displacement|toki pona: tawa||flow
 |motion|lur|arrive; come; become; emerge; happen; summon|toki pona: kama||flow
 |motion|mol|stay; wait; endure; remain; keep; protect; conserve|toki pona: awen||soft
 |motion|yic|do; act; work; make; build; construct; labor|toki pona: pali||sharp
@@ -67,14 +67,14 @@ life|biology||life; living organism; biology|||
 |motion|rab|split; cut; slice; divide; sever; chop; piece|toki pona: kipisi||sharp,high
 |motion|mac|break; damage; shatter; botch; harm; disrupt|toki pona: pakala||sharp
 |motion|hiv|fight; battle; struggle; compete; collide; challenge|toki pona: utala||sharp
-|motion|zem|open; begin; start; turn on; initiate; unlock|toki pona: open||sharp,flow
-|motion|son|finish; end; close; complete; stop; extinguish|toki pona: pini||low
+|motion|yex|open; begin; start; turn on; initiate; unlock|toki pona: open||sharp,flow
+|motion|wox|finish; end; close; complete; stop; extinguish|toki pona: pini||low
 |motion|bub|crawl|||low
 |motion|vuf|walk|||
 |motion|zas|run|||
 |motion|ris|fly swim|||high
-|motion|mid|float|||soft
-|motion|kub|fall|||
+|motion|gip|rise, float|||soft
+|motion|kub|sink, fall|||
 |motion|lod|flow circulate|||
 |motion|ret|blockage stuck|||
 |motion|viz|attract|||
@@ -83,7 +83,7 @@ life|biology||life; living organism; biology|||
 |motion|vet|pull stretch|||
 |motion|jec|expand diffuse|||
 |motion|coj|contract concentrate|||
-|artifact|tun|tool; implement; machine; device; apparatus|toki pona: ilo||sharp
+|artifact|xur|tool; implement; machine; device; apparatus|toki pona: ilo||sharp
 |artifact|lad|container; vessel; bag; box; bowl; cup; drawer|toki pona: poki||low
 |artifact|wom|indoor space; room; house; building; shelter; chamber|toki pona: tomo||low
 |artifact|lom|flat surface; horizontal surface; table; bed; floor; platform; stage|toki pona: supa||
@@ -108,13 +108,13 @@ metal|artifact||metal|||
 basin-tub|artifact||basin tub|||
 vehicle-ship|artifact||vehicle ship|||
 ornament-gem|artifact||ornament gem|||
-artifact-concept|artifact||artifact; creation; human-made object|||
+|artifact|rox|artifact; creation; human-made object|||
 |sense|ran|see; look; watch; observe; examine; visual perception|toki pona: lukin||high
 |sense|wev|hear; listen; auditory perception; attend to sound|toki pona: kute||high,flow
 |sense|lel|sound; noise; voice; resonance; acoustic vibration|toki pona: kalama||flow
 |sense|mul|color; hue; pigment; dye; chromatic quality|toki pona: kule||flow
-|sense|wil|white; pale; light-colored; bleached|toki pona: walo||soft,flow
-|sense|tom|black; dark; unlit; shadow-colored|toki pona: pimeja||low
+|sense|fur|white; pale; light-colored; bleached|toki pona: walo||soft,flow
+|sense|vil|black; dark; unlit; shadow-colored|toki pona: pimeja||low
 grey|sense||grey|||
 brown|sense||brown|||
 |sense|nif|red; crimson; warm-hued; scarlet|toki pona: loje||sharp,high
@@ -132,10 +132,10 @@ salty|sense||salty|||
 |sense|yef|strange; unusual; eccentric; altered; intoxicated|toki pona: nasa||flow
 |sense|lor|strong; powerful; intense; energetic; forceful|toki pona: wawa||low
 |sense|ged|feel-touch|||soft
-|sense|ket|warm|||
-|sense|tet|cold; cool; frigid; chilled; raw/uncooked|toki pona: lete||sharp,high
+|sense|mug|warm|||
+|sense|nik|cold; cool; frigid; chilled; raw/uncooked|toki pona: lete||sharp,high
 harmony|sense||harmony|||
-perception-concept|sense||sense; perception; sensory experience|||
+|sense|kux|sense; perception; sensory experience|||
 |mind|fum|feel; emotion; experience; intuition; internal state|toki pona: pilin||soft
 |mind|pom|know; understand; skill; wisdom; cognition; memory|toki pona: sona||
 |mind|wor|control; lead; guide; plan; regulate; govern; decide|toki pona: lawa||low
@@ -143,53 +143,53 @@ perception-concept|sense||sense; perception; sensory experience|||
 |mind|zar|fear; terror; horror; dread; monster; alarm|toki pona: monsuta||sharp,low
 |mind|mim|play; game; art; recreation; amusement; humor|toki pona: musi||soft,high
 |mind|miv|sacred; awe-inspiring; transcendent; spiritual; lofty|toki pona: sewi||flow,high
-|mind|yag|bad; harmful; negative; defective; problematic|toki pona: ike||sharp
-|mind|zom|good; positive; harmonious; beneficial; simple; valid|toki pona: pona||soft
+|mind|keg|bad; harmful; negative; defective; problematic|toki pona: ike||sharp
+|mind|gok|good; positive; harmonious; beneficial; simple; valid|toki pona: pona||soft
 |mind|wag|awesome; epic; marvelous; extraordinary; sublime|toki pona: epiku||high
 |mind|zag|think; ponder; reflect|||
 memory-remember|mind||memory remember|||
-mind-concept|mind||mind; consciousness; mental realm|||
-perspective|mind||perspective; viewpoint; lens|||
-habit|mind||habit; routine; custom|||
-fiction|mind||fiction; imagination; story|||
-acceptance|mind||acceptance; welcoming; embracing|||
-denial|mind||denial; rejection; refusal|||
+|mind|mex|mind; consciousness; mental realm|||
+|mind|xov|perspective; viewpoint; lens|||
+|mind|jex|habit; routine; custom|||
+|mind|rax|fiction; imagination; story|||
+|mind|dud|acceptance; welcoming; embracing|||
+|mind|tit|denial; rejection; refusal|||
 |society|wol|person; human; somebody; conscious agent|toki pona: jan||soft
 |society|non|parent; ancestor; creator; caretaker; sustainer; origin|toki pona: mama||
 |society|mat|group; community; society; team; company; tribe|toki pona: kulupu||low
 |society|zir|communicate; speak; say; language; discourse|toki pona: toki||flow
-|society|bim|name; word; term; title; lexical identifier|toki pona: nimi||
-|society|wot|image; picture; symbol; mark; writing; representation|toki pona: sitelen||high
-|society|fir|way; path; method; custom; doctrine; tradition; system|toki pona: nasin||flow
+|society|yax|name; word; term; title; lexical identifier|toki pona: nimi||
+|society|hex|image; picture; symbol; mark; writing; representation|toki pona: sitelen||high
+|society|xut|way; path; method; custom; doctrine; tradition; system|toki pona: nasin||flow
 |society|ror|market; trade; exchange; shop; business transaction|toki pona: esun||flow
-society-concept|society||society; culture; social realm|||
-agreement|society||agreement; assent; yes|||
-disagreement|society||disagreement; dissent; no|||
-command|society||command; order; directive; rule|||
-prohibition|society||prohibition; ban; taboo|||
-property|society||property; ownership; possession|||
-topic|society||topic; subject; theme|||
-role|society||role; status; capacity|||
-metaphor|society||metaphor; analogy; figure of speech|||
-question|society||question; inquiry|||
+|society|gax|society; culture; social realm|||
+|society|bix|agreement; assent; yes|||
+|society|pux|disagreement; dissent; no|||
+|society|zix|command; order; directive; rule|||
+|society|sux|prohibition; ban; taboo|||
+|society|hix|property; ownership; possession|||
+|society|xok|topic; subject; theme|||
+|society|xoc|role; status; capacity|||
+|society|kox|metaphor; analogy; figure of speech|||
+|society|zox|question; inquiry|||
 |form-relation-abstract|tul|size; magnitude; scale; dimension; extent; bulk|toki pona: suli/lili||low
 |form-relation-abstract|wak|time; duration; moment; period; occasion; tempo|toki pona: tenpo||flow
 |form-relation-abstract|rol|center; inside; interior; core; midst|toki pona: insa||
-|form-relation-abstract|ren|front; face; anterior; wall; foremost surface|toki pona: sinpin||high
+|form-relation-abstract|yet|front; face; anterior; wall; foremost surface|toki pona: sinpin||high
 |form-relation-abstract|wod|back; rear; behind; posterior|toki pona: monsi||low
 |form-relation-abstract|vum|side; hip; edge; vicinity; adjacency; flank|toki pona: poka||soft
 |form-relation-abstract|wit|top; area above; summit; elevation; upper part|toki pona: sewi||high
-|form-relation-abstract|nag|bottom; area below; base; foundation; downward|toki pona: anpa||low
+|form-relation-abstract|yud|bottom; area below; base; foundation; downward|toki pona: anpa||low
 |form-relation-abstract|hum|round; circle; sphere; ball; wheel; cycle; loop|toki pona: sike||flow
-|form-relation-abstract|mem|same; similar; equal; parallel; peer; counterpart|toki pona: sama||
-|form-relation-abstract|hil|different; other; altered; distinct; change; variation|toki pona: ante||sharp
+|form-relation-abstract|cex|same; similar; equal; parallel; peer; counterpart|toki pona: sama||
+|form-relation-abstract|jox|different; other; altered; distinct; change; variation|toki pona: ante||sharp
 |form-relation-abstract|tar|number; count; quantity; math; rank|toki pona: nanpa||
 |form-relation-abstract|lag|knot|||
 |form-relation-abstract|wis|spiral|||
 |form-relation-abstract|zic|twist|||
 |form-relation-abstract|ber|bend|||
 |form-relation-abstract|sen|order organized|||
-|form-relation-abstract|cod|chaos|||
+|form-relation-abstract|zom|chaos|||
 |form-relation-abstract|ced|sequence|||
 |form-relation-abstract|bem|level layer|||
 |form-relation-abstract|sep|boundary|||
@@ -197,27 +197,26 @@ question|society||question; inquiry|||
 point-dot|form-relation-abstract||point dot|||
 |form-relation-abstract|xen|agency; volitional actor concept|||
 |form-relation-abstract|xom|patienthood; undergoer concept|||
-|form-relation-abstract|lax|abundance; high degree concept|||
-|form-relation-abstract|tix|scarcity; low degree concept|||
 |form-relation-abstract|six|opposition; inverse concept|||
-excess|form-relation-abstract||too much; excess|||
-insufficient|form-relation-abstract||not enough; insufficient|||
-abundant|form-relation-abstract||abundant; plenty|||
-scarce|form-relation-abstract||rare; scarce|||
-cause|form-relation-abstract||cause; reason; origin of effect|||
-effect|form-relation-abstract||effect; result; consequence|||
-goal|form-relation-abstract||goal; purpose; aim; motive|||
-abstraction|form-relation-abstract||form; abstraction; abstract structure|||
-origin|form-relation-abstract||origin; source; starting point|||
-destination|form-relation-abstract||destination; endpoint; target|||
-presence|form-relation-abstract||companion; presence; togetherness|||
-absence|form-relation-abstract||absence; lack; void|||
-part|form-relation-abstract||part; piece; portion|||
-whole|form-relation-abstract||whole; collective; totality|||
-place|form-relation-abstract||place; location; site|||
-span|form-relation-abstract||span; extent; distance; duration|||
-condition|form-relation-abstract||condition; requirement; premise|||
-obstacle|form-relation-abstract||obstacle; barrier; hindrance|||
-logical-true|form-relation-abstract||true; logical truth; valid|||
-logical-false|form-relation-abstract||false; logical falsehood; invalid|||
+|form-relation-abstract|tin|too much; excess|||
+|form-relation-abstract|dum|not enough; insufficient|||
+|form-relation-abstract|ves|abundant; abundance; plenty|||
+|form-relation-abstract|foz|rare; scarce; scarcity|||
+|form-relation-abstract|xot|cause; reason; origin of effect|||
+|form-relation-abstract|xed|effect; result; consequence|||
+|form-relation-abstract|xob|goal; purpose; aim; motive|||
+|form-relation-abstract|pex|form; abstraction; abstract structure|||
+|form-relation-abstract|xol|origin; source; starting point|||
+|form-relation-abstract|xer|destination; endpoint; target|||
+|form-relation-abstract|xis|companion; presence; togetherness|||
+|form-relation-abstract|xuz|absence; lack; void|||
+|form-relation-abstract|nix|part; piece; portion|||
+|form-relation-abstract|mux|whole; collective; totality|||
+|form-relation-abstract|xin|place; location; site|||
+|form-relation-abstract|xik|span; extent; distance; duration|||
+|form-relation-abstract|xav|condition; requirement; premise|||
+|form-relation-abstract|xib|obstacle; barrier; hindrance|||
+|form-relation-abstract|xup|help; assistance; aid; support|||
+|form-relation-abstract|kov|true; logical truth; valid|||
+|form-relation-abstract|gef|false; logical falsehood; invalid|||
 indeterminate|form-relation-abstract||indeterminate; third truth value; undecided; neither true nor false|||
