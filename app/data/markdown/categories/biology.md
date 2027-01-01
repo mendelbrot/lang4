@@ -1,0 +1,1 @@
+lexical roots for living organisms, flora, fauna, fungi, anatomy, organic tissues, life stages, health, and involuntary or homeostatic bodily functions (for example: plant, animal, seed, skin, bone, heart, eat, sleep, grow, death). targeted by the biology domain postfix `:word[biology domain]{key="no"}` (`g12.02`).

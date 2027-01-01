@@ -1,0 +1,1 @@
+lexical roots for cognition, emotion, mood, volition, memory, attention, imagination, beliefs, and internal psychological states (for example: feel, know, control, love, fear, play, sacred, think, decide, dream). targeted by the mind domain postfix `:word[mind domain]{key="me"}` (`g12.06`).

@@ -1,0 +1,28 @@
+slug|name|type|shape|description
+case|case|function|VN|case, semantic roles (word-final VC on nouns)
+valency|valency|function|VN|verb transitivity, voice (word-final VC on verbs)
+frame|frame|function|VN|clause-level utterance, mood, interactional, and speaker-attitude frames (word-final VC)
+syntax|syntax|function|CV|structural and compositional glue (compounds, comparison, framing, names)
+possessive|possessive|function|CV|possessive infixes (2-place: X-op-Y)
+reference|reference|function|CV|pronouns, demonstratives, and discourse pointer
+numeral|numeral|function|CV|base-6 numerals and base operator
+quantifier|quantifier|function|CV|grammatical quantifiers and scalar focus
+degree|degree|function|CV|scalar grading postfixes (1-place: X-op)
+polarity|polarity|function|CV|inverse, logical negation, and alterity postfixes
+aspect|aspect|function|CV|internal event structure, boundedness, and temporal contour (verb/clause suffix)
+modality|modality|function|CVN|desire, ability, obligation, necessity (verb/clause suffix)
+evidential|evidential|function|CVN|information source (verb/clause suffix)
+mood|mood|function|CV|sentence-initial clause illocutionary force: commands and questions (closed by illocution frame VC)
+interactional|interactional|function|CV|standalone conversational utterances and greetings (closed by illocution frame VC)
+logical-connective|logical-connective|function|CVN|2-place logical truth gates (conjunction, disjunction, implication, etc.)
+derivation|derivation|function|CV|phase, configuration, and participant postfixes (1-place: X-op)
+framing|framing|function|CV|representative, fictional, and metaphorical framing postfixes
+domain|domain|function|CV|the 8 ontological domain-shifting postfixes (1-place: X-op)
+natural-world|natural-world|content|CVN|physical world, materials, elements, weather
+biology|biology|content|CVN|living organisms, anatomy, bodily functions
+motion|motion|content|CVN|motion, mechanics, physical forces, actions
+artifact|artifact|content|CVN|artifacts, tools, technology, built spaces
+sense|sense|content|CVN|perception, sensory qualities, textures, evaluation
+mind|mind|content|CVN|cognition, emotion, volition, internal states
+society|society|content|CVN|society, kinship, culture, communication, art
+form-relation-abstract|form-relation-abstract|content|CVN|space, geometry, time, quantity, abstract relations

@@ -106,12 +106,18 @@ a {
   transition: color 120ms ease;
 }
 
-.icon-btn:hover {
+.icon-btn:not(:disabled):hover {
   color: var(--fg-hover);
 }
 
-.icon-btn:active {
+.icon-btn:not(:disabled):active {
   color: var(--fg-muted);
+}
+
+.icon-btn:disabled {
+  color: var(--fg-muted);
+  border-color: var(--fg-muted);
+  cursor: default;
 }
 
 code {
@@ -238,9 +244,9 @@ details[open] > .toc-summary .toc-name::before {
 }
 
 .fab-explore-nav {
-  top: 50%;
-  transform: translateY(-50%);
-  right: max(32px, calc((100% - var(--page-max-width)) / 2 + 32px));
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .fab-add {
@@ -249,9 +255,9 @@ details[open] > .toc-summary .toc-name::before {
 }
 
 .fab-edit {
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 50%;
+  transform: translateY(-50%);
+  right: max(32px, calc((100% - var(--page-max-width)) / 2 + 32px));
 }
 
 /* Proportional 5x9 nav menu grid: square cells capped at 96px, centered in viewport */

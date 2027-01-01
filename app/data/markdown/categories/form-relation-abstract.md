@@ -1,0 +1,1 @@
+lexical roots for space, geometry, dimensions, relative position, boundaries, time, cycles, quantity, order, systems, patterns, and abstract relations (for example: size, time, center, front, back, edge, top, bottom, round, block, same, different, number). targeted by the form domain postfix `:word[form domain]{key="pe"}` (`g12.08`).

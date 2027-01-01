@@ -203,13 +203,13 @@ export function GlobalNavFab() {
               <SquareChevronUp className={iconClass} />
             </button>
 
-            {/* (4,4) close x */}
+            {/* (2,8) close x */}
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="close navigation"
               title="close"
-              className={`col-start-5 row-start-5 ${squareBtn}`}
+              className={`col-start-3 row-start-9 ${squareBtn}`}
             >
               <X className={iconClass} />
             </button>
@@ -226,14 +226,14 @@ export function GlobalNavFab() {
               <SquareChevronLeft className={iconClass} />
             </button>
 
-            {/* (2,5) next */}
+            {/* (3,5) next */}
             <button
               type="button"
               disabled={!nextTo}
               onClick={() => nextTo && go(nextTo)}
               aria-label="next"
               title="next"
-              className={`col-start-3 row-start-6 ${squareBtn}`}
+              className={`col-start-4 row-start-6 ${squareBtn}`}
             >
               <SquareChevronRight className={iconClass} />
             </button>

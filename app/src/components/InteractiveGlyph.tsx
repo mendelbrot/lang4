@@ -9,6 +9,7 @@ interface InteractiveGlyphProps {
   word?: Tables<'words'>
   fallbackSpelling?: string | null
   glyphClassName?: string
+  buttonClassName?: string
   open: boolean
   onToggle: () => void
   onClose: () => void
@@ -19,6 +20,7 @@ export function InteractiveGlyph({
   word,
   fallbackSpelling,
   glyphClassName = 'w-8 h-8',
+  buttonClassName = 'p-0.5',
   open,
   onToggle,
   onClose,
@@ -138,7 +140,7 @@ export function InteractiveGlyph({
         ref={buttonRef}
         type="button"
         onClick={onToggle}
-        className={`inline-flex items-center justify-center rounded-[6px] p-0.5 cursor-pointer surface-hover ${
+        className={`inline-flex items-center justify-center rounded-[6px] cursor-pointer surface-hover ${buttonClassName} ${
           open ? 'surface-active' : ''
         }`}
         aria-expanded={open}

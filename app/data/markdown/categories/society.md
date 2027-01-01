@@ -1,0 +1,1 @@
+lexical roots for people, social roles, kinship, community, culture, communication, language, writing, art, custom, cooperation, conflict, and exchange (for example: person, parent, group, speak, name, symbol, custom, trade). targeted by the society domain postfix `:word[society domain]{key="ga"}` (`g12.07`).

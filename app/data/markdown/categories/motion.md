@@ -1,0 +1,1 @@
+lexical roots for kinetic actions, locomotion, posture, mechanical forces, physical interactions, transformations, and the transfer of objects through space (for example: move, arrive, stay, push, cut, break, hold, give, take, open, finish). targeted by the motion domain postfix `:word[motion domain]{key="re"}` (`g12.03`).
