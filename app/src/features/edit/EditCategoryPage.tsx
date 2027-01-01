@@ -145,14 +145,14 @@ export function EditCategoryPage() {
 
   return (
     <main className="app-shell">
-      <h1 className="mb-5 text-[2rem] font-medium">
+      <h1 className="mb-5 text-3xl font-semibold">
         {isNew ? 'new category' : `edit category: ${existing?.name ?? ''}`}
       </h1>
 
       <form onSubmit={handleSave} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="cat-name">
+            <label className="block text-sm" htmlFor="cat-name">
               name
             </label>
             <input
@@ -166,7 +166,7 @@ export function EditCategoryPage() {
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="cat-slug">
+            <label className="block text-sm" htmlFor="cat-slug">
               slug
             </label>
             <input
@@ -185,7 +185,7 @@ export function EditCategoryPage() {
 
         <div className="grid grid-cols-3 gap-3">
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="cat-type">
+            <label className="block text-sm" htmlFor="cat-type">
               type
             </label>
             <select
@@ -203,7 +203,7 @@ export function EditCategoryPage() {
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="cat-shape">
+            <label className="block text-sm" htmlFor="cat-shape">
               shape
             </label>
             <select
@@ -221,7 +221,7 @@ export function EditCategoryPage() {
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="cat-pos">
+            <label className="block text-sm" htmlFor="cat-pos">
               position
             </label>
             <select
@@ -243,7 +243,7 @@ export function EditCategoryPage() {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-mono" htmlFor="cat-desc">
+          <label className="block text-sm" htmlFor="cat-desc">
             description
           </label>
           <input

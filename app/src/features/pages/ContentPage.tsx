@@ -26,7 +26,7 @@ export function ContentPage() {
 
   return (
     <main className="app-shell">
-      <h1 className="mb-4 text-[2rem] font-medium">{page.title}</h1>
+      <h1 className="mb-4 text-3xl font-semibold">{page.title}</h1>
       <MarkdownRenderer source={page.body_md} />
     </main>
   )

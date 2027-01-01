@@ -51,7 +51,7 @@ export function WordSearchList({
               value={spellingQuery}
               onChange={(e) => setSpellingQuery(e.target.value)}
               aria-label="search by spelling"
-              className="w-full min-w-0 bg-bg px-2.5 py-2 text-sm text-fg focus:outline-none"
+              className="w-full min-w-0 bg-bg px-2.5 py-2 text-fg focus:outline-none"
             />
             {spellingQuery && (
               <button
@@ -71,7 +71,7 @@ export function WordSearchList({
               value={definitionQuery}
               onChange={(e) => setDefinitionQuery(e.target.value)}
               aria-label="search by definition"
-              className="w-full min-w-0 bg-bg px-2.5 py-2 text-sm text-fg focus:outline-none"
+              className="w-full min-w-0 bg-bg px-2.5 py-2 text-fg focus:outline-none"
             />
             {definitionQuery && (
               <button
@@ -88,7 +88,7 @@ export function WordSearchList({
       </div>
 
       {error && (
-        <div className="mt-3 rounded-[6px] border border-error p-3 text-sm text-error">
+        <div className="mt-3 rounded-[6px] border border-error p-3 text-error">
           {error}
         </div>
       )}
@@ -101,15 +101,15 @@ export function WordSearchList({
               <>
                 <span className="flex items-center gap-2.5 min-w-0">
                   {w.spelling ? (
-                    <Glyph spelling={w.spelling} className="w-8 h-8" />
+                    <Glyph spelling={w.spelling} className="w-16 h-16" />
                   ) : (
-                    <span className="inline-block w-8 h-8 shrink-0" />
+                    <span className="inline-block w-16 h-16 shrink-0" />
                   )}
-                  <span className="font-mono font-bold truncate">
+                  <span className="font-mono text-xl font-semibold truncate">
                     {w.spelling ?? ''}
                   </span>
                 </span>
-                <span className="text-sm leading-snug">
+                <span className="leading-snug">
                   {w.definition.join(', ')}
                 </span>
               </>
@@ -137,7 +137,7 @@ export function WordSearchList({
             )
           })}
           {!loading && filteredWords.length === 0 && (
-            <li className="py-8 text-center text-sm text-fg-muted">
+            <li className="py-8 text-center text-fg-muted">
               no matching words
             </li>
           )}

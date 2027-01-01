@@ -8,7 +8,6 @@ import { applyPositionOrder, getInitialPosition } from '../../lib/sortOrder'
 import { parseFormulaTokens, type FormulaToken } from '../../lib/tokens'
 import { TokenFormulaEditor } from '../../components/TokenFormulaEditor'
 import { WordPickerModal } from '../../components/WordPickerModal'
-import { Glyph } from '../../components/Glyph'
 import type { Tables } from '../../lib/database.types'
 
 export function EditExamplePage() {
@@ -202,7 +201,7 @@ export function EditExamplePage() {
 
   return (
     <main className="app-shell">
-      <h1 className="mb-5 text-[2rem] font-medium">
+      <h1 className="mb-5 text-3xl font-semibold">
         {isNew ? 'new example' : 'edit example'}
       </h1>
 
@@ -216,7 +215,7 @@ export function EditExamplePage() {
         />
 
         <div className="space-y-1">
-          <label className="block text-xs font-mono" htmlFor="ex-en">
+          <label className="block text-sm" htmlFor="ex-en">
             english
           </label>
           <textarea
@@ -230,7 +229,7 @@ export function EditExamplePage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="ex-tp">
+            <label className="block text-sm" htmlFor="ex-tp">
               toki pona
             </label>
             <input
@@ -243,7 +242,7 @@ export function EditExamplePage() {
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="ex-ith">
+            <label className="block text-sm" htmlFor="ex-ith">
               ithkuil
             </label>
             <input
@@ -257,7 +256,7 @@ export function EditExamplePage() {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-mono" htmlFor="ex-pos">
+          <label className="block text-sm" htmlFor="ex-pos">
             position
           </label>
           <select
@@ -280,7 +279,7 @@ export function EditExamplePage() {
         {/* Groups */}
         {allGroups.length > 0 && (
           <section className="space-y-2">
-            <div className="text-xs font-mono">groups</div>
+            <div className="text-sm">groups</div>
             <div className="flex flex-wrap gap-2">
               {allGroups.map((g) => {
                 const active = selectedGroupIds.has(g.id)
@@ -306,7 +305,7 @@ export function EditExamplePage() {
         {/* Word-Example connections (once example exists) */}
         {!isNew && existing && (
           <section className="space-y-3 rounded-[6px] border border-fg p-3">
-            <div className="text-xs font-mono">linked words & highlights</div>
+            <div className="text-sm">linked words & highlights</div>
 
             {wordLinks.length > 0 && (
               <ul className="m-0 p-0 list-none border-t border-fg">
@@ -318,14 +317,11 @@ export function EditExamplePage() {
                       className="flex items-center justify-between gap-2 border-b border-fg py-2"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        {w?.spelling && (
-                          <Glyph spelling={w.spelling} className="w-6 h-6" />
-                        )}
-                        <span className="font-mono text-sm font-bold">
+                        <span className="font-mono text-sm font-semibold">
                           {w?.spelling ?? w?.definition[0] ?? ''}
                         </span>
                         {we.highlight && (
-                          <span className="font-mono text-xs text-fg-muted truncate">
+                          <span className="font-mono text-sm text-fg-muted truncate">
                             {we.highlight}
                           </span>
                         )}
@@ -350,12 +346,12 @@ export function EditExamplePage() {
                 value={newHighlight}
                 onChange={(e) => setNewHighlight(e.target.value)}
                 placeholder="highlight tag (optional)..."
-                className="flex-1 min-w-40 rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 font-mono text-xs text-fg placeholder:text-fg-muted focus:outline-none"
+                className="flex-1 min-w-40 rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 font-mono text-sm text-fg placeholder:text-fg-muted focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setWordPickerOpen(true)}
-                className="inline-flex items-center gap-1 rounded-[6px] border border-fg px-2.5 py-1.5 text-xs font-mono cursor-pointer surface-hover"
+                className="inline-flex items-center gap-1 rounded-[6px] border border-fg px-2.5 py-1.5 text-sm cursor-pointer surface-hover"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>link word</span>

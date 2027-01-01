@@ -39,7 +39,7 @@ export function MarkdownEditor({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label className="block text-xs font-mono" htmlFor={id}>
+        <label className="block text-sm" htmlFor={id}>
           {label}
         </label>
         <div className="flex items-center gap-2">
@@ -47,7 +47,7 @@ export function MarkdownEditor({
             <button
               type="button"
               onClick={() => setPickerOpen(true)}
-              className="rounded-[6px] border border-fg px-2 py-0.5 text-xs font-mono cursor-pointer surface-hover"
+              className="rounded-[6px] border border-fg px-2 py-0.5 text-sm cursor-pointer surface-hover"
             >
               + insert word
             </button>
@@ -55,7 +55,7 @@ export function MarkdownEditor({
           <button
             type="button"
             onClick={() => setPreview((p) => !p)}
-            className="rounded-[6px] border border-fg px-2 py-0.5 text-xs font-mono cursor-pointer surface-hover"
+            className="rounded-[6px] border border-fg px-2 py-0.5 text-sm cursor-pointer surface-hover"
           >
             {preview ? 'edit' : 'preview'}
           </button>

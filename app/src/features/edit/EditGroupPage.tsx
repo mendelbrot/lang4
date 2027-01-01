@@ -128,14 +128,14 @@ export function EditGroupPage() {
 
   return (
     <main className="app-shell">
-      <h1 className="mb-5 text-[2rem] font-medium">
+      <h1 className="mb-5 text-3xl font-semibold">
         {isNew ? 'new group' : `edit group: ${existing?.name ?? ''}`}
       </h1>
 
       <form onSubmit={handleSave} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="grp-name">
+            <label className="block text-sm" htmlFor="grp-name">
               name
             </label>
             <input
@@ -149,7 +149,7 @@ export function EditGroupPage() {
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="grp-slug">
+            <label className="block text-sm" htmlFor="grp-slug">
               slug
             </label>
             <input
@@ -168,7 +168,7 @@ export function EditGroupPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="grp-cat">
+            <label className="block text-sm" htmlFor="grp-cat">
               category
             </label>
             <select
@@ -196,7 +196,7 @@ export function EditGroupPage() {
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="grp-pos">
+            <label className="block text-sm" htmlFor="grp-pos">
               position
             </label>
             <select
@@ -218,7 +218,7 @@ export function EditGroupPage() {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-mono" htmlFor="grp-desc">
+          <label className="block text-sm" htmlFor="grp-desc">
             description
           </label>
           <input

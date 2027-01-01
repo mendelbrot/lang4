@@ -37,7 +37,6 @@ export function ExploreGroupPage() {
   const parentCat = categoriesById.get(group.category_id)
   const words = wordsByGroupId.get(group.id) ?? []
   const examples = examplesByGroupId.get(group.id) ?? []
-  const hasBody = Boolean(group.description.trim() || group.expanded_md.trim())
 
   // Partition words by their category, ordered by category.sort_order
   const wordsByCat = new Map<string, { category: Tables<'categories'>; words: Tables<'words'>[] }>()
@@ -61,33 +60,36 @@ export function ExploreGroupPage() {
     <main className="app-shell">
       <div className="space-y-6">
         {/* Structured group info box */}
-        <section className="rounded-[6px] border border-fg overflow-hidden">
-          <div
-            className={`grid grid-cols-[1fr_auto] items-stretch ${
-              hasBody ? 'border-b border-fg' : ''
-            }`}
-          >
-            <div className="flex items-center px-3 py-2 font-semibold border-r border-fg">
-              group: {group.name}
-            </div>
-            {parentCat ? (
-              <Link
-                to={`/explore/category/${parentCat.slug}`}
-                className="flex items-center px-3 py-2 font-mono text-sm surface-hover"
-              >
-                {parentCat.name}
-              </Link>
-            ) : (
-              <div className="flex items-center px-3 py-2 font-mono text-sm" />
-            )}
+        <section className="rounded-[6px] border border-fg bg-bg overflow-hidden">
+          <div className="px-3 py-2 font-semibold border-b border-fg">
+            group: {group.name}
           </div>
 
           {group.description.trim() && (
             <div className="px-3 py-2.5 text-sm">{group.description}</div>
           )}
 
+          {parentCat ? (
+            <Link
+              to={`/explore/category/${parentCat.slug}`}
+              className={`block px-3 py-2 text-sm surface-hover ${
+                group.description.trim() ? 'border-t border-fg' : ''
+              }`}
+            >
+              category: {parentCat.name}
+            </Link>
+          ) : (
+            <div
+              className={`px-3 py-2 text-sm ${
+                group.description.trim() ? 'border-t border-fg' : ''
+              }`}
+            >
+              category:
+            </div>
+          )}
+
           {group.expanded_md.trim() && (
-            <div className={group.description.trim() ? 'border-t border-fg' : ''}>
+            <div className="border-t border-fg">
               <ExpandableMarkdown source={group.expanded_md} framed={false} />
             </div>
           )}
@@ -95,11 +97,11 @@ export function ExploreGroupPage() {
 
         {/* Words grouped in boxes by category */}
         <section className="space-y-3">
-          <h2 className="text-sm font-mono tracking-wider">words</h2>
+          <h2 className="text-sm tracking-wider">words</h2>
           {categoryBuckets.map(({ category, words: catWords }) => (
             <div
               key={category.id}
-              className="rounded-[6px] border border-fg overflow-hidden"
+              className="rounded-[6px] border border-fg bg-bg overflow-hidden"
             >
               <Link
                 to={`/explore/category/${category.slug}`}
@@ -112,17 +114,17 @@ export function ExploreGroupPage() {
                   <Link
                     key={w.id}
                     to={wordUrl(w)}
-                    className="flex flex-col items-center rounded-[6px] border border-fg p-1.5 text-center surface-hover"
+                    className="flex flex-col items-center rounded-[6px] border border-fg bg-bg p-1.5 text-center surface-hover"
                   >
                     {w.spelling ? (
-                      <Glyph spelling={w.spelling} className="w-[52px] h-[52px]" />
+                      <Glyph spelling={w.spelling} className="w-16 h-16" />
                     ) : (
-                      <span className="block w-[52px] h-[52px]" />
+                      <span className="block w-16 h-16" />
                     )}
-                    <span className="mt-1.5 min-h-[1.2em] font-mono text-sm font-bold leading-tight">
+                    <span className="mt-1.5 min-h-[1.2em] font-mono text-sm font-semibold leading-tight">
                       {w.spelling ?? ''}
                     </span>
-                    <span className="mt-0.5 text-[0.72rem] leading-tight break-words">
+                    <span className="mt-0.5 text-sm leading-tight break-words">
                       {w.definition[0] ?? ''}
                     </span>
                   </Link>
@@ -135,7 +137,7 @@ export function ExploreGroupPage() {
         {/* Examples belonging to this group */}
         {examples.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="text-sm font-mono tracking-wider">examples</h2>
+            <h2 className="text-sm tracking-wider">examples</h2>
             <div className="space-y-2.5">
               {examples.map(({ example, highlights }) => (
                 <ExampleCard

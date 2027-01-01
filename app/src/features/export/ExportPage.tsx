@@ -22,13 +22,13 @@ export function ExportPage() {
 
   return (
     <main className="mx-auto flex h-[100dvh] max-w-[625px] flex-col px-4 py-4">
-      <h1 className="mb-4 shrink-0 text-[2rem] font-medium">export</h1>
+      <h1 className="mb-4 shrink-0 text-3xl font-semibold">export</h1>
 
       {loading && <p className="text-sm text-fg-muted">loading...</p>}
       {error && <p className="text-sm text-error">{error}</p>}
 
       {exportText && (
-        <div className="flex min-h-0 flex-1 flex-col rounded-[6px] border border-fg overflow-hidden">
+        <div className="flex min-h-0 flex-1 flex-col rounded-[6px] border border-fg bg-bg overflow-hidden">
           <div className="flex shrink-0 items-center justify-end border-b border-fg px-2 py-1.5">
             <button
               type="button"
@@ -40,7 +40,7 @@ export function ExportPage() {
               <Copy className="h-4 w-4" />
             </button>
           </div>
-          <pre className="m-0 min-h-0 flex-1 overflow-auto p-3 font-mono text-xs leading-relaxed whitespace-pre">
+          <pre className="m-0 min-h-0 flex-1 overflow-auto p-3 font-mono text-sm leading-relaxed whitespace-pre">
             {exportText}
           </pre>
         </div>

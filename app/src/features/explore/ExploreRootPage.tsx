@@ -10,7 +10,7 @@ export function ExploreRootPage() {
 
   return (
     <main className="app-shell">
-      <h1 className="mb-4 text-[2rem] font-medium">explore</h1>
+      <h1 className="mb-4 text-3xl font-semibold">explore</h1>
 
       {loading && <p className="text-sm text-fg-muted">loading...</p>}
       {error && (
@@ -22,13 +22,13 @@ export function ExploreRootPage() {
       <div className="space-y-6">
         {functionCats.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="text-sm font-mono tracking-wider">function</h2>
+            <h2 className="text-sm tracking-wider">function-primary word categories</h2>
             <div className="grid grid-cols-3 gap-3">
               {functionCats.map((cat) => (
                 <Link
                   key={cat.id}
                   to={`/explore/category/${cat.slug}`}
-                  className="min-w-0 rounded-[6px] border border-fg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
+                  className="min-w-0 rounded-[6px] border border-fg bg-bg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
                 >
                   {cat.name}
                 </Link>
@@ -39,13 +39,13 @@ export function ExploreRootPage() {
 
         {contentCats.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="text-sm font-mono tracking-wider">content</h2>
+            <h2 className="text-sm tracking-wider">content-primary word categories</h2>
             <div className="grid grid-cols-3 gap-3">
               {contentCats.map((cat) => (
                 <Link
                   key={cat.id}
                   to={`/explore/category/${cat.slug}`}
-                  className="min-w-0 rounded-[6px] border border-fg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
+                  className="min-w-0 rounded-[6px] border border-fg bg-bg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
                 >
                   {cat.name}
                 </Link>
@@ -56,13 +56,13 @@ export function ExploreRootPage() {
 
         {groups.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="text-sm font-mono tracking-wider">groups</h2>
+            <h2 className="text-sm tracking-wider">word groups</h2>
             <div className="grid grid-cols-3 gap-3">
               {groups.map((g) => (
                 <Link
                   key={g.id}
                   to={`/explore/group/${g.slug}`}
-                  className="min-w-0 rounded-[6px] border border-fg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
+                  className="min-w-0 rounded-[6px] border border-fg bg-bg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
                 >
                   {g.name}
                 </Link>

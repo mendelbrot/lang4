@@ -5,7 +5,6 @@ import { Link } from 'react-router'
 import { useLexicon } from '../lib/lexicon'
 import { wordUrl } from '../lib/wordUrl'
 import { parseFormulaTokens, renderRomanizedFormula } from '../lib/tokens'
-import { Glyph } from './Glyph'
 import { ScriptLine } from './ScriptLine'
 
 function remarkLexiconDirectives() {
@@ -56,7 +55,6 @@ export function MarkdownRenderer({ source, className = '' }: MarkdownRendererPro
           {
             'lex-word': ({
               id,
-              glyph,
               children,
             }: {
               id?: string
@@ -67,16 +65,12 @@ export function MarkdownRenderer({ source, className = '' }: MarkdownRendererPro
               if (!word) {
                 return <code className="text-warning">{children || id || '?'}</code>
               }
-              const showGlyph = glyph !== undefined && glyph !== 'false'
               return (
                 <Link
                   to={wordUrl(word)}
                   className="inline-flex items-center gap-1 rounded-[4px] border border-fg px-1.5 py-0.5 text-sm !no-underline surface-hover align-baseline"
                   title={word.definition.join(', ')}
                 >
-                  {showGlyph && word.spelling && (
-                    <Glyph spelling={word.spelling} className="w-4 h-4" />
-                  )}
                   <span className="font-mono font-semibold">
                     {word.spelling ?? (word.definition[0] || children || '?')}
                   </span>

@@ -13,11 +13,19 @@ export function EditorFabs() {
 
   useEffect(() => {
     if (!addOpen) return
+    const prevHtmlOverflow = document.documentElement.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setAddOpen(false)
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow
+      document.body.style.overflow = prevBodyOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [addOpen])
 
   if (!isEditor) return null
@@ -82,7 +90,7 @@ export function EditorFabs() {
 
       {addOpen && (
         <div
-          className="fixed inset-0 z-[1000] bg-bg text-fg flex justify-center overflow-hidden"
+          className="fixed inset-0 z-[1000] bg-bg text-fg flex justify-center overflow-hidden overscroll-none touch-none"
           role="dialog"
           aria-modal="true"
           aria-label="create new item"

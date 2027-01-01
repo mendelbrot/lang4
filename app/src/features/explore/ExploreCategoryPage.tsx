@@ -39,7 +39,7 @@ export function ExploreCategoryPage() {
     <main className="app-shell">
       <div className="space-y-6">
         {/* Structured category info box */}
-        <section className="rounded-[6px] border border-fg overflow-hidden">
+        <section className="rounded-[6px] border border-fg bg-bg overflow-hidden">
           <div
             className={`grid grid-cols-[1fr_auto_auto] items-stretch ${
               hasBody ? 'border-b border-fg' : ''
@@ -48,10 +48,10 @@ export function ExploreCategoryPage() {
             <div className="flex items-center px-3 py-2 font-semibold border-r border-fg">
               category: {category.name}
             </div>
-            <div className="flex items-center px-3 py-2 font-mono text-sm border-r border-fg">
+            <div className="flex items-center px-3 py-2 text-sm border-r border-fg">
               {category.type}
             </div>
-            <div className="flex items-center px-3 py-2 font-mono text-sm">
+            <div className="flex items-center px-3 py-2 text-sm">
               {category.shape}
             </div>
           </div>
@@ -69,9 +69,11 @@ export function ExploreCategoryPage() {
 
         {/* Groups */}
         {groups.length > 0 && (
-          <section className="space-y-2">
-            <h2 className="text-sm font-mono tracking-wider">groups</h2>
-            <div className="flex flex-wrap gap-2">
+          <section className="rounded-[6px] border border-fg bg-bg overflow-hidden">
+            <h2 className="border-b border-fg px-3 py-2 text-sm tracking-wider">
+              groups
+            </h2>
+            <div className="flex flex-wrap gap-2 p-3">
               {groups.map((g) => (
                 <Link
                   key={g.id}
@@ -87,23 +89,23 @@ export function ExploreCategoryPage() {
 
         {/* Words */}
         <section className="space-y-2">
-          <h2 className="text-sm font-mono tracking-wider">words</h2>
+          <h2 className="text-sm tracking-wider">words</h2>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2.5">
             {words.map((w) => (
               <Link
                 key={w.id}
                 to={wordUrl(w)}
-                className="flex flex-col items-center rounded-[6px] border border-fg p-1.5 text-center surface-hover"
+                className="flex flex-col items-center rounded-[6px] border border-fg bg-bg p-1.5 text-center surface-hover"
               >
                 {w.spelling ? (
-                  <Glyph spelling={w.spelling} className="w-[52px] h-[52px]" />
+                  <Glyph spelling={w.spelling} className="w-16 h-16" />
                 ) : (
-                  <span className="block w-[52px] h-[52px]" />
+                  <span className="block w-16 h-16" />
                 )}
-                <span className="mt-1.5 min-h-[1.2em] font-mono text-sm font-bold leading-tight">
+                <span className="mt-1.5 min-h-[1.2em] font-mono text-sm font-semibold leading-tight">
                   {w.spelling ?? ''}
                 </span>
-                <span className="mt-0.5 text-[0.72rem] leading-tight break-words">
+                <span className="mt-0.5 text-sm leading-tight break-words">
                   {w.definition[0] ?? ''}
                 </span>
               </Link>
