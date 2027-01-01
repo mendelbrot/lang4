@@ -35,12 +35,9 @@ coda|z|20.22-20.11-22.11|s|flow
 coda|c|20.22-20.10|j|sharp,high
 coda|j|20.22-20.10-22.11|c|high
 coda|x|20.22-20.11-20.10|x|
-coda|y|20.11-22.11|w|soft,high
 coda|k|22.12|g|sharp
 coda|g|22.11-22.12|k|low
-coda|h|20.11-22.12|h|flow
 coda|r|22.11|l|flow
-coda|w|20.10-22.12|y|soft,flow,low
 coda|n|20.22-22.12|m|soft
 coda|m|20.22-20.10-22.12|n|soft,low
 coda|l|20.11|r|soft,flow

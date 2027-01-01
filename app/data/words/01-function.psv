@@ -6,14 +6,14 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |case|on|beneficiary case; for the benefit of; beneficiary|||
 |case|ok|topic case; about; regarding; concerning; subject matter of discourse; thought; or media|||
 |case|in|locative case; at; in; on; during; static location in space or time|||
-|case|ac|ablative case; from; origin; source; since; starting point in space; time; or state|||
-|case|an|allative case; to; toward; destination; until; into; endpoint in space; time; state; or exchange gain|||
+|case|ol|ablative case; from; origin; source; since; starting point in space; time; or state|||
+|case|er|allative case; to; toward; destination; until; into; endpoint in space; time; state; or exchange gain|||
 |case|ik|extent case; over; for the span of; spatial extent or temporal duration|||
 |case|ut|perlative case; along; through; via; path or route traversed|||
 |case|us|manner case; -ly; in the way of; how an action is performed; like; resembling (similative)|||
 |case|ur|instrumental case; using; by means of; with; reusable tool or instrument|||
 |case|is|comitative case; accompanying; together with; companion; co-participant|||
-|case|un|abessive case; without; lacking; absent; except for; excluding (exclusory)|||
+|case|uz|abessive case; without; lacking; absent; except for; excluding (exclusory)|||
 |case|af|consumptive case; consuming; expending; on; in exchange for; depletable resource used up; spent; or traded away|||
 |case|ot|causal case; because of; caused by; therefore; realized cause or reason|||
 |case|ob|purposive case; for the goal of; in order to; intended future motive or goal|||
@@ -120,11 +120,11 @@ comparative|comparative||comparative; compares comparee (-es) to standard (-om);
 |domain|me|mind domain; shifts stem to c2.06 (cognition; emotion; volition; internal state); 1-place postfix|||
 |domain|ga|society domain; shifts stem to c2.07 (person/role; social relationship; cultural practice); 1-place postfix|||
 |domain|pe|form domain; shifts stem to c2.08 (spatial/temporal relation; geometry; abstract system); 1-place postfix|||
-|logical-connective|lub|logical and; logical and (conjunction: TT). both A and B. 2-place truth gate|||
-|logical-connective|kum|logical or; logical or (inclusive disjunction: TT; TF; FT). A; B; or both. 2-place truth gate|||
-|logical-connective|zek|logical xor; logical xor (exclusive disjunction: TF; FT). either A or B; but not both. 2-place truth gate|||
-|logical-connective|cub|logical equiv; logical equiv (biconditional equivalence: TT; FF). both A and B; or neither. 2-place truth gate|||
-|logical-connective|guc|logical nand; logical nand (alternative denial: TF; FT; FF). not both A and B (at most one). 2-place truth gate|||
-|logical-connective|sap|logical nor; logical nor (joint denial: FF). neither A nor B. 2-place truth gate|||
+|logical-connective|reb|logical and; logical and (conjunction: TT). both A and B. 2-place truth gate|||
+|logical-connective|jif|logical or; logical or (inclusive disjunction: TT; TF; FT). A; B; or both. 2-place truth gate|||
+|logical-connective|bom|logical xor; logical xor (exclusive disjunction: TF; FT). either A or B; but not both. 2-place truth gate|||
+|logical-connective|pen|logical equiv; logical equiv (biconditional equivalence: TT; FF). both A and B; or neither. 2-place truth gate|||
+|logical-connective|lop|logical nand; logical nand (alternative denial: TF; FT; FF). not both A and B (at most one). 2-place truth gate|||
+|logical-connective|cuv|logical nor; logical nor (joint denial: FF). neither A nor B. 2-place truth gate|||
 |logical-connective|cer|logical imp; logical imp (material implication: TT; FT; FF). if A then B (not A without B). 2-place truth gate|||
 |logical-connective|gur|logical proj; logical proj (left projection: TT; TF). A regardless of whether B (A is true; B unconstrained). 2-place truth gate|||

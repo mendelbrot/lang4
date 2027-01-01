@@ -148,7 +148,7 @@ class LexiconData:
 
     def compute_complement(self, sp: str) -> Optional[str]:
         sp = sp.strip().lower()
-        if not sp or "a" in sp:
+        if not sp:
             return None
         pos_chars: List[Tuple[str, str]] = []
         if len(sp) == 3:
@@ -173,6 +173,24 @@ class LexiconData:
         if res == sp:
             return None
         return res
+
+    def self_complementing_letters(self, sp: str) -> List[str]:
+        """Return self-complementing letters (e.g. a, h) present in sp (excluding x-transform marker)."""
+        sp = sp.strip().lower()
+        pos_chars: List[Tuple[str, str]] = []
+        if len(sp) == 3:
+            pos_chars = [("onset", sp[0]), ("vowel", sp[1]), ("coda", sp[2])]
+        elif len(sp) == 2:
+            pos_chars = [("vowel", sp[0]), ("coda", sp[1])] if sp[0] in self.vowels else [("onset", sp[0]), ("vowel", sp[1])]
+        elif len(sp) == 1 and sp[0] in self.vowels:
+            pos_chars = [("vowel", sp[0])]
+        found: List[str] = []
+        for pos, ch in pos_chars:
+            if ch == "x":
+                continue
+            if self.phoneme_comp.get((pos, ch)) == ch and ch not in found:
+                found.append(ch)
+        return found
 
     def compute_x_fwd(self, sp: str) -> Optional[str]:
         sp = sp.strip().lower()
@@ -535,7 +553,7 @@ def main() -> None:
         for idx, k in enumerate(members, start=1):
             w = lex.words[k]
             feats = f" [{','.join(w.sound_features)}]" if w.sound_features else ""
-            print(f"   ({idx}) {w.spelling or '(uncoined)':<6}  {w.gloss}{feats}")
+            print(f"   ({idx}) {w.spelling or '(uncoined)':<6}  {w.definitions}{feats}")
 
         # Build options 1..len(members) from existing spellings
         options: List[Tuple[str, Optional[Dict[str, str]], List[str], Optional[str]]] = []
@@ -553,8 +571,14 @@ def main() -> None:
             else:
                 preview, colls = format_cascade(members, cascaded, outside_used)
                 options.append((f"from ({idx}) {w.spelling}", cascaded, colls, None))
-                warn = f"  !! COLLIDES: {', '.join(colls)}" if colls else ""
-                print(f"  [{idx}] {preview}{warn}")
+                notes: List[str] = []
+                self_letters = lex.self_complementing_letters(w.spelling)
+                if self_letters:
+                    notes.append(f"self-comp: {','.join(self_letters)}")
+                if colls:
+                    notes.append(f"!! COLLIDES: {', '.join(colls)}")
+                note_str = f"  ({'; '.join(notes)})" if notes else ""
+                print(f"  [{idx}] {preview}{note_str}")
 
         random_opts: List[Dict[str, str]] = []
 

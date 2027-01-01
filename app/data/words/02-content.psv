@@ -7,7 +7,7 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |natural-world|yiv|fire; heat source; chemical reaction; cooking element|toki pona: seli||flow,high
 |natural-world|sam|earth; land; soil; ground; world; territory; outdoors|toki pona: ma||low,soft
 |natural-world|yaf|sun; light; brightness; glow; radiance; light source|toki pona: suno||high,flow
-|natural-world|wat|bump; hill; mountain; protuberance; nose; button|toki pona: nena||low
+|natural-world|lif|bump; hill; mountain; protuberance; nose; button|toki pona: nena||low
 |natural-world|ruv|hole; pit; cave; doorway; window; orifice; loop|toki pona: lupa||flow,low
 |natural-world|yok|grain; cereal; bread; pasta; rice; staple food|toki pona: pan||soft
 |natural-world|ler|medicine; cure; remedy; medical treatment; balm|toki pona: misikeke||soft,flow
@@ -40,8 +40,8 @@ mountain|natural-world||mountain|||
 |biology|lib|sleep; rest; slumber; dormant state|toki pona: lape||soft,flow
 |biology|yam|sex; sexual or intimate bodily union; mate|toki pona: unpa||soft
 |biology|lan|dead; dying; death; lifeless; fatal|toki pona: moli||low,soft
-|biology|yul|female; woman; feminine; maternal|toki pona: meli||soft
-|biology|nuf|male; man; masculine; paternal|toki pona: mije||soft
+|biology|mav|female; woman; feminine; maternal|toki pona: meli||soft
+|biology|naf|male; man; masculine; paternal|toki pona: mije||soft
 |biology|meb|non-binary; transgender; gender-diverse; queer|toki pona: tonsi||soft
 |biology|tiv|wing fin|||
 |biology|hul|tail rudder|||
@@ -58,7 +58,7 @@ mountain|natural-world||mountain|||
 |motion|lur|arrive; come; become; emerge; happen; summon|toki pona: kama||flow
 |motion|mol|stay; wait; endure; remain; keep; protect; conserve|toki pona: awen||soft
 |motion|yic|do; act; work; make; build; construct; labor|toki pona: pali||sharp
-|motion|wif|give; send; emit; release; put; provide; transfer|toki pona: pana||flow
+|motion|zin|give; send; emit; release; put; provide; transfer|toki pona: pana||flow
 |motion|nob|have; hold; carry; contain; grasp; retain|toki pona: jo||soft
 |motion|sum|take; seize; grab; capture; catch; appropriate|toki pona: lanpan||sharp,high
 |motion|sir|hunt; forage; search for; pursue; gather|toki pona: alasa||flow,sharp
@@ -66,21 +66,21 @@ mountain|natural-world||mountain|||
 |motion|mac|break; damage; shatter; botch; harm; disrupt|toki pona: pakala||sharp
 |motion|hiv|fight; battle; struggle; compete; collide; challenge|toki pona: utala||sharp
 |motion|zem|open; begin; start; turn on; initiate; unlock|toki pona: open||sharp,flow
-|motion|lun|finish; end; close; complete; stop; extinguish|toki pona: pini||low
+|motion|son|finish; end; close; complete; stop; extinguish|toki pona: pini||low
 |motion|bub|crawl|||low
 |motion|vuf|walk|||
 |motion|zas|run|||
 |motion|ris|fly swim|||high
 |motion|mid|float|||soft
 |motion|kub|fall|||
-|motion|ful|flow circulate|||
-|motion|yof|blockage stuck|||
-|motion|min|attract|||
+|motion|lod|flow circulate|||
+|motion|ret|blockage stuck|||
+|motion|viz|attract|||
 |motion|fus|repel|||
-push-compress|motion||push compress|||
-pull-stretch|motion||pull stretch|||
-expand-diffuse|motion||expand diffuse|||
-contract-concentrate|motion||contract concentrate|||
+|motion|fod|push compress|||
+|motion|vet|pull stretch|||
+|motion|jec|expand diffuse|||
+|motion|coj|contract concentrate|||
 |artifact|tun|tool; implement; machine; device; apparatus|toki pona: ilo||sharp
 |artifact|lad|container; vessel; bag; box; bowl; cup; drawer|toki pona: poki||low
 |artifact|wom|indoor space; room; house; building; shelter; chamber|toki pona: tomo||low
@@ -101,8 +101,8 @@ contract-concentrate|motion||contract concentrate|||
 |artifact|vap|pillar|||
 |artifact|pab|pipe|||
 metal|artifact||metal|||
-faucet-source|artifact||faucet source|||
-drain|artifact||drain|||
+|artifact|sig|faucet source|||
+|artifact|zuk|drain|||
 basin-tub|artifact||basin tub|||
 vehicle-ship|artifact||vehicle ship|||
 ornament-gem|artifact||ornament gem|||
