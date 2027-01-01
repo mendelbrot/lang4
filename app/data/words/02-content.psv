@@ -16,6 +16,7 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |natural-world|rek|lightning spark|||high,sharp
 sand|natural-world||sand|||
 mountain|natural-world||mountain|||
+nature|natural-world||nature; physical world; natural realm|||
 |biology|zil|body; physical form; torso; organism; physical state|toki pona: sijelo||soft
 |biology|nev|plant; vegetation; herb; grass; leaf; foliage|toki pona: kasi||soft,flow
 |biology|not|tree|||soft
@@ -54,6 +55,7 @@ mountain|natural-world||mountain|||
 |biology|ver|heartbeating|||flow
 |biology|for|breathing|||soft,flow
 |biology|bon|digesting metabolize|||soft
+life|biology||life; living organism; biology|||
 |motion|ral|move; motion; travel; go; shift; kinetic displacement|toki pona: tawa||flow
 |motion|lur|arrive; come; become; emerge; happen; summon|toki pona: kama||flow
 |motion|mol|stay; wait; endure; remain; keep; protect; conserve|toki pona: awen||soft
@@ -106,6 +108,7 @@ metal|artifact||metal|||
 basin-tub|artifact||basin tub|||
 vehicle-ship|artifact||vehicle ship|||
 ornament-gem|artifact||ornament gem|||
+artifact-concept|artifact||artifact; creation; human-made object|||
 |sense|ran|see; look; watch; observe; examine; visual perception|toki pona: lukin||high
 |sense|wev|hear; listen; auditory perception; attend to sound|toki pona: kute||high,flow
 |sense|lel|sound; noise; voice; resonance; acoustic vibration|toki pona: kalama||flow
@@ -132,6 +135,7 @@ salty|sense||salty|||
 |sense|ket|warm|||
 |sense|tet|cold; cool; frigid; chilled; raw/uncooked|toki pona: lete||sharp,high
 harmony|sense||harmony|||
+perception-concept|sense||sense; perception; sensory experience|||
 |mind|fum|feel; emotion; experience; intuition; internal state|toki pona: pilin||soft
 |mind|pom|know; understand; skill; wisdom; cognition; memory|toki pona: sona||
 |mind|wor|control; lead; guide; plan; regulate; govern; decide|toki pona: lawa||low
@@ -144,6 +148,12 @@ harmony|sense||harmony|||
 |mind|wag|awesome; epic; marvelous; extraordinary; sublime|toki pona: epiku||high
 |mind|zag|think; ponder; reflect|||
 memory-remember|mind||memory remember|||
+mind-concept|mind||mind; consciousness; mental realm|||
+perspective|mind||perspective; viewpoint; lens|||
+habit|mind||habit; routine; custom|||
+fiction|mind||fiction; imagination; story|||
+acceptance|mind||acceptance; welcoming; embracing|||
+denial|mind||denial; rejection; refusal|||
 |society|wol|person; human; somebody; conscious agent|toki pona: jan||soft
 |society|non|parent; ancestor; creator; caretaker; sustainer; origin|toki pona: mama||
 |society|mat|group; community; society; team; company; tribe|toki pona: kulupu||low
@@ -152,6 +162,16 @@ memory-remember|mind||memory remember|||
 |society|wot|image; picture; symbol; mark; writing; representation|toki pona: sitelen||high
 |society|fir|way; path; method; custom; doctrine; tradition; system|toki pona: nasin||flow
 |society|ror|market; trade; exchange; shop; business transaction|toki pona: esun||flow
+society-concept|society||society; culture; social realm|||
+agreement|society||agreement; assent; yes|||
+disagreement|society||disagreement; dissent; no|||
+command|society||command; order; directive; rule|||
+prohibition|society||prohibition; ban; taboo|||
+property|society||property; ownership; possession|||
+topic|society||topic; subject; theme|||
+role|society||role; status; capacity|||
+metaphor|society||metaphor; analogy; figure of speech|||
+question|society||question; inquiry|||
 |form-relation-abstract|tul|size; magnitude; scale; dimension; extent; bulk|toki pona: suli/lili||low
 |form-relation-abstract|wak|time; duration; moment; period; occasion; tempo|toki pona: tenpo||flow
 |form-relation-abstract|rol|center; inside; interior; core; midst|toki pona: insa||
@@ -184,3 +204,20 @@ excess|form-relation-abstract||too much; excess|||
 insufficient|form-relation-abstract||not enough; insufficient|||
 abundant|form-relation-abstract||abundant; plenty|||
 scarce|form-relation-abstract||rare; scarce|||
+cause|form-relation-abstract||cause; reason; origin of effect|||
+effect|form-relation-abstract||effect; result; consequence|||
+goal|form-relation-abstract||goal; purpose; aim; motive|||
+abstraction|form-relation-abstract||form; abstraction; abstract structure|||
+origin|form-relation-abstract||origin; source; starting point|||
+destination|form-relation-abstract||destination; endpoint; target|||
+presence|form-relation-abstract||companion; presence; togetherness|||
+absence|form-relation-abstract||absence; lack; void|||
+part|form-relation-abstract||part; piece; portion|||
+whole|form-relation-abstract||whole; collective; totality|||
+place|form-relation-abstract||place; location; site|||
+span|form-relation-abstract||span; extent; distance; duration|||
+condition|form-relation-abstract||condition; requirement; premise|||
+obstacle|form-relation-abstract||obstacle; barrier; hindrance|||
+logical-true|form-relation-abstract||true; logical truth; valid|||
+logical-false|form-relation-abstract||false; logical falsehood; invalid|||
+indeterminate|form-relation-abstract||indeterminate; third truth value; undecided; neither true nor false|||

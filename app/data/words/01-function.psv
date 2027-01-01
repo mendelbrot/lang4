@@ -23,12 +23,14 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |case|ov|perspective case; according to; from the viewpoint of; as for; frame of reference or lens|||
 |case|og|substitutive case; instead of; rather than; in place of; replaced entity or event|||
 |case|as|vocative case; direct addressee|||
-|case|uv|affective case; speaker's emotional attitude or feeling toward clause|||
-|case|ic|assessive case; speaker's evaluation; judgment; or assessment of clause|||
+custom-case|case||custom case; generic escape-hatch case for ad-hoc coined cases via <noun> pi pi <coined case> <custom-case>|||
 |valency|ed|intransitive; marks intransitive verb or predicate (SV)|||
 |valency|at|transitive; action on object (AVO); marks causative or transitive action on accusative object|||
 |valency|ul|reflexive; acts on self; subject acts upon itself|||
 |valency|uk|reciprocal; acts on each other; subjects act mutually upon one another|||
+illocution|frame||illocutionary frame; closes sentence-initial mood phrases (e.g. le <frame> = question) and standalone interactional utterances (e.g. ji <frame> = yes)|||
+|frame|uv|affective frame; speaker's emotional attitude or feeling toward clause|||
+|frame|ic|assessive frame; speaker's evaluation; judgment; or assessment of clause|||
 comparative|syntax||comparative; separates the compared property from the degree marker in a verb statement (e.g. alice (en) bob (om) tall (comparative) (la) (at) = alice is taller than bob)|||
 |syntax|pi|compound divider; pi divider of general compound; links head (left) to modifier group (right); 2-place infix|||
 |syntax|ve|concept blend; merges two semantic clouds symmetrically; 2-place infix|||
