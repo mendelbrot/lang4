@@ -23,15 +23,15 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |case|ov|perspective case; according to; from the viewpoint of; as for; frame of reference or lens|||
 |case|og|substitutive case; instead of; rather than; in place of; replaced entity or event|||
 |case|as|vocative case; direct addressee|||
-custom-case|case||custom case; generic escape-hatch case for ad-hoc coined cases via <noun> pi pi <coined case> <custom-case>|||
+|case|id|custom case; generic escape-hatch case for ad-hoc coined cases via <noun> pi pi <coined case> <custom-case>|||
 |valency|ed|intransitive; marks intransitive verb or predicate (SV)|||
 |valency|at|transitive; action on object (AVO); marks causative or transitive action on accusative object|||
 |valency|ul|reflexive; acts on self; subject acts upon itself|||
 |valency|uk|reciprocal; acts on each other; subjects act mutually upon one another|||
-illocution|frame||illocutionary frame; closes sentence-initial mood phrases (e.g. le <frame> = question) and standalone interactional utterances (e.g. ji <frame> = yes)|||
+|frame|el|illocutionary frame; closes sentence-initial mood phrases (e.g. le <frame> = question) and standalone interactional utterances (e.g. ji <frame> = yes)|||
 |frame|uv|affective frame; speaker's emotional attitude or feeling toward clause|||
 |frame|ic|assessive frame; speaker's evaluation; judgment; or assessment of clause|||
-comparative|syntax||comparative; separates the compared property from the degree marker in a verb statement (e.g. alice (en) bob (om) tall (comparative) (la) (at) = alice is taller than bob)|||
+|syntax|nu|comparative; separates the compared property from the degree marker in a verb statement (e.g. alice (en) bob (om) tall (comparative) (la) (at) = alice is taller than bob)|||
 |syntax|pi|compound divider; pi divider of general compound; links head (left) to modifier group (right); 2-place infix|||
 |syntax|ve|concept blend; merges two semantic clouds symmetrically; 2-place infix|||
 |syntax|ya|name marker; proper name marker; marks preceding stem as a proper name or loanword|||
@@ -40,7 +40,7 @@ comparative|syntax||comparative; separates the compared property from the degree
 |possessive|hu|inalienable possession; head (left) is body part; kin; or inherent part of right; 2-place infix|||
 |possessive|po|transient possession; head (left) is currently held or used by right; 2-place infix|||
 |possessive|vi|associative possession; head (left) is socially or contextually affiliated with right; 2-place infix|||
-|possessive||abstract possession; head (left) is abstract trait; thought; or state of right; 2-place infix|||
+|possessive|li|abstract possession; head (left) is abstract trait; thought; or state of right; 2-place infix|||
 |possessive|ba|authorship possession; productive possession; head (left) is created or authored by right|||
 |possessive|he|depictive possession; topic possession; head (left) is a depiction of right; or right is the topic of left (e.g. [story]-he-[the noble peasant])|||
 |reference|mi|1p exclusive; 1st person exclusive pronoun (i; me; we excl.); speaker(s) excluding addressee|||
@@ -73,22 +73,22 @@ comparative|syntax||comparative; separates the compared property from the degree
 |aspect|wu|imperfective aspect; ongoing; open-ended; action lacking a defined endpoint|||
 |aspect|ma|progressive aspect; actively in progress; action occurring right at reference time|||
 |aspect|je|habitual aspect; regular routine; custom; action occurring regularly or habitually|||
-desire|modality||desire modality; want to; wish; hope; volitional or optative desire|||
-ability|modality||ability modality; can; able to; capability or skill|||
-necessity|modality||necessity modality; must; need to; essential requirement|||
-obligation|modality||obligation modality; ought to; supposed to; social or moral expectation or duty|||
-advisability|modality||advisability modality; should; beneficial to; recommended or wise course|||
-permission|modality||permission modality; may; allowed to; social or deontic permission|||
-prediction|modality||prediction modality; will; expected or predicted occurrence|||
-possibility|modality||possibility modality; might; may; possible; epistemic possibility|||
-hypothetical|modality||hypothetical modality; suppose; would; counterfactual or hypothetical verb frame|||
-evid-direct|evidential||direct evidential; witnessed; known via clear firsthand sensory observation (present or recent past)|ithkuil: observational||
-evid-memory|evidential||memory evidential; remembered; recalled; known from older or less vivid personal memory|ithkuil: recollective||
-evid-experiential|evidential||experiential evidential; lived; felt internally; known through active personal participation or internal bodily/emotional experience|tibetan||
-evid-inferential|evidential||inferential evidential; inferred; known by deducing from observable clues; evidence; or results|ithkuil: inferential||
-evid-intuitive|evidential||intuitive evidential; hunch; felt sense; known via intuition or tacit pattern recognition|ithkuil: intuitive||
-evid-reportative|evidential||reportative evidential; hearsay; told; known via others' speech or informal reports|ithkuil: reportive||
-evid-authoritative|evidential||authoritative evidential; established; known from trusted expertise; reputable sources; or established common knowledge|||
+|modality|fas|desire modality; want to; wish; hope; volitional or optative desire|||
+|modality|jeb|ability modality; can; able to; capability or skill|||
+|modality|big|necessity modality; must; need to; essential requirement|||
+|modality|bun|obligation modality; ought to; supposed to; social or moral expectation or duty|||
+|modality|yal|advisability modality; should; beneficial to; recommended or wise course|||
+|modality|ros|permission modality; may; allowed to; social or deontic permission|||
+|modality|dor|prediction modality; will; expected or predicted occurrence|||
+|modality|voc|possibility modality; might; may; possible; epistemic possibility|||
+|modality|cin|hypothetical modality; suppose; would; counterfactual or hypothetical verb frame|||
+|evidential|her|direct evidential; witnessed; known via clear firsthand sensory observation (present or recent past)|ithkuil: observational||
+|evidential|lez|memory evidential; remembered; recalled; known from older or less vivid personal memory|ithkuil: recollective||
+|evidential|yib|experiential evidential; lived; felt internally; known through active personal participation or internal bodily/emotional experience|tibetan||
+|evidential|wer|inferential evidential; inferred; known by deducing from observable clues; evidence; or results|ithkuil: inferential||
+|evidential|dig|intuitive evidential; hunch; felt sense; known via intuition or tacit pattern recognition|ithkuil: intuitive||
+|evidential|vec|reportative evidential; hearsay; told; known via others' speech or informal reports|ithkuil: reportive||
+|evidential|lef|authoritative evidential; established; known from trusted expertise; reputable sources; or established common knowledge|||
 |mood|zi|imperative mood; command; request; let's; directs listener to act|||
 |mood|su|prohibitive mood; negative imperative; don't; directs listener not to act|||
 |mood|le|polar question; yes/no question; asks for confirmation or tentative request|||

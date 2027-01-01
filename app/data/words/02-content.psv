@@ -14,8 +14,8 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |natural-world|til|star|||high
 |natural-world|wav|moon|||high,soft
 |natural-world|rek|lightning spark|||high,sharp
-sand|natural-world||sand|||
-mountain|natural-world||mountain|||
+|natural-world|jon|sand|||
+|natural-world|jej|mountain|||
 |natural-world|zux|nature; physical world; natural realm|||
 |biology|zil|body; physical form; torso; organism; physical state|toki pona: sijelo||soft
 |biology|nev|plant; vegetation; herb; grass; leaf; foliage|toki pona: kasi||soft,flow
@@ -102,12 +102,12 @@ mountain|natural-world||mountain|||
 |artifact|bet|bridge|||
 |artifact|vap|pillar|||
 |artifact|pab|pipe|||
-metal|artifact||metal|||
+|artifact|kas|metal|||
 |artifact|sig|faucet source|||
 |artifact|zuk|drain|||
-basin-tub|artifact||basin tub|||
-vehicle-ship|artifact||vehicle ship|||
-ornament-gem|artifact||ornament gem|||
+|artifact|sik|basin tub|||
+|artifact|kor|vehicle ship|||
+|artifact|yov|ornament gem|||
 |artifact|rox|artifact; creation; human-made object|||
 |sense|ran|see; look; watch; observe; examine; visual perception|toki pona: lukin||high
 |sense|wev|hear; listen; auditory perception; attend to sound|toki pona: kute||high,flow
@@ -115,17 +115,17 @@ ornament-gem|artifact||ornament gem|||
 |sense|mul|color; hue; pigment; dye; chromatic quality|toki pona: kule||flow
 |sense|fur|white; pale; light-colored; bleached|toki pona: walo||soft,flow
 |sense|vil|black; dark; unlit; shadow-colored|toki pona: pimeja||low
-grey|sense||grey|||
-brown|sense||brown|||
+|sense|zog|grey|||
+|sense|jig|brown|||
 |sense|nif|red; crimson; warm-hued; scarlet|toki pona: loje||sharp,high
 |sense|den|yellow; amber; golden; sunlit-hued|toki pona: jelo||high,flow
 |sense|nel|blue; cool-hued; azure|toki pona: laso||flow,soft
-green|sense||green; viridian|||
-magenta|sense||magenta; violet; purple|||
-cyan|sense||cyan|||
+|sense|fuk|green; viridian|||
+|sense|wam|magenta; violet; purple|||
+|sense|jad|cyan|||
 |sense|zed|taste|||
 |sense|mev|sweet; fragrant; pleasant-tasting; cute; gentle|toki pona: suwi||soft,high
-salty|sense||salty|||
+|sense|zal|salty|||
 |sense|mut|spice; seasoning; ornament; extra sensory zest|toki pona: namako||sharp,flow
 |sense|ras|disgusting; foul; toxic; rotting; unsanitary; filthy|toki pona: jaki||sharp,low
 |sense|lig|new; fresh; young; novel; unspoiled|toki pona: sin||high,sharp
@@ -134,7 +134,7 @@ salty|sense||salty|||
 |sense|ged|feel-touch|||soft
 |sense|mug|warm|||
 |sense|nik|cold; cool; frigid; chilled; raw/uncooked|toki pona: lete||sharp,high
-harmony|sense||harmony|||
+|sense|wiz|harmony|||
 |sense|kux|sense; perception; sensory experience|||
 |mind|fum|feel; emotion; experience; intuition; internal state|toki pona: pilin||soft
 |mind|pom|know; understand; skill; wisdom; cognition; memory|toki pona: sona||
@@ -147,7 +147,7 @@ harmony|sense||harmony|||
 |mind|gok|good; positive; harmonious; beneficial; simple; valid|toki pona: pona||soft
 |mind|wag|awesome; epic; marvelous; extraordinary; sublime|toki pona: epiku||high
 |mind|zag|think; ponder; reflect|||
-memory-remember|mind||memory remember|||
+|mind|sug|memory remember|||
 |mind|mex|mind; consciousness; mental realm|||
 |mind|xov|perspective; viewpoint; lens|||
 |mind|jex|habit; routine; custom|||
@@ -194,7 +194,7 @@ memory-remember|mind||memory remember|||
 |form-relation-abstract|bem|level layer|||
 |form-relation-abstract|sep|boundary|||
 |form-relation-abstract|zel|random; chance; luck; probability|||
-point-dot|form-relation-abstract||point dot|||
+|form-relation-abstract|ziv|point dot|||
 |form-relation-abstract|xen|agency; volitional actor concept|||
 |form-relation-abstract|xom|patienthood; undergoer concept|||
 |form-relation-abstract|six|opposition; inverse concept|||
@@ -219,4 +219,4 @@ point-dot|form-relation-abstract||point dot|||
 |form-relation-abstract|xup|help; assistance; aid; support|||
 |form-relation-abstract|kov|true; logical truth; valid|||
 |form-relation-abstract|gef|false; logical falsehood; invalid|||
-indeterminate|form-relation-abstract||indeterminate; third truth value; undecided; neither true nor false|||
+|form-relation-abstract|jop|indeterminate; third truth value; undecided; neither true nor false|||

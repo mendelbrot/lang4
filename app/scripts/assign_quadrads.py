@@ -5,9 +5,11 @@ pair or quadrad in app/data/, cascading the chosen spelling to all other members
 atomically updating all references across app/data/.
 
 Usage:
-  python3 app/scripts/assign_quadrads.py           # walk through out-of-sync quadrads
-  python3 app/scripts/assign_quadrads.py --all     # review all quadrads (even synced ones)
-  python3 app/scripts/assign_quadrads.py --check   # non-interactive status report
+  python3 app/scripts/assign_quadrads.py               # walk through out-of-sync quadrads
+  python3 app/scripts/assign_quadrads.py --all         # review all quadrads (even synced ones)
+  python3 app/scripts/assign_quadrads.py --uncoined    # interactively assign uncoined words
+  python3 app/scripts/assign_quadrads.py --auto-uncoined # randomly auto-assign all remaining uncoined words
+  python3 app/scripts/assign_quadrads.py --check       # non-interactive status report
 """
 
 from __future__ import annotations
@@ -381,6 +383,68 @@ class LexiconData:
             picked.append(item)
         return picked
 
+    def draw_weighted_single(self, word_key: str, count: int = 6) -> List[str]:
+        """Draw up to `count` collision-free weighted spellings for a single uncoined word."""
+        w = self.words[word_key]
+        shape = self.cat_shape[w.category]
+        outside_used = self.used_spellings({word_key})
+
+        pool: List[str] = []
+        if shape == "V":
+            pool = list(self.vowel_list)
+        elif shape == "CV":
+            pool = [c + v for c in self.onsets for v in self.vowel_list]
+        elif shape == "VN":
+            pool = [v + n for v in self.vowel_list for n in self.codas]
+        elif shape == "CVN":
+            pool = [c + v + n for c in self.onsets for v in self.vowel_list for n in self.codas]
+
+        wanted = set(w.sound_features)
+        opposites = {
+            self.sf_opposite[f] for f in wanted if self.sf_opposite.get(f) and self.sf_opposite[f] not in wanted
+        }
+
+        weighted: List[Tuple[float, str]] = []
+        for cand in pool:
+            if cand in outside_used:
+                continue
+            weight = 1.0
+            if wanted:
+                pos_chars: List[Tuple[str, str]] = []
+                if len(cand) == 3:
+                    pos_chars = [("onset", cand[0]), ("vowel", cand[1]), ("coda", cand[2])]
+                elif len(cand) == 2:
+                    pos_chars = (
+                        [("vowel", cand[0]), ("coda", cand[1])]
+                        if cand[0] in self.vowels
+                        else [("onset", cand[0]), ("vowel", cand[1])]
+                    )
+                elif len(cand) == 1:
+                    pos_chars = [("vowel", cand[0])]
+                for pc in pos_chars:
+                    for pf in self.phoneme_feats.get(pc, []):
+                        if pf in wanted:
+                            weight *= 2.4
+                        elif pf in opposites:
+                            weight *= 0.45
+            weighted.append((weight, cand))
+
+        picked: List[str] = []
+        remaining = list(weighted)
+        for _ in range(min(count, len(remaining))):
+            total = sum(wt for wt, _ in remaining)
+            r = random.random() * total
+            acc = 0.0
+            chosen_idx = 0
+            for idx, (wt, _) in enumerate(remaining):
+                acc += wt
+                if acc >= r:
+                    chosen_idx = idx
+                    break
+            _, item = remaining.pop(chosen_idx)
+            picked.append(item)
+        return picked
+
     def apply_rename_map(self, new_spellings: Dict[str, str]) -> None:
         """
         Atomically update spellings for the given word keys, and rename any changed word keys
@@ -512,13 +576,115 @@ def format_cascade(members: List[str], mapping: Dict[str, str], outside_used: Di
     return " | ".join(parts), collisions
 
 
+def run_uncoined(lex: LexiconData) -> None:
+    uncoined_keys = [k for k in lex.word_order if not lex.words[k].spelling]
+    if not uncoined_keys:
+        print("All words already have spellings!")
+        return
+
+    print(f"Assigning spellings to {len(uncoined_keys)} uncoined words. Changes save after each choice.")
+    print("Keys: [1-6] pick candidate | [r] redraw 6 | [m] manual spelling | [s] skip | [q] quit\n")
+
+    i = 0
+    while i < len(uncoined_keys):
+        wkey = uncoined_keys[i]
+        w = lex.words[wkey]
+        shape = lex.cat_shape[w.category]
+        outside_used = lex.used_spellings({wkey})
+        feats = f"  [{','.join(w.sound_features)}]" if w.sound_features else ""
+
+        print("=" * 72)
+        print(f"[{i + 1}/{len(uncoined_keys)}] category: {w.category} ({shape})  |  key: {wkey}{feats}")
+        print(f"   {w.definitions}")
+        if w.origins:
+            print(f"   origin: {w.origins}")
+
+        cands = lex.draw_weighted_single(wkey, count=6)
+        while True:
+            if cands:
+                print("\nCandidates: " + "  ".join(f"[{idx + 1}] {c}" for idx, c in enumerate(cands)))
+            else:
+                print("\nNo available candidates for this shape.")
+
+            try:
+                raw = input("Choose [1-6], [r]edraw, [m]anual, [s]kip, [q]uit: ").strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                print("\nExiting.")
+                return
+
+            if raw == "q":
+                print("Done.")
+                return
+            if raw == "s":
+                i += 1
+                break
+            if raw == "r":
+                cands = lex.draw_weighted_single(wkey, count=6)
+                continue
+            if raw == "m":
+                sp_in = input(f"  Enter spelling for '{wkey}' [{shape}]: ").strip().lower()
+                if not sp_in:
+                    continue
+                if not lex.matches_shape(sp_in, shape):
+                    print(f"  Invalid: '{sp_in}' does not match shape {shape}.")
+                    continue
+                if sp_in in outside_used:
+                    confirm = input(f"  '{sp_in}' collides with '{outside_used[sp_in]}'. Force? [y/N]: ").strip().lower()
+                    if confirm != "y":
+                        continue
+                lex.apply_rename_map({wkey: sp_in})
+                print(f"  -> Saved: {wkey} -> {sp_in}")
+                i += 1
+                break
+            if raw.isdigit():
+                pick = int(raw)
+                if 1 <= pick <= len(cands):
+                    chosen = cands[pick - 1]
+                    lex.apply_rename_map({wkey: chosen})
+                    print(f"  -> Saved: {wkey} -> {chosen}")
+                    i += 1
+                    break
+            print("  Unrecognized choice.")
+
+    print("\nFinished all uncoined words!")
+
+
+def run_auto_uncoined(lex: LexiconData) -> None:
+    uncoined_keys = [k for k in lex.word_order if not lex.words[k].spelling]
+    if not uncoined_keys:
+        print("All words already have spellings!")
+        return
+
+    print(f"Auto-assigning spellings to {len(uncoined_keys)} uncoined words:\n")
+    assigned = 0
+    for wkey in uncoined_keys:
+        w = lex.words[wkey]
+        cands = lex.draw_weighted_single(wkey, count=1)
+        if not cands:
+            print(f"  [SKIP] {wkey} ({w.category}): no available spellings")
+            continue
+        chosen = cands[0]
+        lex.apply_rename_map({wkey: chosen})
+        print(f"  {chosen:<5} <- {wkey} ({w.category}: {w.gloss})")
+        assigned += 1
+    print(f"\nDone! Auto-assigned {assigned}/{len(uncoined_keys)} words.")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Interactive quadrad spelling assigner for app/data/")
+    parser = argparse.ArgumentParser(description="Interactive quadrad & uncoined spelling assigner for app/data/")
     parser.add_argument("--all", action="store_true", help="Review all quadrads, including already-synced ones")
+    parser.add_argument("--uncoined", action="store_true", help="Assign spellings to remaining uncoined words")
+    parser.add_argument("--auto-uncoined", action="store_true", help="Randomly auto-assign all remaining uncoined words")
     parser.add_argument("--check", action="store_true", help="Print status report without prompting")
     args = parser.parse_args()
 
     lex = LexiconData()
+    if args.auto_uncoined:
+        run_auto_uncoined(lex)
+        return
+    if args.uncoined:
+        run_uncoined(lex)
+        return
     quadrads = lex.get_quadrads()
     synced_count = sum(1 for q in quadrads if lex.is_quadrad_synced(q))
 
