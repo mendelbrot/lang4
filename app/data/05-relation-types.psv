@@ -1,5 +1,3 @@
 slug|name|forward_label|reverse_label|is_symmetric|is_one_to_one|spelling_rule|description
-taxonomical|Taxonomical|is a type of|has subtype|false|false|none|Subtype-to-supertype hierarchy
-part_whole|Part / Whole|is part of|contains|false|false|none|Meronym-to-holonym composition
-x_transform|X-Transform|x-derives to|x-derived from|false|true|x_transform|Grammar morpheme to x-derived CVN root
-complement|Complement|complements|complements|true|true|complement|Complementary yin/yang pair
+x_transform|x-transform|x-derives to|x-derived from|false|true|x_transform|function word to x-derived content word
+complement|complement|complements|complements|true|true|complement|complementary yin/yang pair

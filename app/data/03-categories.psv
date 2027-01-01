@@ -1,16 +1,19 @@
 slug|name|type|shape|description
 case|case|function|VN|case, semantic roles (word-final VC on nouns)
 valency|valency|function|VN|verb transitivity, voice (word-final VC on verbs)
-tense-aspect|tense-aspect|function|CV|temporal flow, tense, internal event structure (verb/clause suffix)
+comparative|comparative|function|CV|comparative predicates and degree comparison markers
+aspect|aspect|function|CV|internal event structure, boundedness, and temporal contour (verb/clause suffix)
 modality|modality|function|CV|desire, ability, obligation, necessity (verb/clause suffix)
 evidential|evidential|function|CV|information source (verb/clause suffix)
 mood|mood|function|CV|speech acts, questions, commands, interactionals (clause/standalone)
 reference|reference|function|CV|pronouns, demonstratives, discourse pointers
 quantity|quantity|function|CV|numerals (base-6) and grammatical quantifiers
-connector|connector|function|CV|word-building linkers and possessive infixes (2-place: X-op-Y)
+connector|connector|function|CV|word-building linkers (2-place: X-op-Y)
+possessive|possessive|function|CV|possessive infixes (2-place: X-op-Y)
 degree|degree|function|CV|scale, grading, and polarity postfixes (1-place: X-op)
 derivation|derivation|function|CV|phase, configuration, participant, and framing postfixes (1-place: X-op)
 domain|domain|function|CV|the 8 ontological domain-shifting postfixes (1-place: X-op)
+logical-connective|logical-connective|function|CVN|2-place logical truth gates (conjunction, disjunction, implication, etc.)
 natural-world|natural-world|content|CVN|physical world, materials, elements, weather
 biology|biology|content|CVN|living organisms, anatomy, bodily functions
 motion|motion|content|CVN|motion, mechanics, physical forces, actions
@@ -18,4 +21,4 @@ artifact|artifact|content|CVN|artifacts, tools, technology, built spaces
 sense|sense|content|CVN|perception, sensory qualities, textures, evaluation
 mind|mind|content|CVN|cognition, emotion, volition, internal states
 society|society|content|CVN|society, kinship, culture, communication, art
-form|form|content|CVN|space, geometry, time, quantity, abstract relations
+form-relation-abstract|form-relation-abstract|content|CVN|space, geometry, time, quantity, abstract relations

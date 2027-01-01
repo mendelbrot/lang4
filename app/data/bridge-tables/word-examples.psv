@@ -1,7 +1,7 @@
 example|word|highlight
-e0001|es|case.nominative.agent
-e0002|es|case.nominative.actor
-e0003|es|case.nominative.comparee
+e0001|en|case.nominative.agent
+e0002|en|case.nominative.actor
+e0003|en|case.nominative.comparee
 e0004|om|case.accusative.patient
 e0001|om|case.accusative.theme.transferred
 e0005|om|case.accusative.theme.stimulus
@@ -66,8 +66,8 @@ e0056|af|case.consumptive.material
 e0057|af|case.consumptive.expenditure
 e0058|af|case.consumptive.trade.away
 e0059|af|case.consumptive.sustenance
-e0060|es|case.nominative.agent
+e0060|en|case.nominative.agent
 e0060|om|case.accusative.theme.stimulus
-e0061|es|case.nominative.agent
+e0061|en|case.nominative.agent
 e0061|om|case.accusative.theme.transferred
 e0061|af|case.consumptive.trade.away
