@@ -1,19 +1,22 @@
 slug|name|type|shape|description
 case|case|function|VN|case, semantic roles (word-final VC on nouns)
 valency|valency|function|VN|verb transitivity, voice (word-final VC on verbs)
-comparative|comparative|function|CV|comparative predicates and degree comparison markers
-aspect|aspect|function|CV|internal event structure, boundedness, and temporal contour (verb/clause suffix)
-modality|modality|function|CV|desire, ability, obligation, necessity (verb/clause suffix)
-evidential|evidential|function|CV|information source (verb/clause suffix)
-mood|mood|function|CV|speech acts, questions, commands, interactionals (clause/standalone)
-reference|reference|function|CV|pronouns, demonstratives, discourse pointers
-quantity|quantity|function|CV|numerals (base-6) and grammatical quantifiers
-connector|connector|function|CV|word-building linkers (2-place: X-op-Y)
+syntax|syntax|function|CV|structural and compositional glue (compounds, comparison, framing, names)
 possessive|possessive|function|CV|possessive infixes (2-place: X-op-Y)
-degree|degree|function|CV|scale, grading, and polarity postfixes (1-place: X-op)
-derivation|derivation|function|CV|phase, configuration, participant, and framing postfixes (1-place: X-op)
-domain|domain|function|CV|the 8 ontological domain-shifting postfixes (1-place: X-op)
+reference|reference|function|CV|pronouns, demonstratives, and discourse pointer
+numeral|numeral|function|CV|base-6 numerals and base operator
+quantifier|quantifier|function|CV|grammatical quantifiers and scalar focus
+degree|degree|function|CV|scalar grading postfixes (1-place: X-op)
+polarity|polarity|function|CV|inverse, logical negation, and alterity postfixes
+aspect|aspect|function|CV|internal event structure, boundedness, and temporal contour (verb/clause suffix)
+modality|modality|function|CVN|desire, ability, obligation, necessity (verb/clause suffix)
+evidential|evidential|function|CVN|information source (verb/clause suffix)
+mood|mood|function|CV|clause illocutionary force: commands and questions
+interactional|interactional|function|CV|standalone conversational responses and greetings
 logical-connective|logical-connective|function|CVN|2-place logical truth gates (conjunction, disjunction, implication, etc.)
+derivation|derivation|function|CV|phase, configuration, and participant postfixes (1-place: X-op)
+framing|framing|function|CV|representative, fictional, and metaphorical framing postfixes
+domain|domain|function|CV|the 8 ontological domain-shifting postfixes (1-place: X-op)
 natural-world|natural-world|content|CVN|physical world, materials, elements, weather
 biology|biology|content|CVN|living organisms, anatomy, bodily functions
 motion|motion|content|CVN|motion, mechanics, physical forces, actions

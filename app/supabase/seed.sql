@@ -65,12 +65,9 @@ insert into public.phonemes (id, position, character, stroke_segments, complemen
   ('5c4e6f4d-2ef0-59b2-94cd-133b0991caff', 'coda'::public.enum_phoneme_position, 'c', array['20.22', '20.10']::text[], 'fbfaf04e-b11f-57cd-9fc3-3ce97caa9eaf'),
   ('fbfaf04e-b11f-57cd-9fc3-3ce97caa9eaf', 'coda'::public.enum_phoneme_position, 'j', array['20.22', '20.10', '22.11']::text[], '5c4e6f4d-2ef0-59b2-94cd-133b0991caff'),
   ('4c3a3eef-99b6-5020-8281-e0a15c7f362b', 'coda'::public.enum_phoneme_position, 'x', array['20.22', '20.11', '20.10']::text[], '4c3a3eef-99b6-5020-8281-e0a15c7f362b'),
-  ('9ca267de-67dc-5088-8a4f-ba4e5f42ebde', 'coda'::public.enum_phoneme_position, 'y', array['20.11', '22.11']::text[], '74838edf-2d13-5f63-b885-1c6d07cb2746'),
   ('20d74d5b-ab54-5c01-b690-1e6bb8c866f2', 'coda'::public.enum_phoneme_position, 'k', array['22.12']::text[], 'f3a76eb5-fd18-5fb6-998d-288800c5e806'),
   ('f3a76eb5-fd18-5fb6-998d-288800c5e806', 'coda'::public.enum_phoneme_position, 'g', array['22.11', '22.12']::text[], '20d74d5b-ab54-5c01-b690-1e6bb8c866f2'),
-  ('70b4f6ad-a74b-53d1-8445-bca39a8b31c7', 'coda'::public.enum_phoneme_position, 'h', array['20.11', '22.12']::text[], '70b4f6ad-a74b-53d1-8445-bca39a8b31c7'),
   ('b5712f55-65f8-5c8d-959a-d5184a45ae09', 'coda'::public.enum_phoneme_position, 'r', array['22.11']::text[], '1c206ad2-f675-5b54-afd4-4358d4101f89'),
-  ('74838edf-2d13-5f63-b885-1c6d07cb2746', 'coda'::public.enum_phoneme_position, 'w', array['20.10', '22.12']::text[], '9ca267de-67dc-5088-8a4f-ba4e5f42ebde'),
   ('493e0dc0-25eb-557c-974e-dad716d8348f', 'coda'::public.enum_phoneme_position, 'n', array['20.22', '22.12']::text[], 'd1e59a14-9b40-58e1-a28c-bb85ea207560'),
   ('d1e59a14-9b40-58e1-a28c-bb85ea207560', 'coda'::public.enum_phoneme_position, 'm', array['20.22', '20.10', '22.12']::text[], '493e0dc0-25eb-557c-974e-dad716d8348f'),
   ('1c206ad2-f675-5b54-afd4-4358d4101f89', 'coda'::public.enum_phoneme_position, 'l', array['20.11']::text[], 'b5712f55-65f8-5c8d-959a-d5184a45ae09');
@@ -129,15 +126,9 @@ insert into public.phoneme_sound_features (phoneme_id, sound_feature_id) values
   ('5c4e6f4d-2ef0-59b2-94cd-133b0991caff', 'a9916536-1dd4-5369-b5fc-81c516295106'),
   ('5c4e6f4d-2ef0-59b2-94cd-133b0991caff', 'f38ed3d8-694a-5137-8766-a6ee38284c41'),
   ('fbfaf04e-b11f-57cd-9fc3-3ce97caa9eaf', 'f38ed3d8-694a-5137-8766-a6ee38284c41'),
-  ('9ca267de-67dc-5088-8a4f-ba4e5f42ebde', '22a6febe-e219-5943-a202-f833db2d0c26'),
-  ('9ca267de-67dc-5088-8a4f-ba4e5f42ebde', 'f38ed3d8-694a-5137-8766-a6ee38284c41'),
   ('20d74d5b-ab54-5c01-b690-1e6bb8c866f2', 'a9916536-1dd4-5369-b5fc-81c516295106'),
   ('f3a76eb5-fd18-5fb6-998d-288800c5e806', '6671b722-f480-5fc3-9bfb-664d5434341b'),
-  ('70b4f6ad-a74b-53d1-8445-bca39a8b31c7', '8fa5993d-d556-5f13-b24c-b73766385cb9'),
   ('b5712f55-65f8-5c8d-959a-d5184a45ae09', '8fa5993d-d556-5f13-b24c-b73766385cb9'),
-  ('74838edf-2d13-5f63-b885-1c6d07cb2746', '22a6febe-e219-5943-a202-f833db2d0c26'),
-  ('74838edf-2d13-5f63-b885-1c6d07cb2746', '8fa5993d-d556-5f13-b24c-b73766385cb9'),
-  ('74838edf-2d13-5f63-b885-1c6d07cb2746', '6671b722-f480-5fc3-9bfb-664d5434341b'),
   ('493e0dc0-25eb-557c-974e-dad716d8348f', '22a6febe-e219-5943-a202-f833db2d0c26'),
   ('d1e59a14-9b40-58e1-a28c-bb85ea207560', '22a6febe-e219-5943-a202-f833db2d0c26'),
   ('d1e59a14-9b40-58e1-a28c-bb85ea207560', '6671b722-f480-5fc3-9bfb-664d5434341b'),
@@ -149,17 +140,46 @@ insert into public.categories (id, slug, name, type, shape, sort_order, descript
 
 the 26 cases divide into six functional groups:
 
-- core arguments (fluid-s alignment): nominative (`:word[nominative case]{id="e25a4cb8-2be1-5255-b5ec-577a4fa81228"}`) for volitional agents and comparees, accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) for patients, themes, non-volitional stative or process subjects, and standards of comparison, experiencer (`:word[experiencer case]{id="21fde7d2-0cba-5d69-8158-145255ec887b"}`) for conscious perceivers and mental or sensory state holders, recipient (`:word[recipient case]{id="385c3f78-c09a-587b-9c5e-393314e9abd4"}`), beneficiary (`:word[beneficiary case]{id="bf8b909b-6216-5097-bf8b-ba4df8eee5de"}`), and topic (`:word[topic case]{id="a566ed99-f049-5673-9275-8022e5d6d42f"}`).
-- space, time, and path: locative (`:word[locative case]{id="9b70fb83-02e9-52b7-af62-981e060dc544"}`), ablative (`:word[ablative case]{id="352693c2-013f-5a0f-a91f-064199682539"}`), allative (`:word[allative case]{id="dc223dd5-2e74-55be-b59f-a7de7a1b1f87"}`), extent (`:word[extent case]{id="2ab47e9d-2024-58ee-8e3b-5d6af200d2bc"}`), and perlative (`:word[perlative case]{id="f5f0915f-02b4-5c1c-a0c4-2f69cd159b80"}`).
-- manner, means, accompaniment, and resource: manner and similative (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838de1"}`), instrumental (`:word[instrumental case]{id="f849d7a9-f3fb-566b-aa1b-18f549e839e5"}`) for reusable tools, comitative (`:word[comitative case]{id="0704a540-981a-543d-af58-728900b40b55"}`), abessive and exclusory (`:word[abessive case]{id="0f6a134e-7518-5826-9275-bdb156416b94"}`), and consumptive (`:word[consumptive case]{id="116cea31-d265-5ff6-a627-283fb136a6e6"}`) for depletable resources spent or traded away.
+- core arguments (fluid-s alignment): nominative (`:word[nominative case]{id="4a0e4b25-a653-5429-976f-fb7542113d1b"}`) for volitional agents and comparees, accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) for patients, themes, non-volitional stative or process subjects, and standards of comparison, experiencer (`:word[experiencer case]{id="21fde7d2-0cba-5d69-8158-145255ec887b"}`) for conscious perceivers and mental or sensory state holders, recipient (`:word[recipient case]{id="385c3f78-c09a-587b-9c5e-393314e9abd4"}`), beneficiary (`:word[beneficiary case]{id="bf8b909b-6216-5097-bf8b-ba4df8eee5de"}`), and topic (`:word[topic case]{id="a566ed99-f049-5673-9275-8022e5d6d42f"}`).
+- space, time, and path: locative (`:word[locative case]{id="9b70fb83-02e9-52b7-af62-981e060dc544"}`), ablative (`:word[ablative case]{id="9254295c-82d8-5f2c-b81c-656b0e2dadc1"}`), allative (`:word[allative case]{id="092e7260-a8e2-5821-b487-78c67d5d9a19"}`), extent (`:word[extent case]{id="2ab47e9d-2024-58ee-8e3b-5d6af200d2bc"}`), and perlative (`:word[perlative case]{id="f5f0915f-02b4-5c1c-a0c4-2f69cd159b80"}`).
+- manner, means, accompaniment, and resource: manner and similative (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838de1"}`), instrumental (`:word[instrumental case]{id="f849d7a9-f3fb-566b-aa1b-18f549e839e5"}`) for reusable tools, comitative (`:word[comitative case]{id="0704a540-981a-543d-af58-728900b40b55"}`), abessive and exclusory (`:word[abessive case]{id="161bee72-9052-5ca2-bdb2-22ed016496d8"}`), and consumptive (`:word[consumptive case]{id="116cea31-d265-5ff6-a627-283fb136a6e6"}`) for depletable resources spent or traded away.
 - reason and contingency quartet: causal (`:word[causal case]{id="42a29063-dd2a-5ca8-be66-1e70c5d1f7a7"}`), purposive (`:word[purposive case]{id="c64aed9d-3431-52b4-9c2f-0f739f3e8620"}`), conditional (`:word[conditional case]{id="14e65695-8cc1-50e5-a3b3-9bc2122425b7"}`), and concessive (`:word[concessive case]{id="e1a0f16f-f9f5-5853-a31d-8d762a4d0f79"}`). these pair directly with discourse pointers (`c1.07`) to replace nested subclauses.
 - relational and framing roles: essive (`:word[essive case]{id="7d9a1298-5cb4-5b30-a7c3-6d2b6d7b98a5"}`), perspective (`:word[perspective case]{id="32b375f6-ab7f-513b-99a3-7860f73f9f0e"}`), and substitutive (`:word[substitutive case]{id="7404e554-1427-5105-8610-83f544a88426"}`).
 - discourse and speaker stance: vocative (`:word[vocative case]{id="dab5a9d8-ea39-5dee-861f-e4b8b4ed3ba9"}`), affective (`:word[affective case]{id="98980b3b-3780-5f18-99f5-2ae5cbbf3900"}`) for the speaker''s emotional attitude, and assessive (`:word[assessive case]{id="cef6c3ff-f84c-5791-a616-f7ce11e7d0fb"}`) for the speaker''s evaluative judgment.'),
   ('b163d375-243d-54af-9586-0b496edb799b', 'valency', 'valency', 'function'::public.enum_category_type, 'VN'::public.enum_syllable_shape, 2, 'verb transitivity, voice (word-final VC on verbs)', 'word-final vc suffixes attached to predicate stems (`verb-op`) to turn any stem into a clause verb and specify how many core arguments it takes and how action flows between them.
 
-rather than relying on a standalone copula, `c1.02` distinguishes intransitive processes (`:word[intransitive process]{id="1e02cd4e-038b-5ff4-b63d-29a6e32888ec"}`), intransitive states or classifications (`:word[intransitive state]{id="949b658f-1601-538a-b807-f2ee7a25d4a9"}`), transitive or causative actions on an accusative object (`:word[transitive]{id="6adf6378-e3a0-5205-b6c0-b9c068de4e7f"}`), and comparative predicates (`:word[comparative]{key="ak"}`), which pair an `:word[nominative case]{id="e25a4cb8-2be1-5255-b5ec-577a4fa81228"}` comparee against an `:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}` standard using a `c1.10` degree marker on the parameter stem. reflexive (`:word[reflexive]{id="1f7bcd8d-f217-5ce3-b11f-43baeb20c646"}`) and reciprocal (`:word[reciprocal]{id="d63d7813-f24b-5198-9c1b-7ef667951e00"}`) voices handle self-directed and mutual actions.'),
-  ('26eb3447-0908-5d0e-89bb-494ff5e8925e', 'comparative', 'comparative', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 3, 'comparative predicates and degree comparison markers', ''),
-  ('62acc737-65b5-5f27-a264-e912ede991dd', 'aspect', 'aspect', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 4, 'internal event structure, boundedness, and temporal contour (verb/clause suffix)', 'optional cv suffixes (`verb-op`, or stem-internal for compositional participles) that locate an event in time and describe its internal temporal shape.
+rather than relying on a standalone copula, `c1.02` distinguishes intransitive processes (`:word[intransitive process]{key="uc"}`), intransitive states or classifications (`:word[intransitive state]{key="id"}`), transitive or causative actions on an accusative object (`:word[transitive]{id="6adf6378-e3a0-5205-b6c0-b9c068de4e7f"}`), and comparative predicates (`:word[comparative]{key="ak"}`), which pair an `:word[nominative case]{id="4a0e4b25-a653-5429-976f-fb7542113d1b"}` comparee against an `:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}` standard using a `c1.10` degree marker on the parameter stem. reflexive (`:word[reflexive]{id="1f7bcd8d-f217-5ce3-b11f-43baeb20c646"}`) and reciprocal (`:word[reciprocal]{id="d63d7813-f24b-5198-9c1b-7ef667951e00"}`) voices handle self-directed and mutual actions.'),
+  ('394baba5-3754-5692-8bf0-9a389fc81af1', 'syntax', 'syntax', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 3, 'structural and compositional glue (compounds, comparison, framing, names)', 'binary cv infixes (`x-op-y`) placed between two stems to define how the right-hand stem (`y`) modifies, coordinates with, blends into, or possesses the left-hand head (`x`).
+
+the eleven connectors divide into two groups:
+
+- general compounding and coordination: the compound head-modifier divider (`:word[compound divider]{id="e31da195-0674-513f-853b-453490145055"}`), symmetric coordination (`:word[and]{id="3e632490-4bbe-5d33-b223-b90dda1ed84a"}`), symmetric concept blending (`:word[concept blend]{id="aff282ec-b160-5089-9258-198ebc01cb74"}`), and the tail-specified general connector (`:word[grammar mark]{id="d9968079-ce20-59f6-ac6d-ca8961890792"}`), whose exact relation is defined by a single lexical root immediately following it (such as boolean logical connectives).
+- possessive infixes: alienable ownership (`:word[alienable possession]{id="3996fb67-1d9c-53e7-a9c6-679eaa2db17a"}`), inalienable body-part, kinship, or inherent relation (`:word[inalienable possession]{id="3e435053-e9dd-5360-b6b2-4d4b5a0b4694"}`), transient holding or use (`:word[transient possession]{id="1228397e-db56-5b4f-9b2d-9ab95065a388"}`), social or contextual association (`:word[associative possession]{id="607fda78-f52a-5e90-af3c-6943fe98bfd4"}`), abstract trait or state (`:word[abstract possession]{id="0510a69a-4fae-5974-a742-9dd0e252ce2e"}`), productive authorship (`:word[authorship possession]{id="41b000ba-65a0-5f23-868e-481672ed1c2c"}`), and depictive or topic possession (`:word[depictive possession]{id="97989628-b2a4-5917-8e3f-618d7125d718"}`).'),
+  ('e17d124d-c337-565b-8ffc-62c053f68165', 'possessive', 'possessive', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 4, 'possessive infixes (2-place: X-op-Y)', ''),
+  ('e813898f-2977-5195-b505-082ea2fd9f62', 'reference', 'reference', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 5, 'pronouns, demonstratives, and discourse pointer', 'cv nominal stems that track participants, anchor deixis, form questions, and link flat paratactic clauses without subclause nesting. because they function as nominal stems, they take `c1.01` case suffixes directly.
+
+the ten reference words cover four functions:
+
+- personal pronouns: clusivity-marking first person exclusive (`:word[1p exclusive]{id="50ca0dff-c69b-5231-9d31-81ae42ec97bb"}`) and inclusive (`:word[1p inclusive]{id="67c930c6-6865-503c-8508-a444b2d505d6"}`), second person (`:word[2p pronoun]{id="c3f8e865-004a-5cba-9711-a8edf5c360c5"}`), and proximate (`:word[3p proximate]{id="86ea196a-f489-5250-bb0c-321d7a154763"}`) vs. obviate (`:word[3p obviate]{id="acfc270d-e572-56bc-9ce5-237e7852450c"}`) third-person tracking.
+- variable and generic pronouns: interrogative (`:word[interrogative pronoun]{id="10a6bf38-7e44-5c9e-a514-30aa47d349d3"}`) and indefinite (`:word[indefinite pronoun]{id="9000fba9-c0a0-5e3a-98eb-9537744be05d"}`).
+- deixis: a compositional demonstrative base (`:word[demonstrative]{id="e37421ef-9acc-5daf-8829-4859f5baf457"}`) that combines with lexical roots for proximal, distal, person-anchored, or multi-dimensional pointing.
+- discourse pointers: anaphoric (`:word[anaphoric pointer]{id="5098cc14-0330-5210-a7c7-d78baee9f83e"}`) and cataphoric (`:word[cataphoric pointer]{key="mu"}`), which point to adjacent clauses and take `c1.01` cases to express complex inter-clausal relations.'),
+  ('c908a764-a385-56ec-beb9-99fdb53ea87c', 'numeral', 'numeral', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 6, 'base-6 numerals and base operator', 'cv numerals, quantifiers, and set-focus postfixes used for exact counting, mathematical expression, and scoping over sets. bare nouns carry general, number-neutral reference; `c1.08` markers attach only when count or set scope is needed.
+
+the twelve elements cover three related systems:
+
+- base-6 (senary) numerals: digits zero through five (`:word[zero]{id="dc64a80f-c912-5f60-91ae-d0ec545f0f81"}`, `:word[one]{id="c65d0663-7815-5103-81ce-cc7838eb5b3f"}`, `:word[two]{id="4f0b6790-adce-5fba-8d72-7f2f1f3ea435"}`, `:word[three]{id="c3286201-281e-5f61-bbb3-33fbed1e9098"}`, `:word[four]{id="3117f55c-ea7d-512e-b9b8-a07a70c13186"}`, `:word[five]{id="f1131332-268d-55d9-aa34-571d4d00542f"}`) and the positional base-6 multiplier operator (`:word[base six]{id="8b46df9a-8499-5801-ad90-e6d56b6326e1"}`, representing `*6^`).
+- set quantifiers: existential (`:word[existential quantifier]{id="558038c4-3e43-5378-9d34-357287c87405"}`), universal (`:word[universal quantifier]{id="97117179-2ee3-53f0-9f8c-992024bb7194"}`), and distributive (`:word[distributive quantifier]{id="c100410b-e597-54b1-965f-e263f173a5f6"}`).
+- scalar and set focus: exclusive focus (`:word[exclusive quantifier]{id="92d2e581-945e-5889-bbbe-410453c680b2"}`, restricting to a sole referent) and additive focus (`g08.12`, adding a referent to an existing set or expectation).'),
+  ('b31e8b05-04f3-5a04-8b6e-95a9ee94a8e3', 'quantifier', 'quantifier', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 7, 'grammatical quantifiers and scalar focus', ''),
+  ('d53ebcb9-45b3-5e05-b303-570c1837ab4f', 'degree', 'degree', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 8, 'scalar grading postfixes (1-place: X-op)', 'unary cv postfixes (`x-op`) attached inside stems to grade scalar dimensions or apply polarity and negation.
+
+the nine elements form two symmetric subsystems:
+
+- scalar grading: high (`:word[high degree]{id="e7cec3fc-79ab-5186-adec-d16f502bdd40"}`), moderate (`:word[moderate degree]{id="0ec3c826-f319-59eb-9e85-a773f8ca53bd"}`), low (`:word[low degree]{id="a8b00a75-f1cd-5e4e-8364-17a318e8c2ab"}`), zero or privative absence (`:word[absence]{id="3311f7b9-6b04-5ac3-b4be-76cc2bc33fc4"}`), excessive threshold (`:word[excessive degree]{id="43f54ca0-292b-55a4-ad3d-972290a77fc7"}`), and insufficient threshold (`:word[insufficient degree]{id="d653a852-6fb8-5785-b411-6fc71f618cec"}`). this lets neutral dimension roots express poles symmetrically without lexical markedness, and powers comparative clauses when paired with `:word[comparative]{key="ak"}` (`c1.02`).
+- polarity and negation: polar reversal or opposite (`:word[opposite]{id="d31e84cd-7f1c-5955-9814-c621e423d9e2"}`), neutral logical negation (`:word[negation]{id="dbe48495-fe88-5daa-a902-b83812006e37"}`), and alterity or other-than negation (`:word[other than]{id="a8d28f19-34a1-5a0f-9a15-ca71246dbe74"}`).'),
+  ('f6d72420-12f8-5645-9b1f-e2d3da970fc2', 'polarity', 'polarity', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 9, 'inverse, logical negation, and alterity postfixes', ''),
+  ('62acc737-65b5-5f27-a264-e912ede991dd', 'aspect', 'aspect', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 10, 'internal event structure, boundedness, and temporal contour (verb/clause suffix)', 'optional cv suffixes (`verb-op`, or stem-internal for compositional participles) that locate an event in time and describe its internal temporal shape.
 
 the category combines two complementary temporal axes:
 
@@ -167,14 +187,14 @@ the category combines two complementary temporal axes:
 - aspect (rank 2): perfective (`:word[perfective aspect]{id="ff772b30-b51e-5e7b-8aab-3bd906131af8"}`) for bounded wholes, imperfective (`:word[imperfective aspect]{id="813ae1bd-04ef-5590-83a6-43b14869698f"}`) for open-ended situations, progressive (`:word[progressive aspect]{id="ccd68f85-2a3e-5294-afac-ddbc0b128c41"}`) for actions actively underway at reference time, and habitual (`:word[habitual aspect]{id="6a93beac-a160-52c5-a494-dd81969dd57b"}`) for regular routines.
 
 unmarked clauses leave tense and aspect open to context.'),
-  ('c10d4c2a-7736-51bb-a2a8-5bafe3c808d9', 'modality', 'modality', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 5, 'desire, ability, obligation, necessity (verb/clause suffix)', 'optional cv suffixes (`verb-op`, or stem-internal for compositional participles) expressing volition, capability, obligation, possibility, or hypothetical framing toward an event.
+  ('c10d4c2a-7736-51bb-a2a8-5bafe3c808d9', 'modality', 'modality', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 11, 'desire, ability, obligation, necessity (verb/clause suffix)', 'optional cv suffixes (`verb-op`, or stem-internal for compositional participles) expressing volition, capability, obligation, possibility, or hypothetical framing toward an event.
 
 the nine modalities span three semantic domains:
 
 - volition and dynamic capability: desire (`:word[desire modality]{id="04690834-8b03-54ff-85a6-0534bf474d19"}`) and ability (`:word[ability modality]{id="abfd70a5-fe5d-5412-9464-9b46ce19ad71"}`).
 - deontic force: necessity (`:word[necessity modality]{id="27807bc3-a96c-5e8f-830a-a4dd59a49de7"}`), social or moral obligation (`:word[obligation modality]{id="b7b051fe-de43-504a-a6d6-f3fdc017b42e"}`), advisability (`:word[advisability modality]{id="5b10ec34-7e96-5e94-b209-b96cd7ccf484"}`), and permission (`:word[permission modality]{id="fdafd9cb-7736-5241-b95e-7ca7e0d7cfee"}`).
 - epistemic and irrealis framing: prediction (`:word[prediction modality]{id="ef9346ab-edeb-5531-936c-52dc3938c99d"}`), possibility (`:word[possibility modality]{id="9540b220-92bd-56ed-9cd4-841fb08624d3"}`), and hypothetical or counterfactual (`:word[hypothetical modality]{id="91030546-ebbd-57a3-918f-bfd084c96f66"}`).'),
-  ('9357bc78-6071-5853-9183-f51c0de9d6e7', 'evidential', 'evidential', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 6, 'information source (verb/clause suffix)', 'optional cv suffixes (`verb-op`) declaring how the speaker knows the information asserted in the clause. unmarked clauses omit source specification.
+  ('9357bc78-6071-5853-9183-f51c0de9d6e7', 'evidential', 'evidential', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 12, 'information source (verb/clause suffix)', 'optional cv suffixes (`verb-op`) declaring how the speaker knows the information asserted in the clause. unmarked clauses omit source specification.
 
 the seven evidentials divide epistemic territory into three branches:
 
@@ -183,41 +203,15 @@ the seven evidentials divide epistemic territory into three branches:
 - secondhand knowledge: informal spoken report or hearsay (`:word[reportative evidential]{id="cc22254d-f39d-511f-9ff3-3195077d7c90"}`) and trusted expertise, reputable sources, or established common knowledge (`:word[authoritative evidential]{id="35e2e2a0-98ec-5667-8dcd-2863578ad0bb"}`).
 
 evidentials strictly encode information source; emotional reaction and evaluative skepticism are kept orthogonal in `c1.01` (`:word[affective case]{id="98980b3b-3780-5f18-99f5-2ae5cbbf3900"}` affective and `:word[assessive case]{id="cef6c3ff-f84c-5791-a616-f7ce11e7d0fb"}` assessive).'),
-  ('17e89a2e-f11b-59e4-8665-105b7a29b969', 'mood', 'mood', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 7, 'speech acts, questions, commands, interactionals (clause/standalone)', 'cv markers that govern the illocutionary force of a clause or manage live conversational turn-taking. declarative statements are unmarked.
+  ('17e89a2e-f11b-59e4-8665-105b7a29b969', 'mood', 'mood', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 13, 'clause illocutionary force: commands and questions', 'cv markers that govern the illocutionary force of a clause or manage live conversational turn-taking. declarative statements are unmarked.
 
 the eight elements split into two syntactic behaviors:
 
 - clause-attaching speech acts: imperative and hortative (`:word[imperative mood]{id="2b12bb5a-78db-5138-9244-f04ce0861f83"}`), prohibitive (`:word[prohibitive mood]{id="b74f6091-162f-50c7-8101-a8ef31919fbd"}`), polar yes/no question (`:word[polar question]{id="1d29ff39-6f67-568d-afb5-871b938d2bf2"}`), and content question (`:word[content question]{id="81326007-b85c-5d13-85dc-d32d36b6692d"}`, pairing with the interrogative pronoun `:word[interrogative pronoun]{id="10a6bf38-7e44-5c9e-a514-30aa47d349d3"}` in `c1.07`).
 - standalone conversational interactionals: affirmative (`:word[affirmative]{id="08ef4a42-b227-52e3-b5f6-7e10b151b9ae"}`), negative (`:word[negative]{id="dd7679be-81da-50a3-9b5a-db05351b2a45"}`), social greeting or closing (`:word[greeting]{id="14fa7cb0-6eef-5432-8492-af75ad4f727b"}`), and compliant acceptance (`:word[compliant]{id="97ef4b7d-7f55-5271-8931-d857bf09c9ba"}`).'),
-  ('e813898f-2977-5195-b505-082ea2fd9f62', 'reference', 'reference', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 8, 'pronouns, demonstratives, discourse pointers', 'cv nominal stems that track participants, anchor deixis, form questions, and link flat paratactic clauses without subclause nesting. because they function as nominal stems, they take `c1.01` case suffixes directly.
-
-the ten reference words cover four functions:
-
-- personal pronouns: clusivity-marking first person exclusive (`:word[1p exclusive]{id="50ca0dff-c69b-5231-9d31-81ae42ec97bb"}`) and inclusive (`:word[1p inclusive]{id="67c930c6-6865-503c-8508-a444b2d505d6"}`), second person (`:word[2p pronoun]{id="c3f8e865-004a-5cba-9711-a8edf5c360c5"}`), and proximate (`:word[3p proximate]{id="86ea196a-f489-5250-bb0c-321d7a154763"}`) vs. obviate (`:word[3p obviate]{id="acfc270d-e572-56bc-9ce5-237e7852450c"}`) third-person tracking.
-- variable and generic pronouns: interrogative (`:word[interrogative pronoun]{id="10a6bf38-7e44-5c9e-a514-30aa47d349d3"}`) and indefinite (`:word[indefinite pronoun]{id="9000fba9-c0a0-5e3a-98eb-9537744be05d"}`).
-- deixis: a compositional demonstrative base (`:word[demonstrative]{id="e37421ef-9acc-5daf-8829-4859f5baf457"}`) that combines with lexical roots for proximal, distal, person-anchored, or multi-dimensional pointing.
-- discourse pointers: anaphoric (`:word[anaphoric pointer]{id="5098cc14-0330-5210-a7c7-d78baee9f83e"}`) and cataphoric (`:word[cataphoric pointer]{id="d96f8756-2d11-5379-b518-df0eb58553d9"}`), which point to adjacent clauses and take `c1.01` cases to express complex inter-clausal relations.'),
-  ('ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'quantity', 'quantity', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 9, 'numerals (base-6) and grammatical quantifiers', 'cv numerals, quantifiers, and set-focus postfixes used for exact counting, mathematical expression, and scoping over sets. bare nouns carry general, number-neutral reference; `c1.08` markers attach only when count or set scope is needed.
-
-the twelve elements cover three related systems:
-
-- base-6 (senary) numerals: digits zero through five (`:word[zero]{id="dc64a80f-c912-5f60-91ae-d0ec545f0f81"}`, `:word[one]{id="c65d0663-7815-5103-81ce-cc7838eb5b3f"}`, `:word[two]{id="4f0b6790-adce-5fba-8d72-7f2f1f3ea435"}`, `:word[three]{id="c3286201-281e-5f61-bbb3-33fbed1e9098"}`, `:word[four]{id="3117f55c-ea7d-512e-b9b8-a07a70c13186"}`, `:word[five]{id="f1131332-268d-55d9-aa34-571d4d00542f"}`) and the positional base-6 multiplier operator (`:word[base six]{id="8b46df9a-8499-5801-ad90-e6d56b6326e1"}`, representing `*6^`).
-- set quantifiers: existential (`:word[existential quantifier]{id="558038c4-3e43-5378-9d34-357287c87405"}`), universal (`:word[universal quantifier]{id="97117179-2ee3-53f0-9f8c-992024bb7194"}`), and distributive (`:word[distributive quantifier]{id="c100410b-e597-54b1-965f-e263f173a5f6"}`).
-- scalar and set focus: exclusive focus (`:word[exclusive quantifier]{id="92d2e581-945e-5889-bbbe-410453c680b2"}`, restricting to a sole referent) and additive focus (`g08.12`, adding a referent to an existing set or expectation).'),
-  ('ce2a8869-bbf8-5fb9-a4ba-b0e67d420e52', 'connector', 'connector', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 10, 'word-building linkers (2-place: X-op-Y)', 'binary cv infixes (`x-op-y`) placed between two stems to define how the right-hand stem (`y`) modifies, coordinates with, blends into, or possesses the left-hand head (`x`).
-
-the eleven connectors divide into two groups:
-
-- general compounding and coordination: the compound head-modifier divider (`:word[compound divider]{id="e31da195-0674-513f-853b-453490145055"}`), symmetric coordination (`:word[and]{id="3e632490-4bbe-5d33-b223-b90dda1ed84a"}`), symmetric concept blending (`:word[concept blend]{id="aff282ec-b160-5089-9258-198ebc01cb74"}`), and the tail-specified general connector (`:word[grammar mark]{id="d9968079-ce20-59f6-ac6d-ca8961890792"}`), whose exact relation is defined by a single lexical root immediately following it (such as boolean logical connectives).
-- possessive infixes: alienable ownership (`:word[alienable possession]{id="3996fb67-1d9c-53e7-a9c6-679eaa2db17a"}`), inalienable body-part, kinship, or inherent relation (`:word[inalienable possession]{id="3e435053-e9dd-5360-b6b2-4d4b5a0b4694"}`), transient holding or use (`:word[transient possession]{id="1228397e-db56-5b4f-9b2d-9ab95065a388"}`), social or contextual association (`:word[associative possession]{id="607fda78-f52a-5e90-af3c-6943fe98bfd4"}`), abstract trait or state (`:word[abstract possession]{id="0510a69a-4fae-5974-a742-9dd0e252ce2e"}`), productive authorship (`:word[authorship possession]{id="41b000ba-65a0-5f23-868e-481672ed1c2c"}`), and depictive or topic possession (`:word[depictive possession]{id="97989628-b2a4-5917-8e3f-618d7125d718"}`).'),
-  ('e17d124d-c337-565b-8ffc-62c053f68165', 'possessive', 'possessive', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 11, 'possessive infixes (2-place: X-op-Y)', ''),
-  ('d53ebcb9-45b3-5e05-b303-570c1837ab4f', 'degree', 'degree', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 12, 'scale, grading, and polarity postfixes (1-place: X-op)', 'unary cv postfixes (`x-op`) attached inside stems to grade scalar dimensions or apply polarity and negation.
-
-the nine elements form two symmetric subsystems:
-
-- scalar grading: high (`:word[high degree]{id="e7cec3fc-79ab-5186-adec-d16f502bdd40"}`), moderate (`:word[moderate degree]{id="0ec3c826-f319-59eb-9e85-a773f8ca53bd"}`), low (`:word[low degree]{id="a8b00a75-f1cd-5e4e-8364-17a318e8c2ab"}`), zero or privative absence (`:word[absence]{id="3311f7b9-6b04-5ac3-b4be-76cc2bc33fc4"}`), excessive threshold (`:word[excessive degree]{id="43f54ca0-292b-55a4-ad3d-972290a77fc7"}`), and insufficient threshold (`:word[insufficient degree]{id="d653a852-6fb8-5785-b411-6fc71f618cec"}`). this lets neutral dimension roots express poles symmetrically without lexical markedness, and powers comparative clauses when paired with `:word[comparative]{key="ak"}` (`c1.02`).
-- polarity and negation: polar reversal or opposite (`:word[opposite]{id="d31e84cd-7f1c-5955-9814-c621e423d9e2"}`), neutral logical negation (`:word[negation]{id="dbe48495-fe88-5daa-a902-b83812006e37"}`), and alterity or other-than negation (`:word[other than]{id="a8d28f19-34a1-5a0f-9a15-ca71246dbe74"}`).'),
-  ('c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'derivation', 'derivation', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 13, 'phase, configuration, participant, and framing postfixes (1-place: X-op)', 'unary cv postfixes (`x-op`) attached inside stems to shift an entity''s phase, configuration, participant focus, or metalinguistic framing.
+  ('4dfe8b5c-eaa1-552c-899c-97e7b9f314fe', 'interactional', 'interactional', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 14, 'standalone conversational responses and greetings', ''),
+  ('b32af7e4-143a-5ea2-93de-94806dfb6e14', 'logical-connective', 'logical-connective', 'function'::public.enum_category_type, 'CVN'::public.enum_syllable_shape, 15, '2-place logical truth gates (conjunction, disjunction, implication, etc.)', ''),
+  ('c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'derivation', 'derivation', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 16, 'phase, configuration, and participant postfixes (1-place: X-op)', 'unary cv postfixes (`x-op`) attached inside stems to shift an entity''s phase, configuration, participant focus, or metalinguistic framing.
 
 the ten elements cover four derivational operations:
 
@@ -225,7 +219,8 @@ the ten elements cover four derivational operations:
 - configuration: proximal portion or slice of a whole (`:word[portion]{id="c0c31010-d64e-5611-8566-f6e2bcfaef9a"}`) and coalescent collective or unified group (`:word[coalescent]{id="1f77c762-9602-5f46-af19-ad658ab1baea"}`).
 - participant conversion: converting a process stem to refer to its patient or target (`:word[process target]{id="e58fbe61-4a83-5138-ba99-4da7fee40042"}`) or its domain-neutral agent or doer (`:word[process agent]{id="f0ae6d78-857f-5fba-98f9-a36884ec80ee"}`).
 - framing and essence: proper name or loanword marker (`:word[name marker]{id="6bb07cdf-4752-5ebb-bc8d-19560088e529"}`), representative essence for fictional, imagined, or depicted entities (`:word[representative]{id="8a155e1f-6171-55dd-a81f-c8c989782992"}`), and explicit within-domain figurative metaphor (`:word[metaphor]{id="c2c81e5d-3343-50e8-a8ed-7f9cb16b10f1"}`).'),
-  ('7471aee6-bc79-5688-8d14-06487e7b0092', 'domain', 'domain', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 14, 'the 8 ontological domain-shifting postfixes (1-place: X-op)', 'the eight unary cv postfixes (`x-op`) that shift a lexical stem out of its default home domain and into one of the eight ontological domains (`c2.01–c2.08`).
+  ('85bd5a3d-047f-509c-8c58-f48a13f8c29a', 'framing', 'framing', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 17, 'representative, fictional, and metaphorical framing postfixes', ''),
+  ('7471aee6-bc79-5688-8d14-06487e7b0092', 'domain', 'domain', 'function'::public.enum_category_type, 'CV'::public.enum_syllable_shape, 18, 'the 8 ontological domain-shifting postfixes (1-place: X-op)', 'the eight unary cv postfixes (`x-op`) that shift a lexical stem out of its default home domain and into one of the eight ontological domains (`c2.01–c2.08`).
 
 each suffix maps one-to-one onto a lexical domain: natural-world (`:word[natural-world domain]{id="fcb212b3-0e1e-5db0-925c-b365d9d967bd"}` -> `c2.01`), biology (`:word[biology domain]{id="f8cb7f41-110d-50a3-9a03-693235323509"}` -> `c2.02`), motion (`:word[motion domain]{id="1fb9cead-5de8-5e6c-89b6-4b7a122adf49"}` -> `c2.03`), artifact (`:word[artifact domain]{id="57d2e8d5-c329-5c52-b24a-85f68f414a2b"}` -> `c2.04`), sense (`:word[sense domain]{id="f1ddadfb-3b51-593e-bc23-ffcfd2da8364"}` -> `c2.05`), mind (`:word[mind domain]{id="e7e8bf15-4b45-57dc-ab58-d89507b336c5"}` -> `c2.06`), society (`:word[society domain]{id="827905f9-c25c-53a8-9b56-d9cb41dc9103"}` -> `c2.07`), and form (`:word[form domain]{id="f7d8e5ef-3957-5941-98a0-398d961132d7"}` -> `c2.08`). attaching a domain postfix projects a root''s core image-schema into a new conceptual realm, acting as a systematic metaphor and derivation engine. domain postfixes are omitted when a root is used in its default domain.'),
   ('90af59ae-84af-5f20-b074-b57f41dc949d', 'natural-world', 'natural-world', 'content'::public.enum_category_type, 'CVN'::public.enum_syllable_shape, 1, 'physical world, materials, elements, weather', 'lexical roots for the non-living physical world, raw materials, substances, chemical elements, states of matter, geological terrain, celestial bodies, and weather phenomena (for example: stone, water, fire, air, metal, clay, rain, wind, star). targeted by the matter domain postfix `:word[natural-world domain]{id="fcb212b3-0e1e-5db0-925c-b365d9d967bd"}` (`g12.01`).'),
@@ -235,34 +230,34 @@ each suffix maps one-to-one onto a lexical domain: natural-world (`:word[natural
   ('e28244f1-d460-56bd-8da0-ab08fed59bf2', 'sense', 'sense', 'content'::public.enum_category_type, 'CVN'::public.enum_syllable_shape, 5, 'perception, sensory qualities, textures, evaluation', 'lexical roots for sensory perception, physical qualities, colors, luminance, sound, taste, smell, tactile textures, thermal states, and aesthetic or functional evaluations (for example: see, hear, sound, color, cold, sweet, clean, strong, good, bad). targeted by the sense domain postfix `:word[sense domain]{id="f1ddadfb-3b51-593e-bc23-ffcfd2da8364"}` (`g12.05`).'),
   ('757367af-5743-5580-964c-2e1de75def6b', 'mind', 'mind', 'content'::public.enum_category_type, 'CVN'::public.enum_syllable_shape, 6, 'cognition, emotion, volition, internal states', 'lexical roots for cognition, emotion, mood, volition, memory, attention, imagination, beliefs, and internal psychological states (for example: feel, know, control, love, fear, play, sacred, think, decide, dream). targeted by the mind domain postfix `:word[mind domain]{id="e7e8bf15-4b45-57dc-ab58-d89507b336c5"}` (`g12.06`).'),
   ('4da5a38b-7a34-5604-b59e-818f2ea65d5c', 'society', 'society', 'content'::public.enum_category_type, 'CVN'::public.enum_syllable_shape, 7, 'society, kinship, culture, communication, art', 'lexical roots for people, social roles, kinship, community, culture, communication, language, writing, art, custom, cooperation, conflict, and exchange (for example: person, parent, group, speak, name, symbol, custom, trade). targeted by the society domain postfix `:word[society domain]{id="827905f9-c25c-53a8-9b56-d9cb41dc9103"}` (`g12.07`).'),
-  ('285bfdac-d159-579a-a044-df4c2583277f', 'abstract-forms-relations', 'abstract-forms-relations', 'content'::public.enum_category_type, 'CVN'::public.enum_syllable_shape, 8, 'space, geometry, time, quantity, abstract relations', 'lexical roots for space, geometry, dimensions, relative position, boundaries, time, cycles, quantity, order, systems, patterns, and abstract relations (for example: size, time, center, front, back, edge, top, bottom, round, block, same, different, number). targeted by the form domain postfix `:word[form domain]{id="f7d8e5ef-3957-5941-98a0-398d961132d7"}` (`g12.08`).');
+  ('67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'form-relation-abstract', 'form-relation-abstract', 'content'::public.enum_category_type, 'CVN'::public.enum_syllable_shape, 8, 'space, geometry, time, quantity, abstract relations', 'lexical roots for space, geometry, dimensions, relative position, boundaries, time, cycles, quantity, order, systems, patterns, and abstract relations (for example: size, time, center, front, back, edge, top, bottom, round, block, same, different, number). targeted by the form domain postfix `:word[form domain]{id="f7d8e5ef-3957-5941-98a0-398d961132d7"}` (`g12.08`).');
 
 insert into public.words (id, category_id, spelling, definition, expanded_md, origins, derivation, sort_order) values
-  ('e25a4cb8-2be1-5255-b5ec-577a4fa81228', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'es', array['nominative case', 'volitional agent', 'actor', 'comparee']::text[], 'volitional agent, actor, or comparee. marks the deliberate initiator of an action or the subject being evaluated in a comparison.
+  ('4a0e4b25-a653-5429-976f-fb7542113d1b', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'en', array['nominative case', 'volitional agent', 'actor', 'comparee']::text[], 'volitional agent, actor, or comparee. marks the deliberate initiator of an action or the subject being evaluated in a comparison.
 
 - **agent**: activated with transitive (`:word[transitive]{id="6adf6378-e3a0-5205-b6c0-b9c068de4e7f"}`) verbs. marks the volitional doer acting upon an accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) object.
-- **actor**: activated with intransitive process (`:word[intransitive process]{id="1e02cd4e-038b-5ff4-b63d-29a6e32888ec"}`) verbs. marks a volitional performer of a self-contained action (e.g. walking, running). contrasts with accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) for non-volitional processes and experiencer (`:word[experiencer case]{id="21fde7d2-0cba-5d69-8158-145255ec887b"}`) for involuntary sensations.
+- **actor**: activated with intransitive process (`:word[intransitive process]{key="uc"}`) verbs. marks a volitional performer of a self-contained action (e.g. walking, running). contrasts with accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) for non-volitional processes and experiencer (`:word[experiencer case]{id="21fde7d2-0cba-5d69-8158-145255ec887b"}`) for involuntary sensations.
 - **comparee**: activated with comparative (`:word[comparative]{key="ak"}`) verbs. marks the entity being measured against the accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) standard.', '', NULL, 1),
   ('d8abb6b9-de37-5da9-b0e0-1ab46663df9a', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'om', array['accusative case', 'patient', 'theme', 'transferred or perceived object', 'non-volitional stative/process subject', 'standard of comparison (''than'')']::text[], 'patient, theme, non-volitional intransitive subject, or standard of comparison. serves as the primary undergoer macro-role, with the verb determining the exact sub-meaning.
 
 - **patient**: activated with transitive (`:word[transitive]{id="6adf6378-e3a0-5205-b6c0-b9c068de4e7f"}`) action or change verbs. marks an entity physically impacted, altered, created, or destroyed.
 - **theme.transferred**: activated with transfer, exchange, or communication verbs (e.g. give, send, buy, sell, trade). marks the item moved, conveyed, or targeted in the exchange, while the receiver takes recipient (`:word[recipient case]{id="385c3f78-c09a-587b-9c5e-393314e9abd4"}`).
 - **theme.stimulus**: activated with sensory, emotional, or cognitive verbs paired with an experiencer (`:word[experiencer case]{id="21fde7d2-0cba-5d69-8158-145255ec887b"}`). marks the object perceived, felt toward, or thought of.
-- **subject.stative**: activated with intransitive state (`:word[intransitive state]{id="949b658f-1601-538a-b807-f2ee7a25d4a9"}`) verbs. marks the entity holding a quality, identity, or static condition.
-- **subject.process**: activated with intransitive process (`:word[intransitive process]{id="1e02cd4e-038b-5ff4-b63d-29a6e32888ec"}`) verbs when the subject lacks volition. marks an entity passively undergoing a process or motion (e.g. a river flowing, ice melting, a person falling).
-- **standard**: activated with comparative (`:word[comparative]{key="ak"}`) verbs. marks the benchmark (''than'' object) against which the nominative (`:word[nominative case]{id="e25a4cb8-2be1-5255-b5ec-577a4fa81228"}`) comparee is measured.
+- **subject.stative**: activated with intransitive state (`:word[intransitive state]{key="id"}`) verbs. marks the entity holding a quality, identity, or static condition.
+- **subject.process**: activated with intransitive process (`:word[intransitive process]{key="uc"}`) verbs when the subject lacks volition. marks an entity passively undergoing a process or motion (e.g. a river flowing, ice melting, a person falling).
+- **standard**: activated with comparative (`:word[comparative]{key="ak"}`) verbs. marks the benchmark (''than'' object) against which the nominative (`:word[nominative case]{id="4a0e4b25-a653-5429-976f-fb7542113d1b"}`) comparee is measured.
 - **clause.object**: activated when attached to a discourse pointer (`this-after` or `that-before`) with a speech, perception, or cognition verb. embeds the referenced clause as the direct object.', '', NULL, 2),
   ('21fde7d2-0cba-5d69-8158-145255ec887b', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'et', array['experiencer case', 'conscious perceiver', 'feeler', 'mental', 'emotional', 'or sensory state holder']::text[], 'conscious perceiver, feeler, or mental and sensory state holder.
 
-- **perception**: activated with sensory verbs (e.g. see, hear, smell, feel) with an accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) stimulus. marks involuntary or receptive perception, contrasting with nominative (`:word[nominative case]{id="e25a4cb8-2be1-5255-b5ec-577a4fa81228"}`) for deliberate observation (e.g. looking at, listening to).
+- **perception**: activated with sensory verbs (e.g. see, hear, smell, feel) with an accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) stimulus. marks involuntary or receptive perception, contrasting with nominative (`:word[nominative case]{id="4a0e4b25-a653-5429-976f-fb7542113d1b"}`) for deliberate observation (e.g. looking at, listening to).
 - **emotion**: activated with emotional or cognitive verbs (e.g. fear, love, enjoy, remember). marks the conscious feeler or thinker.
-- **sensation**: activated with intransitive state (`:word[intransitive state]{id="949b658f-1601-538a-b807-f2ee7a25d4a9"}`) or process (`:word[intransitive process]{id="1e02cd4e-038b-5ff4-b63d-29a6e32888ec"}`) verbs describing internal bodily or mental conditions (e.g. cold, tired, hungry). contrasts with accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) to distinguish felt experience (''i am cold'') from objective physical state (''the water is cold'').', '', NULL, 3),
+- **sensation**: activated with intransitive state (`:word[intransitive state]{key="id"}`) or process (`:word[intransitive process]{key="uc"}`) verbs describing internal bodily or mental conditions (e.g. cold, tired, hungry). contrasts with accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) to distinguish felt experience (''i am cold'') from objective physical state (''the water is cold'').', '', NULL, 3),
   ('385c3f78-c09a-587b-9c5e-393314e9abd4', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'os', array['recipient case', 'dative', 'receiver of transfer or communication']::text[], 'dative receiver of transfer or communication.
 
 - **transfer**: activated with physical transfer or transaction verbs (e.g. give, hand, send, sell). marks the animate or institutional party receiving the accusative (`:word[accusative case]{id="d8abb6b9-de37-5da9-b0e0-1ab46663df9a"}`) theme.
 - **communication**: activated with speech, signaling, or demonstration verbs (e.g. tell, ask, show). marks the addressee receiving the message or information.
 
-contrasts with allative (`:word[allative case]{id="dc223dd5-2e74-55be-b59f-a7de7a1b1f87"}`), which marks spatial endpoints or inanimate destinations rather than a receiving party.', '', NULL, 4),
+contrasts with allative (`:word[allative case]{id="092e7260-a8e2-5821-b487-78c67d5d9a19"}`), which marks spatial endpoints or inanimate destinations rather than a receiving party.', '', NULL, 4),
   ('bf8b909b-6216-5097-bf8b-ba4df8eee5de', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'on', array['beneficiary case', 'for the benefit of', 'beneficiary']::text[], 'marks a participant who benefits from the clause.
 
 - **benefit**: activated with any action or state verb. marks the entity for whose advantage, well-being, or sake the event occurs (''for the benefit of'').
@@ -278,13 +273,13 @@ never used for physical containment (use locative `:word[locative case]{id="9b70
 - **spatial**: activated with place, surface, or container nouns. marks static physical position without motion toward or away.
 - **temporal**: activated with time nouns (e.g. day, night, noon, winter). marks the point or window in time when the event occurs.
 - **discourse.concurrent**: activated when attached to a discourse pointer (`that-before`). links two clauses as simultaneous (''meanwhile, at that same time'').', '', NULL, 7),
-  ('352693c2-013f-5a0f-a91f-064199682539', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'ac', array['ablative case', 'from', 'origin', 'source', 'since', 'starting point in space', 'time', 'or state']::text[], 'starting point in space, time, or state (''from, origin, source, since'').
+  ('9254295c-82d8-5f2c-b81c-656b0e2dadc1', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'ol', array['ablative case', 'from', 'origin', 'source', 'since', 'starting point in space', 'time', 'or state']::text[], 'starting point in space, time, or state (''from, origin, source, since'').
 
 - **spatial.origin**: activated with motion or transfer verbs with place nouns. marks the point of departure or physical source.
 - **temporal.start**: activated with time nouns. marks the starting boundary in time (''since, starting from'').
 - **state.origin**: activated with change or transformation verbs. marks the initial state or material from which something transforms.
 - **discourse.sequence**: activated when attached to a discourse pointer (`that-before`). links two clauses sequentially (''after that, and then, since then'').', '', NULL, 8),
-  ('dc223dd5-2e74-55be-b59f-a7de7a1b1f87', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'an', array['allative case', 'to', 'toward', 'destination', 'until', 'into', 'endpoint in space', 'time', 'state', 'or exchange gain']::text[], 'endpoint in space, time, state, or exchange (''to, toward, destination, until, into'').
+  ('092e7260-a8e2-5821-b487-78c67d5d9a19', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'er', array['allative case', 'to', 'toward', 'destination', 'until', 'into', 'endpoint in space', 'time', 'state', 'or exchange gain']::text[], 'endpoint in space, time, state, or exchange (''to, toward, destination, until, into'').
 
 - **spatial.destination**: activated with motion or placement verbs with place nouns. marks the physical target or arrival point.
 - **spatial.direction**: activated with orientation or aimed verbs (e.g. face, shout, swing). marks direction without implying physical arrival or impact.
@@ -318,7 +313,7 @@ contrasts with consumptive (`:word[consumptive case]{id="116cea31-d265-5ff6-a627
 
 - **companion**: activated with animate nouns. marks someone participating alongside another argument in the clause.
 - **accompaniment**: activated with inanimate nouns. marks an item carried, worn, or present alongside without serving as a tool (e.g. arriving with a bag, tea with milk).', '', NULL, 14),
-  ('0f6a134e-7518-5826-9275-bdb156416b94', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'un', array['abessive case', 'without', 'lacking', 'absent', 'except for', 'excluding (exclusory)']::text[], 'absence, lack, or exclusion (''without, lacking, except for, excluding'').
+  ('161bee72-9052-5ca2-bdb2-22ed016496d8', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'uz', array['abessive case', 'without', 'lacking', 'absent', 'except for', 'excluding (exclusory)']::text[], 'absence, lack, or exclusion (''without, lacking, except for, excluding'').
 
 - **absence**: activated with any verb and a missing participant, tool, or feature (''without a map, lacking salt'').
 - **exclusory**: activated in clauses containing universal or group quantifiers (e.g. all, everyone, every day). marks the member excluded from the set (''except for sam, excluding sunday'').', '', NULL, 15),
@@ -327,7 +322,7 @@ contrasts with consumptive (`:word[consumptive case]{id="116cea31-d265-5ff6-a627
 - **fuel**: activated with machine, process, or biological verbs. marks power or fuel burned to run the action (''runs on gas, runs on three hours of sleep'').
 - **material**: activated with crafting, cooking, or building verbs. marks raw ingredients or single-use supplies consumed into the result (''baked bread using flour, painted using two cans'').
 - **expenditure**: activated with effortful verbs with time, energy, or life nouns. marks finite personal or collective resources spent (''wrote it spending two hours, won at the cost of ten lives'').
-- **trade.away**: activated with incoming or symmetric exchange verbs (e.g. buy, take, rent, trade). marks the price or item surrendered in exchange (''bought bread for five coins'', ''traded a coat for a hat''). contrasts with allative (`:word[allative case]{id="dc223dd5-2e74-55be-b59f-a7de7a1b1f87"}`), which marks the item gained when selling.
+- **trade.away**: activated with incoming or symmetric exchange verbs (e.g. buy, take, rent, trade). marks the price or item surrendered in exchange (''bought bread for five coins'', ''traded a coat for a hat''). contrasts with allative (`:word[allative case]{id="092e7260-a8e2-5821-b487-78c67d5d9a19"}`), which marks the item gained when selling.
 - **sustenance**: activated with survival or feeding verbs. marks what an organism lives on (''survives on leaves'').', '', NULL, 16),
   ('42a29063-dd2a-5ca8-be66-1e70c5d1f7a7', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'ot', array['causal case', 'because of', 'caused by', 'therefore', 'realized cause or reason']::text[], 'realized cause or reason (''because of, caused by, therefore''). reason quartet 1/4.
 
@@ -371,12 +366,54 @@ contrasts with manner (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838
   ('cef6c3ff-f84c-5791-a616-f7ce11e7d0fb', 'c25a84b8-5430-5793-a92d-80ed6d1ca3a4', 'ic', array['assessive case', 'speaker''s evaluation', 'judgment', 'or assessment of clause']::text[], 'speaker''s intellectual evaluation or judgment of the clause.
 
 - **evaluation**: activated with value, truth, or judgment nouns. expresses the speaker''s appraisal of the entire event (''fortunately, strangely, rightly, obviously''). frames the clause from the outside.', '', NULL, 26),
-  ('1e02cd4e-038b-5ff4-b63d-29a6e32888ec', 'b163d375-243d-54af-9586-0b496edb799b', 'uc', array['intransitive process', 'marks intransitive process verb (SV)']::text[], '', '', NULL, 1),
-  ('949b658f-1601-538a-b807-f2ee7a25d4a9', 'b163d375-243d-54af-9586-0b496edb799b', 'id', array['intransitive state', 'marks intransitive state predicate (SV)']::text[], '', '', NULL, 2),
-  ('6adf6378-e3a0-5205-b6c0-b9c068de4e7f', 'b163d375-243d-54af-9586-0b496edb799b', 'at', array['transitive', 'action on object (AVO)', 'marks causative or transitive action on accusative object']::text[], '', '', NULL, 3),
-  ('f7c4e2ab-efd5-5555-b90d-639860e42e3d', '26eb3447-0908-5d0e-89bb-494ff5e8925e', NULL, array['comparative', 'compares comparee (-es) to standard (-om)', 'marks comparative predicate (e.g. [size]-la-ak = is bigger than)']::text[], '', '', NULL, 1),
-  ('1f7bcd8d-f217-5ce3-b11f-43baeb20c646', 'b163d375-243d-54af-9586-0b496edb799b', 'ul', array['reflexive', 'acts on self', 'subject acts upon itself']::text[], '', '', NULL, 4),
-  ('d63d7813-f24b-5198-9c1b-7ef667951e00', 'b163d375-243d-54af-9586-0b496edb799b', 'uk', array['reciprocal', 'acts on each other', 'subjects act mutually upon one another']::text[], '', '', NULL, 5),
+  ('13f32cf4-6613-502c-980f-6a538b3fefda', 'b163d375-243d-54af-9586-0b496edb799b', 'ed', array['intransitive', 'marks intransitive verb or predicate (SV)']::text[], '', '', NULL, 1),
+  ('6adf6378-e3a0-5205-b6c0-b9c068de4e7f', 'b163d375-243d-54af-9586-0b496edb799b', 'at', array['transitive', 'action on object (AVO)', 'marks causative or transitive action on accusative object']::text[], '', '', NULL, 2),
+  ('1f7bcd8d-f217-5ce3-b11f-43baeb20c646', 'b163d375-243d-54af-9586-0b496edb799b', 'ul', array['reflexive', 'acts on self', 'subject acts upon itself']::text[], '', '', NULL, 3),
+  ('d63d7813-f24b-5198-9c1b-7ef667951e00', 'b163d375-243d-54af-9586-0b496edb799b', 'uk', array['reciprocal', 'acts on each other', 'subjects act mutually upon one another']::text[], '', '', NULL, 4),
+  ('f7c4e2ab-efd5-5555-b90d-639860e42e3d', '394baba5-3754-5692-8bf0-9a389fc81af1', NULL, array['comparative', 'separates the compared property from the degree marker in a verb statement (e.g. alice (en) bob (om) tall (comparative) (la) (at) = alice is taller than bob)']::text[], '', '', NULL, 1),
+  ('e31da195-0674-513f-853b-453490145055', '394baba5-3754-5692-8bf0-9a389fc81af1', 'pi', array['compound divider', 'pi divider of general compound', 'links head (left) to modifier group (right)', '2-place infix']::text[], '', '', NULL, 2),
+  ('3e632490-4bbe-5d33-b223-b90dda1ed84a', '394baba5-3754-5692-8bf0-9a389fc81af1', 'ge', array['and', 'general coordinate insertion between two subjects or terms']::text[], '', '', NULL, 3),
+  ('aff282ec-b160-5089-9258-198ebc01cb74', '394baba5-3754-5692-8bf0-9a389fc81af1', 've', array['concept blend', 'merges two semantic clouds symmetrically', '2-place infix']::text[], '', '', NULL, 4),
+  ('d9968079-ce20-59f6-ac6d-ca8961890792', '394baba5-3754-5692-8bf0-9a389fc81af1', 'bi', array['grammar mark', 'marks a grammatical word that has its nature defined by the root word immediately following it', 'used with logical connectives']::text[], '', '', NULL, 5),
+  ('6bb07cdf-4752-5ebb-bc8d-19560088e529', '394baba5-3754-5692-8bf0-9a389fc81af1', 'ya', array['name marker', 'proper name marker', 'marks preceding stem as a proper name or loanword']::text[], '', '', NULL, 6),
+  ('df2215c8-36a7-50e5-955b-af91d5edc62c', '394baba5-3754-5692-8bf0-9a389fc81af1', 'ne', array['clause head', 'marks the main head of the clause. used with linked clauses. the head of the framed clause takes on a role in the main clause.']::text[], '', '', NULL, 7),
+  ('3996fb67-1d9c-53e7-a9c6-679eaa2db17a', 'e17d124d-c337-565b-8ffc-62c053f68165', 'ri', array['alienable possession', 'head (left) is owned or acquired by right', '2-place infix']::text[], '', '', NULL, 1),
+  ('3e435053-e9dd-5360-b6b2-4d4b5a0b4694', 'e17d124d-c337-565b-8ffc-62c053f68165', 'hu', array['inalienable possession', 'head (left) is body part', 'kin', 'or inherent part of right', '2-place infix']::text[], '', '', NULL, 2),
+  ('1228397e-db56-5b4f-9b2d-9ab95065a388', 'e17d124d-c337-565b-8ffc-62c053f68165', 'po', array['transient possession', 'head (left) is currently held or used by right', '2-place infix']::text[], '', '', NULL, 3),
+  ('607fda78-f52a-5e90-af3c-6943fe98bfd4', 'e17d124d-c337-565b-8ffc-62c053f68165', 'vi', array['associative possession', 'head (left) is socially or contextually affiliated with right', '2-place infix']::text[], '', '', NULL, 4),
+  ('0510a69a-4fae-5974-a742-9dd0e252ce2e', 'e17d124d-c337-565b-8ffc-62c053f68165', 'hi', array['abstract possession', 'head (left) is abstract trait', 'thought', 'or state of right', '2-place infix']::text[], '', '', NULL, 5),
+  ('41b000ba-65a0-5f23-868e-481672ed1c2c', 'e17d124d-c337-565b-8ffc-62c053f68165', 'ba', array['authorship possession', 'productive possession', 'head (left) is created or authored by right']::text[], '', '', NULL, 6),
+  ('97989628-b2a4-5917-8e3f-618d7125d718', 'e17d124d-c337-565b-8ffc-62c053f68165', 'he', array['depictive possession', 'topic possession', 'head (left) is a depiction of right', 'or right is the topic of left (e.g. [story]-he-[the noble peasant])']::text[], '', '', NULL, 7),
+  ('50ca0dff-c69b-5231-9d31-81ae42ec97bb', 'e813898f-2977-5195-b505-082ea2fd9f62', 'mi', array['1p exclusive', '1st person exclusive pronoun (i', 'me', 'we excl.)', 'speaker(s) excluding addressee']::text[], '', '', NULL, 1),
+  ('67c930c6-6865-503c-8508-a444b2d505d6', 'e813898f-2977-5195-b505-082ea2fd9f62', 'ze', array['1p inclusive', '1st person inclusive pronoun (we', 'us incl.)', 'speaker(s) including addressee']::text[], '', '', NULL, 2),
+  ('c3f8e865-004a-5cba-9711-a8edf5c360c5', 'e813898f-2977-5195-b505-082ea2fd9f62', 'yu', array['2p pronoun', '2nd person pronoun (you)', 'addressee(s)']::text[], '', '', NULL, 3),
+  ('86ea196a-f489-5250-bb0c-321d7a154763', 'e813898f-2977-5195-b505-082ea2fd9f62', 'ke', array['3p proximate', '3rd person proximate pronoun (he', 'she', 'they', 'it)', '3rd person closest to speaker''s point of view or default (in contrast with obviate)']::text[], '', '', NULL, 4),
+  ('acfc270d-e572-56bc-9ce5-237e7852450c', 'e813898f-2977-5195-b505-082ea2fd9f62', 'mo', array['3p obviate', '3rd person obviate pronoun', 'secondary or further-removed third-person participant']::text[], '', '', NULL, 5),
+  ('10a6bf38-7e44-5c9e-a514-30aa47d349d3', 'e813898f-2977-5195-b505-082ea2fd9f62', 'wa', array['interrogative pronoun', 'what', 'who', 'which', 'question variable']::text[], '', '', NULL, 6),
+  ('9000fba9-c0a0-5e3a-98eb-9537744be05d', 'e813898f-2977-5195-b505-082ea2fd9f62', 'va', array['indefinite pronoun', 'one', 'someone', 'people', 'generic person']::text[], '', '', NULL, 7),
+  ('e37421ef-9acc-5daf-8829-4859f5baf457', 'e813898f-2977-5195-b505-082ea2fd9f62', 'lo', array['demonstrative', 'this', 'that', 'composes with lexical words for speaker-anchored (proximal/distal)', 'person-anchored', 'or multi-dimensional demonstratives']::text[], '', '', NULL, 8),
+  ('5098cc14-0330-5210-a7c7-d78baee9f83e', 'e813898f-2977-5195-b505-082ea2fd9f62', 'ju', array['discourse pointer', 'anaphoric', 'that prior statement or referent', 'points back to preceding sentence or clause (cataphoric derived when needed)']::text[], '', '', NULL, 9),
+  ('dc64a80f-c912-5f60-91ae-d0ec545f0f81', 'c908a764-a385-56ec-beb9-99fdb53ea87c', 'pa', array['zero', 'number 0']::text[], '', '', NULL, 1),
+  ('c65d0663-7815-5103-81ce-cc7838eb5b3f', 'c908a764-a385-56ec-beb9-99fdb53ea87c', 'we', array['one', 'number 1']::text[], '', '', NULL, 2),
+  ('4f0b6790-adce-5fba-8d72-7f2f1f3ea435', 'c908a764-a385-56ec-beb9-99fdb53ea87c', 'tu', array['two', 'number 2']::text[], '', '', NULL, 3),
+  ('c3286201-281e-5f61-bbb3-33fbed1e9098', 'c908a764-a385-56ec-beb9-99fdb53ea87c', 'gi', array['three', 'number 3']::text[], '', '', NULL, 4),
+  ('3117f55c-ea7d-512e-b9b8-a07a70c13186', 'c908a764-a385-56ec-beb9-99fdb53ea87c', 'so', array['four', 'number 4']::text[], '', '', NULL, 5),
+  ('f1131332-268d-55d9-aa34-571d4d00542f', 'c908a764-a385-56ec-beb9-99fdb53ea87c', 'lu', array['five', 'number 5']::text[], '', '', NULL, 6),
+  ('8b46df9a-8499-5801-ad90-e6d56b6326e1', 'c908a764-a385-56ec-beb9-99fdb53ea87c', 'fi', array['base six', 'number operator base *6^']::text[], '', '', NULL, 7),
+  ('558038c4-3e43-5378-9d34-357287c87405', 'b31e8b05-04f3-5a04-8b6e-95a9ee94a8e3', 'cu', array['existential quantifier', 'some', 'certain', 'non-specific subset']::text[], '', '', NULL, 1),
+  ('97117179-2ee3-53f0-9f8c-992024bb7194', 'b31e8b05-04f3-5a04-8b6e-95a9ee94a8e3', 'ce', array['universal quantifier', 'all', 'every', 'each', 'entirety of set']::text[], '', '', NULL, 2),
+  ('c100410b-e597-54b1-965f-e263f173a5f6', 'b31e8b05-04f3-5a04-8b6e-95a9ee94a8e3', 'ru', array['distributive quantifier', 'per', 'apiece', 'for each', 'distributes across items']::text[], '', '', NULL, 3),
+  ('92d2e581-945e-5889-bbbe-410453c680b2', 'b31e8b05-04f3-5a04-8b6e-95a9ee94a8e3', 'ca', array['exclusive quantifier', 'only', 'just', 'solely', 'restricts to sole referent']::text[], '', '', NULL, 4),
+  ('645957af-ad10-5f37-94fa-ca546f2812a1', 'b31e8b05-04f3-5a04-8b6e-95a9ee94a8e3', 'za', array['additive focus', 'also', 'too', 'even', 'adds referent to an existing set or scalar expectation (counterpart to g08.11)']::text[], '', '', NULL, 5),
+  ('e7cec3fc-79ab-5186-adec-d16f502bdd40', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'la', array['high degree', 'very', 'more', 'augment', 'high pole on scales (or ''more'' with comparative valency g02.04)']::text[], '', '', NULL, 1),
+  ('0ec3c826-f319-59eb-9e85-a773f8ca53bd', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'ja', array['moderate degree', 'medium', 'average', 'equal', 'middle point on scales (or ''as/equal'' with comparative valency g02.04)']::text[], '', '', NULL, 2),
+  ('a8b00a75-f1cd-5e4e-8364-17a318e8c2ab', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'ti', array['low degree', 'little', 'less', 'diminish', 'low pole on scales (or ''less'' with comparative valency g02.04)']::text[], '', '', NULL, 3),
+  ('3311f7b9-6b04-5ac3-b4be-76cc2bc33fc4', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'wi', array['absence', '-less', 'without', 'zero degree', 'privative state (e.g. joyless', 'moistureless)']::text[], '', '', NULL, 4),
+  ('43f54ca0-292b-55a4-ad3d-972290a77fc7', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'go', array['excessive degree', 'too much', 'over-', 'beyond desirable or functional threshold']::text[], '', '', NULL, 5),
+  ('d653a852-6fb8-5785-b411-6fc71f618cec', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'co', array['insufficient degree', 'too little', 'under-', 'lacking', 'below desirable or functional threshold (counterpart to g10.05)']::text[], '', '', NULL, 6),
+  ('d31e84cd-7f1c-5955-9814-c621e423d9e2', 'f6d72420-12f8-5645-9b1f-e2d3da970fc2', 'si', array['opposite', 'inverse', 'un-', 'counter-', 'anti-', 'polar reversal (e.g. unhappy', 'unsatisfactory)']::text[], '', '', NULL, 1),
+  ('dbe48495-fe88-5daa-a902-b83812006e37', 'f6d72420-12f8-5645-9b1f-e2d3da970fc2', 'te', array['negation', 'not', 'non-', 'logical negation (e.g. not happy)']::text[], '', '', NULL, 2),
+  ('a8d28f19-34a1-5a0f-9a15-ca71246dbe74', 'f6d72420-12f8-5645-9b1f-e2d3da970fc2', 'ho', array['other than', 'alterity negation', 'non-x (e.g. human -> non-human', 'self -> other)']::text[], '', '', NULL, 3),
   ('ff772b30-b51e-5e7b-8aab-3bd906131af8', '62acc737-65b5-5f27-a264-e912ede991dd', 'fu', array['perfective aspect', 'completed whole', 'action viewed as a bounded or completed unit']::text[], '', '', NULL, 1),
   ('813ae1bd-04ef-5590-83a6-43b14869698f', '62acc737-65b5-5f27-a264-e912ede991dd', 'wu', array['imperfective aspect', 'ongoing', 'open-ended', 'action lacking a defined endpoint']::text[], '', '', NULL, 2),
   ('ccd68f85-2a3e-5294-afac-ddbc0b128c41', '62acc737-65b5-5f27-a264-e912ede991dd', 'ma', array['progressive aspect', 'actively in progress', 'action occurring right at reference time']::text[], '', '', NULL, 3),
@@ -401,52 +438,18 @@ contrasts with manner (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838
   ('b74f6091-162f-50c7-8101-a8ef31919fbd', '17e89a2e-f11b-59e4-8665-105b7a29b969', 'du', array['prohibitive mood', 'negative imperative', 'don''t', 'directs listener not to act']::text[], '', '', NULL, 2),
   ('1d29ff39-6f67-568d-afb5-871b938d2bf2', '17e89a2e-f11b-59e4-8665-105b7a29b969', 'le', array['polar question', 'yes/no question', 'asks for confirmation or tentative request']::text[], '', '', NULL, 3),
   ('81326007-b85c-5d13-85dc-d32d36b6692d', '17e89a2e-f11b-59e4-8665-105b7a29b969', 'zo', array['content question', 'asks for information', 'pairs with interrogative pronoun wa (g07.06)']::text[], '', '', NULL, 4),
-  ('08ef4a42-b227-52e3-b5f6-7e10b151b9ae', '17e89a2e-f11b-59e4-8665-105b7a29b969', 'ji', array['affirmative', 'yes', 'agreed', 'true', 'affirmative answer or interactional']::text[], '', '', NULL, 5),
-  ('dd7679be-81da-50a3-9b5a-db05351b2a45', '17e89a2e-f11b-59e4-8665-105b7a29b969', 'pu', array['negative', 'no', 'disagreed', 'negative answer or interactional']::text[], '', '', NULL, 6),
-  ('14fa7cb0-6eef-5432-8492-af75ad4f727b', '17e89a2e-f11b-59e4-8665-105b7a29b969', 'ki', array['greeting', 'hello', 'goodbye', 'social opening or closing']::text[], '', '', NULL, 7),
-  ('97ef4b7d-7f55-5271-8931-d857bf09c9ba', '17e89a2e-f11b-59e4-8665-105b7a29b969', 'to', array['compliant', 'okay', 'will do', 'gladly', 'accepts a request or command']::text[], '', '', NULL, 8),
-  ('50ca0dff-c69b-5231-9d31-81ae42ec97bb', 'e813898f-2977-5195-b505-082ea2fd9f62', 'mi', array['1p exclusive', '1st person exclusive pronoun (i', 'me', 'we excl.)', 'speaker(s) excluding addressee']::text[], '', '', NULL, 1),
-  ('67c930c6-6865-503c-8508-a444b2d505d6', 'e813898f-2977-5195-b505-082ea2fd9f62', 'ze', array['1p inclusive', '1st person inclusive pronoun (we', 'us incl.)', 'speaker(s) including addressee']::text[], '', '', NULL, 2),
-  ('c3f8e865-004a-5cba-9711-a8edf5c360c5', 'e813898f-2977-5195-b505-082ea2fd9f62', 'yu', array['2p pronoun', '2nd person pronoun (you)', 'addressee(s)']::text[], '', '', NULL, 3),
-  ('86ea196a-f489-5250-bb0c-321d7a154763', 'e813898f-2977-5195-b505-082ea2fd9f62', 'ke', array['3p proximate', '3rd person proximate pronoun (he', 'she', 'they', 'it)', '3rd person closest to speaker''s point of view or default (in contrast with obviate)']::text[], '', '', NULL, 4),
-  ('acfc270d-e572-56bc-9ce5-237e7852450c', 'e813898f-2977-5195-b505-082ea2fd9f62', 'mo', array['3p obviate', '3rd person obviate pronoun', 'secondary or further-removed third-person participant']::text[], '', '', NULL, 5),
-  ('10a6bf38-7e44-5c9e-a514-30aa47d349d3', 'e813898f-2977-5195-b505-082ea2fd9f62', 'wa', array['interrogative pronoun', 'what', 'who', 'which', 'question variable']::text[], '', '', NULL, 6),
-  ('9000fba9-c0a0-5e3a-98eb-9537744be05d', 'e813898f-2977-5195-b505-082ea2fd9f62', 'va', array['indefinite pronoun', 'one', 'someone', 'people', 'generic person']::text[], '', '', NULL, 7),
-  ('e37421ef-9acc-5daf-8829-4859f5baf457', 'e813898f-2977-5195-b505-082ea2fd9f62', 'lo', array['demonstrative', 'this', 'that', 'composes with lexical words for speaker-anchored (proximal/distal)', 'person-anchored', 'or multi-dimensional demonstratives']::text[], '', '', NULL, 8),
-  ('5098cc14-0330-5210-a7c7-d78baee9f83e', 'e813898f-2977-5195-b505-082ea2fd9f62', 'ju', array['anaphoric pointer', 'that prior statement or referent', 'points back to preceding sentence or clause']::text[], '', '', NULL, 9),
-  ('d96f8756-2d11-5379-b518-df0eb58553d9', 'e813898f-2977-5195-b505-082ea2fd9f62', 'mu', array['cataphoric pointer', 'this next statement or referent', 'points forward to following sentence or clause']::text[], '', '', NULL, 10),
-  ('dc64a80f-c912-5f60-91ae-d0ec545f0f81', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'pa', array['zero', 'number 0']::text[], '', '', NULL, 1),
-  ('c65d0663-7815-5103-81ce-cc7838eb5b3f', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'we', array['one', 'number 1']::text[], '', '', NULL, 2),
-  ('4f0b6790-adce-5fba-8d72-7f2f1f3ea435', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'tu', array['two', 'number 2']::text[], '', '', NULL, 3),
-  ('c3286201-281e-5f61-bbb3-33fbed1e9098', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'gi', array['three', 'number 3']::text[], '', '', NULL, 4),
-  ('3117f55c-ea7d-512e-b9b8-a07a70c13186', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'so', array['four', 'number 4']::text[], '', '', NULL, 5),
-  ('f1131332-268d-55d9-aa34-571d4d00542f', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'lu', array['five', 'number 5']::text[], '', '', NULL, 6),
-  ('8b46df9a-8499-5801-ad90-e6d56b6326e1', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'fi', array['base six', 'number operator base *6^']::text[], '', '', NULL, 7),
-  ('558038c4-3e43-5378-9d34-357287c87405', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'cu', array['existential quantifier', 'some', 'certain', 'non-specific subset']::text[], '', '', NULL, 8),
-  ('97117179-2ee3-53f0-9f8c-992024bb7194', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'ce', array['universal quantifier', 'all', 'every', 'each', 'entirety of set']::text[], '', '', NULL, 9),
-  ('c100410b-e597-54b1-965f-e263f173a5f6', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'ru', array['distributive quantifier', 'per', 'apiece', 'for each', 'distributes across items']::text[], '', '', NULL, 10),
-  ('92d2e581-945e-5889-bbbe-410453c680b2', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'ca', array['exclusive quantifier', 'only', 'just', 'solely', 'restricts to sole referent']::text[], '', '', NULL, 11),
-  ('645957af-ad10-5f37-94fa-ca546f2812a1', 'ea453a36-861c-5c9f-8afa-9e9c2f3f8162', 'za', array['additive focus', 'also', 'too', 'even', 'adds referent to an existing set or scalar expectation (counterpart to g08.11)']::text[], '', '', NULL, 12),
-  ('e31da195-0674-513f-853b-453490145055', 'ce2a8869-bbf8-5fb9-a4ba-b0e67d420e52', 'pi', array['compound divider', 'pi divider of general compound', 'links head (left) to modifier group (right)', '2-place infix']::text[], '', '', NULL, 1),
-  ('3e632490-4bbe-5d33-b223-b90dda1ed84a', 'ce2a8869-bbf8-5fb9-a4ba-b0e67d420e52', 'ge', array['and', 'general coordinate insertion between two subjects or terms']::text[], '', '', NULL, 2),
-  ('aff282ec-b160-5089-9258-198ebc01cb74', 'ce2a8869-bbf8-5fb9-a4ba-b0e67d420e52', 've', array['concept blend', 'merges two semantic clouds symmetrically', '2-place infix']::text[], '', '', NULL, 3),
-  ('d9968079-ce20-59f6-ac6d-ca8961890792', 'ce2a8869-bbf8-5fb9-a4ba-b0e67d420e52', 'bi', array['grammar mark', 'marks a grammatical word that has its nature defined by the root word immediately following it', 'used with logical connectives']::text[], '', '', NULL, 4),
-  ('3996fb67-1d9c-53e7-a9c6-679eaa2db17a', 'e17d124d-c337-565b-8ffc-62c053f68165', 'ri', array['alienable possession', 'head (left) is owned or acquired by right', '2-place infix']::text[], '', '', NULL, 1),
-  ('3e435053-e9dd-5360-b6b2-4d4b5a0b4694', 'e17d124d-c337-565b-8ffc-62c053f68165', 'hu', array['inalienable possession', 'head (left) is body part', 'kin', 'or inherent part of right', '2-place infix']::text[], '', '', NULL, 2),
-  ('1228397e-db56-5b4f-9b2d-9ab95065a388', 'e17d124d-c337-565b-8ffc-62c053f68165', 'po', array['transient possession', 'head (left) is currently held or used by right', '2-place infix']::text[], '', '', NULL, 3),
-  ('607fda78-f52a-5e90-af3c-6943fe98bfd4', 'e17d124d-c337-565b-8ffc-62c053f68165', 'vi', array['associative possession', 'head (left) is socially or contextually affiliated with right', '2-place infix']::text[], '', '', NULL, 4),
-  ('0510a69a-4fae-5974-a742-9dd0e252ce2e', 'e17d124d-c337-565b-8ffc-62c053f68165', 'hi', array['abstract possession', 'head (left) is abstract trait', 'thought', 'or state of right', '2-place infix']::text[], '', '', NULL, 5),
-  ('41b000ba-65a0-5f23-868e-481672ed1c2c', 'e17d124d-c337-565b-8ffc-62c053f68165', 'ba', array['authorship possession', 'productive possession', 'head (left) is created or authored by right']::text[], '', '', NULL, 6),
-  ('97989628-b2a4-5917-8e3f-618d7125d718', 'e17d124d-c337-565b-8ffc-62c053f68165', 'he', array['depictive possession', 'topic possession', 'head (left) is a depiction of right', 'or right is the topic of left (e.g. [story]-he-[the noble peasant])']::text[], '', '', NULL, 7),
-  ('e7cec3fc-79ab-5186-adec-d16f502bdd40', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'la', array['high degree', 'very', 'more', 'augment', 'high pole on scales (or ''more'' with comparative valency g02.04)']::text[], '', '', NULL, 1),
-  ('0ec3c826-f319-59eb-9e85-a773f8ca53bd', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'ja', array['moderate degree', 'medium', 'average', 'equal', 'middle point on scales (or ''as/equal'' with comparative valency g02.04)']::text[], '', '', NULL, 2),
-  ('a8b00a75-f1cd-5e4e-8364-17a318e8c2ab', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'ti', array['low degree', 'little', 'less', 'diminish', 'low pole on scales (or ''less'' with comparative valency g02.04)']::text[], '', '', NULL, 3),
-  ('3311f7b9-6b04-5ac3-b4be-76cc2bc33fc4', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'wi', array['absence', '-less', 'without', 'zero degree', 'privative state (e.g. joyless', 'moistureless)']::text[], '', '', NULL, 4),
-  ('43f54ca0-292b-55a4-ad3d-972290a77fc7', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'go', array['excessive degree', 'too much', 'over-', 'beyond desirable or functional threshold']::text[], '', '', NULL, 5),
-  ('d653a852-6fb8-5785-b411-6fc71f618cec', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'co', array['insufficient degree', 'too little', 'under-', 'lacking', 'below desirable or functional threshold (counterpart to g10.05)']::text[], '', '', NULL, 6),
-  ('d31e84cd-7f1c-5955-9814-c621e423d9e2', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'si', array['opposite', 'inverse', 'un-', 'counter-', 'anti-', 'polar reversal (e.g. unhappy', 'unsatisfactory)']::text[], '', '', NULL, 7),
-  ('dbe48495-fe88-5daa-a902-b83812006e37', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'te', array['negation', 'not', 'non-', 'logical negation (e.g. not happy)']::text[], '', '', NULL, 8),
-  ('a8d28f19-34a1-5a0f-9a15-ca71246dbe74', 'd53ebcb9-45b3-5e05-b303-570c1837ab4f', 'ho', array['other than', 'alterity negation', 'non-x (e.g. human -> non-human', 'self -> other)']::text[], '', '', NULL, 9),
+  ('08ef4a42-b227-52e3-b5f6-7e10b151b9ae', '4dfe8b5c-eaa1-552c-899c-97e7b9f314fe', 'ji', array['affirmative', 'yes', 'agreed', 'true', 'affirmative answer or interactional']::text[], '', '', NULL, 1),
+  ('dd7679be-81da-50a3-9b5a-db05351b2a45', '4dfe8b5c-eaa1-552c-899c-97e7b9f314fe', 'pu', array['negative', 'no', 'disagreed', 'negative answer or interactional']::text[], '', '', NULL, 2),
+  ('14fa7cb0-6eef-5432-8492-af75ad4f727b', '4dfe8b5c-eaa1-552c-899c-97e7b9f314fe', 'ki', array['greeting', 'hello', 'goodbye', 'social opening or closing']::text[], '', '', NULL, 3),
+  ('97ef4b7d-7f55-5271-8931-d857bf09c9ba', '4dfe8b5c-eaa1-552c-899c-97e7b9f314fe', 'to', array['compliant', 'okay', 'will do', 'gladly', 'accepts a request or command']::text[], '', '', NULL, 4),
+  ('e5930832-3e58-5bb4-af54-cc4092177893', 'b32af7e4-143a-5ea2-93de-94806dfb6e14', 'reb', array['logical and', 'logical and (conjunction: TT). both A and B. 2-place truth gate']::text[], '', '', NULL, 1),
+  ('ce23a2e3-1a7f-5f00-9b1d-8326170d0510', 'b32af7e4-143a-5ea2-93de-94806dfb6e14', 'jif', array['logical or', 'logical or (inclusive disjunction: TT', 'TF', 'FT). A', 'B', 'or both. 2-place truth gate']::text[], '', '', NULL, 2),
+  ('341b55aa-0cec-5ede-bcbe-ceec35a28754', 'b32af7e4-143a-5ea2-93de-94806dfb6e14', 'bom', array['logical xor', 'logical xor (exclusive disjunction: TF', 'FT). either A or B', 'but not both. 2-place truth gate']::text[], '', '', NULL, 3),
+  ('62fff4a0-f9f2-56c0-894b-2560dfd67248', 'b32af7e4-143a-5ea2-93de-94806dfb6e14', 'pen', array['logical equiv', 'logical equiv (biconditional equivalence: TT', 'FF). both A and B', 'or neither. 2-place truth gate']::text[], '', '', NULL, 4),
+  ('a091a4d7-9ebb-5195-96a6-a205255bd13d', 'b32af7e4-143a-5ea2-93de-94806dfb6e14', 'lop', array['logical nand', 'logical nand (alternative denial: TF', 'FT', 'FF). not both A and B (at most one). 2-place truth gate']::text[], '', '', NULL, 5),
+  ('163fa73a-7d3d-51ce-b733-bbe08433c1c1', 'b32af7e4-143a-5ea2-93de-94806dfb6e14', 'cuv', array['logical nor', 'logical nor (joint denial: FF). neither A nor B. 2-place truth gate']::text[], '', '', NULL, 6),
+  ('1b80fb26-615e-54a5-95a0-2a2bf0e07735', 'b32af7e4-143a-5ea2-93de-94806dfb6e14', 'cer', array['logical imp', 'logical imp (material implication: TT', 'FT', 'FF). if A then B (not A without B). 2-place truth gate']::text[], '', '', NULL, 7),
+  ('73a77e5d-76b0-582e-9d22-835b7212acc6', 'b32af7e4-143a-5ea2-93de-94806dfb6e14', 'gur', array['logical proj', 'logical proj (left projection: TT', 'TF). A regardless of whether B (A is true', 'B unconstrained). 2-place truth gate']::text[], '', '', NULL, 8),
   ('c8c33254-277b-5de0-8f1b-635d69473e70', 'c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'do', array['completive', 'completive version', 'goal-reached outcome (e.g. search -> find)']::text[], '', '', NULL, 1),
   ('4902539a-61c7-5895-a3ea-0c25aaa3f5b3', 'c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'vu', array['inceptive', 'inceptive extension', 'beginning or nascent stage (e.g. fire -> spark)']::text[], '', '', NULL, 2),
   ('1cf9a340-9378-5af0-9242-b7b5ca24f9c0', 'c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'de', array['terminative', 'terminative extension', 'ending or residual stage (e.g. fire -> embers)']::text[], '', '', NULL, 3),
@@ -454,10 +457,8 @@ contrasts with manner (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838
   ('1f77c762-9602-5f46-af19-ad658ab1baea', 'c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'yi', array['coalescent', 'coalescent affiliation', 'unified collective or group (e.g. tree -> forest)']::text[], '', '', NULL, 5),
   ('e58fbe61-4a83-5138-ba99-4da7fee40042', 'c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'vo', array['process target', 'participant conversion to target or patient of process (e.g. love -> beloved)']::text[], '', '', NULL, 6),
   ('f0ae6d78-857f-5fba-98f9-a36884ec80ee', 'c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'be', array['process agent', 'participant conversion to agent or doer of process (e.g. love -> lover)']::text[], '', '', NULL, 7),
-  ('6bb07cdf-4752-5ebb-bc8d-19560088e529', 'c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'ya', array['name marker', 'proper name marker', 'marks preceding stem as a proper name or loanword']::text[], '', '', NULL, 8),
-  ('8a155e1f-6171-55dd-a81f-c8c989782992', 'c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'ra', array['representative', 'representative essence', 'imagined', 'fictional', 'or depicted entity or event (e.g. died-ra = died onstage or in a game', 'monster-ra = imagined or dream monster)']::text[], '', '', NULL, 9),
-  ('c2c81e5d-3343-50e8-a8ed-7f9cb16b10f1', 'c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'ko', array['metaphor', 'explicit figurative or metaphorical usage (e.g. died-ko = exhausted or humiliated', 'monster-ko = horrible person ''you monster'')']::text[], '', '', NULL, 10),
-  ('df2215c8-36a7-50e5-955b-af91d5edc62c', 'c3bcb8b2-a2a4-53ad-b7a3-1e2b49bc651f', 'ne', array['clause head', 'marks the main head of the clause. used with linked clauses. the head of the framed clause takes on a role in the main clause.']::text[], '', '', NULL, 11),
+  ('8a155e1f-6171-55dd-a81f-c8c989782992', '85bd5a3d-047f-509c-8c58-f48a13f8c29a', 'ra', array['representative', 'representative essence', 'imagined', 'fictional', 'or depicted entity or event (e.g. died-ra = died onstage or in a game', 'monster-ra = imagined or dream monster)']::text[], '', '', NULL, 1),
+  ('c2c81e5d-3343-50e8-a8ed-7f9cb16b10f1', '85bd5a3d-047f-509c-8c58-f48a13f8c29a', 'ko', array['metaphor', 'explicit figurative or metaphorical usage (e.g. died-ko = exhausted or humiliated', 'monster-ko = horrible person ''you monster'')']::text[], '', '', NULL, 2),
   ('fcb212b3-0e1e-5db0-925c-b365d9d967bd', '7471aee6-bc79-5688-8d14-06487e7b0092', 'zu', array['natural-world domain', 'shifts stem to c2.01 (substance', 'natural phenomenon', 'raw material)', '1-place postfix']::text[], '', '', NULL, 1),
   ('f8cb7f41-110d-50a3-9a03-693235323509', '7471aee6-bc79-5688-8d14-06487e7b0092', 'no', array['biology domain', 'shifts stem to c2.02 (living organism', 'body part', 'organic process)', '1-place postfix']::text[], '', '', NULL, 2),
   ('1fb9cead-5de8-5e6c-89b6-4b7a122adf49', '7471aee6-bc79-5688-8d14-06487e7b0092', 're', array['motion domain', 'shifts stem to c2.03 (kinetic action', 'physical force', 'mechanical movement)', '1-place postfix']::text[], '', '', NULL, 3),
@@ -474,7 +475,7 @@ contrasts with manner (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838
   ('de15dfc2-81a6-5aca-b302-c220b5c90c95', '90af59ae-84af-5f20-b074-b57f41dc949d', 'yiv', array['fire', 'heat source', 'chemical reaction', 'cooking element']::text[], '', 'toki pona: seli', NULL, 6),
   ('0c74a452-c49b-56ba-ab33-9e6b3402fee3', '90af59ae-84af-5f20-b074-b57f41dc949d', 'sam', array['earth', 'land', 'soil', 'ground', 'world', 'territory', 'outdoors']::text[], '', 'toki pona: ma', NULL, 7),
   ('267afa52-8df6-5768-ba73-c424050cebbb', '90af59ae-84af-5f20-b074-b57f41dc949d', 'yaf', array['sun', 'light', 'brightness', 'glow', 'radiance', 'light source']::text[], '', 'toki pona: suno', NULL, 8),
-  ('4ab8bcf6-60e5-54cd-a0b0-7ec325c728b5', '90af59ae-84af-5f20-b074-b57f41dc949d', 'wat', array['bump', 'hill', 'mountain', 'protuberance', 'nose', 'button']::text[], '', 'toki pona: nena', NULL, 9),
+  ('ebf9829c-be14-5c0f-bd60-30b4faeea4cb', '90af59ae-84af-5f20-b074-b57f41dc949d', 'lif', array['bump', 'hill', 'mountain', 'protuberance', 'nose', 'button']::text[], '', 'toki pona: nena', NULL, 9),
   ('2a6c93fc-4ee1-530c-8f0c-20ea228e96db', '90af59ae-84af-5f20-b074-b57f41dc949d', 'ruv', array['hole', 'pit', 'cave', 'doorway', 'window', 'orifice', 'loop']::text[], '', 'toki pona: lupa', NULL, 10),
   ('83c6f205-f380-534c-939e-831cf8781955', '90af59ae-84af-5f20-b074-b57f41dc949d', 'yok', array['grain', 'cereal', 'bread', 'pasta', 'rice', 'staple food']::text[], '', 'toki pona: pan', NULL, 11),
   ('940c1255-63a3-5746-94e0-7d955a584071', '90af59ae-84af-5f20-b074-b57f41dc949d', 'ler', array['medicine', 'cure', 'remedy', 'medical treatment', 'balm']::text[], '', 'toki pona: misikeke', NULL, 12),
@@ -507,8 +508,8 @@ contrasts with manner (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838
   ('84085778-67fa-58b6-8d31-b15ca992c010', 'a1a00f2e-314e-56eb-8665-aa56c79011b8', 'lib', array['sleep', 'rest', 'slumber', 'dormant state']::text[], '', 'toki pona: lape', NULL, 22),
   ('5de31761-9f66-541e-b49b-ad81a2dad530', 'a1a00f2e-314e-56eb-8665-aa56c79011b8', 'yam', array['sex', 'sexual or intimate bodily union', 'mate']::text[], '', 'toki pona: unpa', NULL, 23),
   ('69d71511-488f-59b8-9794-46ae64837ba0', 'a1a00f2e-314e-56eb-8665-aa56c79011b8', 'lan', array['dead', 'dying', 'death', 'lifeless', 'fatal']::text[], '', 'toki pona: moli', NULL, 24),
-  ('d8590edf-07e8-5304-9b87-d9a0493a3311', 'a1a00f2e-314e-56eb-8665-aa56c79011b8', 'yul', array['female', 'woman', 'feminine', 'maternal']::text[], '', 'toki pona: meli', NULL, 25),
-  ('aed997b9-df2f-5dee-9f4e-e2e8d3267118', 'a1a00f2e-314e-56eb-8665-aa56c79011b8', 'nuf', array['male', 'man', 'masculine', 'paternal']::text[], '', 'toki pona: mije', NULL, 26),
+  ('f3a00d2c-a4d9-5695-96c7-a48246889cec', 'a1a00f2e-314e-56eb-8665-aa56c79011b8', 'mav', array['female', 'woman', 'feminine', 'maternal']::text[], '', 'toki pona: meli', NULL, 25),
+  ('0eb41664-2163-5bd5-ab7d-f4e6ae039680', 'a1a00f2e-314e-56eb-8665-aa56c79011b8', 'naf', array['male', 'man', 'masculine', 'paternal']::text[], '', 'toki pona: mije', NULL, 26),
   ('2b75851f-1a7b-5ba0-9c94-0a2a4771cfee', 'a1a00f2e-314e-56eb-8665-aa56c79011b8', 'meb', array['non-binary', 'transgender', 'gender-diverse', 'queer']::text[], '', 'toki pona: tonsi', NULL, 27),
   ('377085de-17b2-5b8d-9bec-625e1bc5cce5', 'a1a00f2e-314e-56eb-8665-aa56c79011b8', 'tiv', array['wing fin']::text[], '', '', NULL, 28),
   ('f87f1459-bd5a-56b0-b565-a0320fbe56f4', 'a1a00f2e-314e-56eb-8665-aa56c79011b8', 'hul', array['tail rudder']::text[], '', '', NULL, 29),
@@ -525,7 +526,7 @@ contrasts with manner (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838
   ('11d2b064-938b-5841-89cf-3d4834a52336', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'lur', array['arrive', 'come', 'become', 'emerge', 'happen', 'summon']::text[], '', 'toki pona: kama', NULL, 2),
   ('19f6ebfa-e2ba-56c5-9145-291226bcd05a', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'mol', array['stay', 'wait', 'endure', 'remain', 'keep', 'protect', 'conserve']::text[], '', 'toki pona: awen', NULL, 3),
   ('e10eeb92-31ca-5d9f-95e4-7e0e5a7782a9', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'yic', array['do', 'act', 'work', 'make', 'build', 'construct', 'labor']::text[], '', 'toki pona: pali', NULL, 4),
-  ('85e8cc19-25d9-56ff-86f4-bf716dfc08aa', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'wif', array['give', 'send', 'emit', 'release', 'put', 'provide', 'transfer']::text[], '', 'toki pona: pana', NULL, 5),
+  ('60a4d97c-de81-5b59-babd-48562f6be6f0', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'zin', array['give', 'send', 'emit', 'release', 'put', 'provide', 'transfer']::text[], '', 'toki pona: pana', NULL, 5),
   ('974e5e1f-b762-5560-b7c4-35c90c5227ae', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'nob', array['have', 'hold', 'carry', 'contain', 'grasp', 'retain']::text[], '', 'toki pona: jo', NULL, 6),
   ('652f51c7-e350-5ba9-87c9-b605eb65e41b', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'sum', array['take', 'seize', 'grab', 'capture', 'catch', 'appropriate']::text[], '', 'toki pona: lanpan', NULL, 7),
   ('31ac9f98-dc28-50b2-abf2-da896cbb4b90', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'sir', array['hunt', 'forage', 'search for', 'pursue', 'gather']::text[], '', 'toki pona: alasa', NULL, 8),
@@ -533,21 +534,21 @@ contrasts with manner (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838
   ('bc24a8d1-0243-51f1-95c5-071f705837eb', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'mac', array['break', 'damage', 'shatter', 'botch', 'harm', 'disrupt']::text[], '', 'toki pona: pakala', NULL, 10),
   ('b2b8d7ec-b944-560c-a5bf-5bdc056b7132', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'hiv', array['fight', 'battle', 'struggle', 'compete', 'collide', 'challenge']::text[], '', 'toki pona: utala', NULL, 11),
   ('287812e2-e316-58ca-b222-95c3f8ee6e3d', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'zem', array['open', 'begin', 'start', 'turn on', 'initiate', 'unlock']::text[], '', 'toki pona: open', NULL, 12),
-  ('1521aca5-099a-5871-8341-459036b9bc12', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'lun', array['finish', 'end', 'close', 'complete', 'stop', 'extinguish']::text[], '', 'toki pona: pini', NULL, 13),
+  ('14e81817-f804-5aa9-9a91-2be1e3cb7234', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'son', array['finish', 'end', 'close', 'complete', 'stop', 'extinguish']::text[], '', 'toki pona: pini', NULL, 13),
   ('8da7002b-399f-5756-8f9c-8a91698dfbee', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'bub', array['crawl']::text[], '', '', NULL, 14),
   ('bc9734ac-3313-5555-b8b4-9c406a4cb2b5', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'vuf', array['walk']::text[], '', '', NULL, 15),
   ('420947a2-20ba-529b-9f60-1bca84bcc558', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'zas', array['run']::text[], '', '', NULL, 16),
   ('72ccc425-5f84-577d-a4e1-9a57df7fd5bd', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'ris', array['fly swim']::text[], '', '', NULL, 17),
   ('5ec64ec3-2e31-5a78-a985-77f8dac64934', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'mid', array['float']::text[], '', '', NULL, 18),
   ('94b0bd09-3eeb-57a4-84a0-2a45418f01c2', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'kub', array['fall']::text[], '', '', NULL, 19),
-  ('57634059-9b79-53ef-9653-843eec495ae2', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'ful', array['flow circulate']::text[], '', '', NULL, 20),
-  ('2d1b6e9a-eb18-560f-87ee-975df917722b', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'yof', array['blockage stuck']::text[], '', '', NULL, 21),
-  ('6140783a-25e6-532c-a482-fcaadb9709d0', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'min', array['attract']::text[], '', '', NULL, 22),
+  ('7fa6755d-8c3e-58f2-9dc8-5bea06b06fc0', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'lod', array['flow circulate']::text[], '', '', NULL, 20),
+  ('79cb42a7-a2df-55f2-b9b9-8fc0e971f4b2', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'ret', array['blockage stuck']::text[], '', '', NULL, 21),
+  ('53507787-8147-5ef3-8cad-ebede0bab50c', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'viz', array['attract']::text[], '', '', NULL, 22),
   ('06edd393-68a3-53c0-8132-19a0294c5697', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'fus', array['repel']::text[], '', '', NULL, 23),
-  ('52e82822-1bfa-5074-8731-1417b39d49f9', '9210c2a7-a398-593b-bbbf-deab8db6ac40', NULL, array['push compress']::text[], '', '', NULL, 24),
-  ('8a37edf5-5db5-52de-89a7-8e2c4e053a97', '9210c2a7-a398-593b-bbbf-deab8db6ac40', NULL, array['pull stretch']::text[], '', '', NULL, 25),
-  ('d8d086a3-d2a9-5ffc-b8b3-1ced7b044b1e', '9210c2a7-a398-593b-bbbf-deab8db6ac40', NULL, array['expand diffuse']::text[], '', '', NULL, 26),
-  ('79e58561-da7c-55ca-8399-6525ff135e66', '9210c2a7-a398-593b-bbbf-deab8db6ac40', NULL, array['contract concentrate']::text[], '', '', NULL, 27),
+  ('8273ba35-3e30-558b-b7d2-104bef853459', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'fod', array['push compress']::text[], '', '', NULL, 24),
+  ('2f467885-be3a-5900-80ce-694767994240', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'vet', array['pull stretch']::text[], '', '', NULL, 25),
+  ('cde7369c-0870-5ff9-ad57-c274319db749', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'jec', array['expand diffuse']::text[], '', '', NULL, 26),
+  ('9524d160-7326-52aa-8cd5-6272340643cd', '9210c2a7-a398-593b-bbbf-deab8db6ac40', 'coj', array['contract concentrate']::text[], '', '', NULL, 27),
   ('f8df135b-0c4f-59ab-96cd-130e35bd1bea', '8e58c975-704a-59c8-a0df-85ccac3eaefb', 'tun', array['tool', 'implement', 'machine', 'device', 'apparatus']::text[], '', 'toki pona: ilo', NULL, 1),
   ('077a2ad3-e866-5373-8d28-50b3c9fcaf2c', '8e58c975-704a-59c8-a0df-85ccac3eaefb', 'lad', array['container', 'vessel', 'bag', 'box', 'bowl', 'cup', 'drawer']::text[], '', 'toki pona: poki', NULL, 2),
   ('d76d2756-db77-54d6-a67e-ecc7ab6abc03', '8e58c975-704a-59c8-a0df-85ccac3eaefb', 'wom', array['indoor space', 'room', 'house', 'building', 'shelter', 'chamber']::text[], '', 'toki pona: tomo', NULL, 3),
@@ -568,8 +569,8 @@ contrasts with manner (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838
   ('3aca6047-8f74-5eeb-a00d-75e6fc31f392', '8e58c975-704a-59c8-a0df-85ccac3eaefb', 'vap', array['pillar']::text[], '', '', NULL, 18),
   ('d523903c-5ae2-56b7-beab-8fded9dad313', '8e58c975-704a-59c8-a0df-85ccac3eaefb', 'pab', array['pipe']::text[], '', '', NULL, 19),
   ('f97bf218-8426-5a83-8e5f-231355ee3d53', '8e58c975-704a-59c8-a0df-85ccac3eaefb', NULL, array['metal']::text[], '', '', NULL, 20),
-  ('73427993-e099-5eeb-b550-439dbc611325', '8e58c975-704a-59c8-a0df-85ccac3eaefb', NULL, array['faucet source']::text[], '', '', NULL, 21),
-  ('8ce4a640-cd3d-562d-aa9b-550f2b00850b', '8e58c975-704a-59c8-a0df-85ccac3eaefb', NULL, array['drain']::text[], '', '', NULL, 22),
+  ('88fc936a-f95a-561e-b983-0112a54f48d9', '8e58c975-704a-59c8-a0df-85ccac3eaefb', 'sig', array['faucet source']::text[], '', '', NULL, 21),
+  ('a704ad5d-1d32-52e5-8c3a-f45347b2d498', '8e58c975-704a-59c8-a0df-85ccac3eaefb', 'zuk', array['drain']::text[], '', '', NULL, 22),
   ('adae3383-e034-5dc0-b0ac-0e9955a27583', '8e58c975-704a-59c8-a0df-85ccac3eaefb', NULL, array['basin tub']::text[], '', '', NULL, 23),
   ('3010f08f-8b8c-574d-81f5-0b0585364122', '8e58c975-704a-59c8-a0df-85ccac3eaefb', NULL, array['vehicle ship']::text[], '', '', NULL, 24),
   ('abeb0a23-d97a-5785-91c9-0898738692ea', '8e58c975-704a-59c8-a0df-85ccac3eaefb', NULL, array['ornament gem']::text[], '', '', NULL, 25),
@@ -619,42 +620,34 @@ contrasts with manner (`:word[manner case]{id="fb3c837d-e263-5faf-8019-164645838
   ('be4f8d20-ec47-5fc8-9b17-818156f817b7', '4da5a38b-7a34-5604-b59e-818f2ea65d5c', 'wot', array['image', 'picture', 'symbol', 'mark', 'writing', 'representation']::text[], '', 'toki pona: sitelen', NULL, 6),
   ('fd13f2f9-0530-564f-876c-732c7f831117', '4da5a38b-7a34-5604-b59e-818f2ea65d5c', 'fir', array['way', 'path', 'method', 'custom', 'doctrine', 'tradition', 'system']::text[], '', 'toki pona: nasin', NULL, 7),
   ('324d4540-3186-5c86-8461-97c60b14b73f', '4da5a38b-7a34-5604-b59e-818f2ea65d5c', 'ror', array['market', 'trade', 'exchange', 'shop', 'business transaction']::text[], '', 'toki pona: esun', NULL, 8),
-  ('1467932e-ed9f-5776-a27d-1cba3ffc8bb0', '285bfdac-d159-579a-a044-df4c2583277f', 'tul', array['size', 'magnitude', 'scale', 'dimension', 'extent', 'bulk']::text[], '', 'toki pona: suli/lili', NULL, 1),
-  ('c620f301-c818-587a-94ff-66495d841245', '285bfdac-d159-579a-a044-df4c2583277f', 'wak', array['time', 'duration', 'moment', 'period', 'occasion', 'tempo']::text[], '', 'toki pona: tenpo', NULL, 2),
-  ('76b85726-f0bb-522d-bb72-164a9186b3d2', '285bfdac-d159-579a-a044-df4c2583277f', 'rol', array['center', 'inside', 'interior', 'core', 'midst']::text[], '', 'toki pona: insa', NULL, 3),
-  ('2b4cd4ac-6427-54ab-aee8-26f3a12559d0', '285bfdac-d159-579a-a044-df4c2583277f', 'ren', array['front', 'face', 'anterior', 'wall', 'foremost surface']::text[], '', 'toki pona: sinpin', NULL, 4),
-  ('d7011621-4f4a-5431-a1d6-51152f63e873', '285bfdac-d159-579a-a044-df4c2583277f', 'wod', array['back', 'rear', 'behind', 'posterior']::text[], '', 'toki pona: monsi', NULL, 5),
-  ('3667db5d-1810-5d81-995e-3de06a8084f4', '285bfdac-d159-579a-a044-df4c2583277f', 'vum', array['side', 'hip', 'edge', 'vicinity', 'adjacency', 'flank']::text[], '', 'toki pona: poka', NULL, 6),
-  ('1f8b8898-36f6-53f3-aeaa-93309e70f281', '285bfdac-d159-579a-a044-df4c2583277f', 'wit', array['top', 'area above', 'summit', 'elevation', 'upper part']::text[], '', 'toki pona: sewi', NULL, 7),
-  ('75a7c278-e028-58f8-a1dd-eebb02f8d6cb', '285bfdac-d159-579a-a044-df4c2583277f', 'nag', array['bottom', 'area below', 'base', 'foundation', 'downward']::text[], '', 'toki pona: anpa', NULL, 8),
-  ('bff19180-7719-5e59-8195-3c14249826d9', '285bfdac-d159-579a-a044-df4c2583277f', 'hum', array['round', 'circle', 'sphere', 'ball', 'wheel', 'cycle', 'loop']::text[], '', 'toki pona: sike', NULL, 9),
-  ('b96396d8-b3b3-579e-803e-6b8bff7c51ff', '285bfdac-d159-579a-a044-df4c2583277f', 'mem', array['same', 'similar', 'equal', 'parallel', 'peer', 'counterpart']::text[], '', 'toki pona: sama', NULL, 10),
-  ('8617a6ef-ccb7-56a2-bfec-573b69e83150', '285bfdac-d159-579a-a044-df4c2583277f', 'hil', array['different', 'other', 'altered', 'distinct', 'change', 'variation']::text[], '', 'toki pona: ante', NULL, 11),
-  ('bb06e2ce-8618-5516-9a01-0534523778f3', '285bfdac-d159-579a-a044-df4c2583277f', 'tar', array['number', 'count', 'quantity', 'math', 'rank']::text[], '', 'toki pona: nanpa', NULL, 12),
-  ('78b95650-bc07-5bfb-baa9-428386966629', '285bfdac-d159-579a-a044-df4c2583277f', 'lub', array['logical and', 'logical and (conjunction: TT). both A and B. 2-place truth gate']::text[], '', '', NULL, 13),
-  ('9fd8a145-611f-5fc7-b03c-76004c112200', '285bfdac-d159-579a-a044-df4c2583277f', 'kum', array['logical or', 'logical or (inclusive disjunction: TT', 'TF', 'FT). A', 'B', 'or both. 2-place truth gate']::text[], '', '', NULL, 14),
-  ('966f40aa-fd37-5429-81bc-a2d668f11328', '285bfdac-d159-579a-a044-df4c2583277f', 'zek', array['logical xor', 'logical xor (exclusive disjunction: TF', 'FT). either A or B', 'but not both. 2-place truth gate']::text[], '', '', NULL, 15),
-  ('67c72c03-fad3-5049-8e76-6961780d76e9', '285bfdac-d159-579a-a044-df4c2583277f', 'cub', array['logical equiv', 'logical equiv (biconditional equivalence: TT', 'FF). both A and B', 'or neither. 2-place truth gate']::text[], '', '', NULL, 16),
-  ('7800fc91-aa37-551f-8f7f-1846f3b966e4', '285bfdac-d159-579a-a044-df4c2583277f', 'guc', array['logical nand', 'logical nand (alternative denial: TF', 'FT', 'FF). not both A and B (at most one). 2-place truth gate']::text[], '', '', NULL, 17),
-  ('0e091c71-d4f9-5179-ba24-1bfe6fd28518', '285bfdac-d159-579a-a044-df4c2583277f', 'sap', array['logical nor', 'logical nor (joint denial: FF). neither A nor B. 2-place truth gate']::text[], '', '', NULL, 18),
-  ('1b80fb26-615e-54a5-95a0-2a2bf0e07735', '285bfdac-d159-579a-a044-df4c2583277f', 'cer', array['logical imp', 'logical imp (material implication: TT', 'FT', 'FF). if A then B (not A without B). 2-place truth gate']::text[], '', '', NULL, 19),
-  ('73a77e5d-76b0-582e-9d22-835b7212acc6', '285bfdac-d159-579a-a044-df4c2583277f', 'gur', array['logical proj', 'logical proj (left projection: TT', 'TF). A regardless of whether B (A is true', 'B unconstrained). 2-place truth gate']::text[], '', '', NULL, 20),
-  ('1080375f-0568-5945-a6ab-2a7ae4556fe4', '285bfdac-d159-579a-a044-df4c2583277f', 'lag', array['knot']::text[], '', '', NULL, 21),
-  ('3b4be95d-c4a8-5357-a9bc-5aa0b9c74cd2', '285bfdac-d159-579a-a044-df4c2583277f', 'wis', array['spiral']::text[], '', '', NULL, 22),
-  ('abb5c4ab-8583-57c0-9664-6a78539d95ba', '285bfdac-d159-579a-a044-df4c2583277f', 'zic', array['twist']::text[], '', '', NULL, 23),
-  ('cf8f5371-7b0c-55b5-9ce8-0aafe9481c88', '285bfdac-d159-579a-a044-df4c2583277f', 'ber', array['bend']::text[], '', '', NULL, 24),
-  ('b38f609c-5b1d-5e7d-b1db-af2ced641e70', '285bfdac-d159-579a-a044-df4c2583277f', 'sen', array['order organized']::text[], '', '', NULL, 25),
-  ('ebf20177-f66b-529d-8920-6fcbfb6f4d09', '285bfdac-d159-579a-a044-df4c2583277f', 'cod', array['chaos']::text[], '', '', NULL, 26),
-  ('0b7e161f-6088-549d-a4b4-a86c52953d62', '285bfdac-d159-579a-a044-df4c2583277f', 'ced', array['sequence']::text[], '', '', NULL, 27),
-  ('9bec3987-1962-5f56-8776-5ffe989c9f48', '285bfdac-d159-579a-a044-df4c2583277f', 'bem', array['level layer']::text[], '', '', NULL, 28),
-  ('a6945a7b-ea8d-560c-9da4-5f47fa903979', '285bfdac-d159-579a-a044-df4c2583277f', 'sep', array['boundary']::text[], '', '', NULL, 29),
-  ('f5d1a24f-8c7d-5bf3-b2f8-e3da8b1ed82f', '285bfdac-d159-579a-a044-df4c2583277f', 'zel', array['random', 'chance', 'luck', 'probability']::text[], '', '', NULL, 30),
-  ('c81adcd8-3287-59f0-a781-95f8003ea8fa', '285bfdac-d159-579a-a044-df4c2583277f', NULL, array['point dot']::text[], '', '', NULL, 31),
-  ('a350b031-259e-5b93-9a4b-003a26f7a39f', '285bfdac-d159-579a-a044-df4c2583277f', 'xes', array['agency', 'volitional actor concept']::text[], '', '', NULL, 32),
-  ('087526f0-3d9e-582e-b5ea-3ebfdc9d52ec', '285bfdac-d159-579a-a044-df4c2583277f', 'xom', array['patienthood', 'undergoer concept']::text[], '', '', NULL, 33),
-  ('b81b4ce7-fb4b-5143-9561-6ad8503e389e', '285bfdac-d159-579a-a044-df4c2583277f', 'lax', array['abundance', 'high degree concept']::text[], '', '', NULL, 34),
-  ('cfee5fb5-66ed-5b39-aaa4-7617feb92752', '285bfdac-d159-579a-a044-df4c2583277f', 'tix', array['scarcity', 'low degree concept']::text[], '', '', NULL, 35),
-  ('a4960ef3-3849-5540-8b6a-6a275904609e', '285bfdac-d159-579a-a044-df4c2583277f', 'six', array['opposition', 'inverse concept']::text[], '', '', NULL, 36);
+  ('1467932e-ed9f-5776-a27d-1cba3ffc8bb0', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'tul', array['size', 'magnitude', 'scale', 'dimension', 'extent', 'bulk']::text[], '', 'toki pona: suli/lili', NULL, 1),
+  ('c620f301-c818-587a-94ff-66495d841245', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'wak', array['time', 'duration', 'moment', 'period', 'occasion', 'tempo']::text[], '', 'toki pona: tenpo', NULL, 2),
+  ('76b85726-f0bb-522d-bb72-164a9186b3d2', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'rol', array['center', 'inside', 'interior', 'core', 'midst']::text[], '', 'toki pona: insa', NULL, 3),
+  ('2b4cd4ac-6427-54ab-aee8-26f3a12559d0', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'ren', array['front', 'face', 'anterior', 'wall', 'foremost surface']::text[], '', 'toki pona: sinpin', NULL, 4),
+  ('d7011621-4f4a-5431-a1d6-51152f63e873', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'wod', array['back', 'rear', 'behind', 'posterior']::text[], '', 'toki pona: monsi', NULL, 5),
+  ('3667db5d-1810-5d81-995e-3de06a8084f4', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'vum', array['side', 'hip', 'edge', 'vicinity', 'adjacency', 'flank']::text[], '', 'toki pona: poka', NULL, 6),
+  ('1f8b8898-36f6-53f3-aeaa-93309e70f281', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'wit', array['top', 'area above', 'summit', 'elevation', 'upper part']::text[], '', 'toki pona: sewi', NULL, 7),
+  ('75a7c278-e028-58f8-a1dd-eebb02f8d6cb', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'nag', array['bottom', 'area below', 'base', 'foundation', 'downward']::text[], '', 'toki pona: anpa', NULL, 8),
+  ('bff19180-7719-5e59-8195-3c14249826d9', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'hum', array['round', 'circle', 'sphere', 'ball', 'wheel', 'cycle', 'loop']::text[], '', 'toki pona: sike', NULL, 9),
+  ('b96396d8-b3b3-579e-803e-6b8bff7c51ff', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'mem', array['same', 'similar', 'equal', 'parallel', 'peer', 'counterpart']::text[], '', 'toki pona: sama', NULL, 10),
+  ('8617a6ef-ccb7-56a2-bfec-573b69e83150', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'hil', array['different', 'other', 'altered', 'distinct', 'change', 'variation']::text[], '', 'toki pona: ante', NULL, 11),
+  ('bb06e2ce-8618-5516-9a01-0534523778f3', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'tar', array['number', 'count', 'quantity', 'math', 'rank']::text[], '', 'toki pona: nanpa', NULL, 12),
+  ('1080375f-0568-5945-a6ab-2a7ae4556fe4', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'lag', array['knot']::text[], '', '', NULL, 13),
+  ('3b4be95d-c4a8-5357-a9bc-5aa0b9c74cd2', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'wis', array['spiral']::text[], '', '', NULL, 14),
+  ('abb5c4ab-8583-57c0-9664-6a78539d95ba', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'zic', array['twist']::text[], '', '', NULL, 15),
+  ('cf8f5371-7b0c-55b5-9ce8-0aafe9481c88', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'ber', array['bend']::text[], '', '', NULL, 16),
+  ('b38f609c-5b1d-5e7d-b1db-af2ced641e70', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'sen', array['order organized']::text[], '', '', NULL, 17),
+  ('ebf20177-f66b-529d-8920-6fcbfb6f4d09', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'cod', array['chaos']::text[], '', '', NULL, 18),
+  ('0b7e161f-6088-549d-a4b4-a86c52953d62', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'ced', array['sequence']::text[], '', '', NULL, 19),
+  ('9bec3987-1962-5f56-8776-5ffe989c9f48', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'bem', array['level layer']::text[], '', '', NULL, 20),
+  ('a6945a7b-ea8d-560c-9da4-5f47fa903979', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'sep', array['boundary']::text[], '', '', NULL, 21),
+  ('f5d1a24f-8c7d-5bf3-b2f8-e3da8b1ed82f', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'zel', array['random', 'chance', 'luck', 'probability']::text[], '', '', NULL, 22),
+  ('c81adcd8-3287-59f0-a781-95f8003ea8fa', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', NULL, array['point dot']::text[], '', '', NULL, 23),
+  ('b0fd4d42-be05-514d-a831-500c0a69be13', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'xen', array['agency', 'volitional actor concept']::text[], '', '', NULL, 24),
+  ('087526f0-3d9e-582e-b5ea-3ebfdc9d52ec', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'xom', array['patienthood', 'undergoer concept']::text[], '', '', NULL, 25),
+  ('b81b4ce7-fb4b-5143-9561-6ad8503e389e', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'lax', array['abundance', 'high degree concept']::text[], '', '', NULL, 26),
+  ('cfee5fb5-66ed-5b39-aaa4-7617feb92752', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'tix', array['scarcity', 'low degree concept']::text[], '', '', NULL, 27),
+  ('a4960ef3-3849-5540-8b6a-6a275904609e', '67dfc7c5-32ad-591d-ac29-e48fe01d3044', 'six', array['opposition', 'inverse concept']::text[], '', '', NULL, 28);
 
 insert into public.word_sound_features (word_id, sound_feature_id) values
   ('f931d8b2-29f4-5ed6-af50-e400fd38c2a3', '22a6febe-e219-5943-a202-f833db2d0c26'),
@@ -671,7 +664,7 @@ insert into public.word_sound_features (word_id, sound_feature_id) values
   ('0c74a452-c49b-56ba-ab33-9e6b3402fee3', '22a6febe-e219-5943-a202-f833db2d0c26'),
   ('267afa52-8df6-5768-ba73-c424050cebbb', 'f38ed3d8-694a-5137-8766-a6ee38284c41'),
   ('267afa52-8df6-5768-ba73-c424050cebbb', '8fa5993d-d556-5f13-b24c-b73766385cb9'),
-  ('4ab8bcf6-60e5-54cd-a0b0-7ec325c728b5', '6671b722-f480-5fc3-9bfb-664d5434341b'),
+  ('ebf9829c-be14-5c0f-bd60-30b4faeea4cb', '6671b722-f480-5fc3-9bfb-664d5434341b'),
   ('2a6c93fc-4ee1-530c-8f0c-20ea228e96db', '8fa5993d-d556-5f13-b24c-b73766385cb9'),
   ('2a6c93fc-4ee1-530c-8f0c-20ea228e96db', '6671b722-f480-5fc3-9bfb-664d5434341b'),
   ('83c6f205-f380-534c-939e-831cf8781955', '22a6febe-e219-5943-a202-f833db2d0c26'),
@@ -715,8 +708,8 @@ insert into public.word_sound_features (word_id, sound_feature_id) values
   ('5de31761-9f66-541e-b49b-ad81a2dad530', '22a6febe-e219-5943-a202-f833db2d0c26'),
   ('69d71511-488f-59b8-9794-46ae64837ba0', '6671b722-f480-5fc3-9bfb-664d5434341b'),
   ('69d71511-488f-59b8-9794-46ae64837ba0', '22a6febe-e219-5943-a202-f833db2d0c26'),
-  ('d8590edf-07e8-5304-9b87-d9a0493a3311', '22a6febe-e219-5943-a202-f833db2d0c26'),
-  ('aed997b9-df2f-5dee-9f4e-e2e8d3267118', '22a6febe-e219-5943-a202-f833db2d0c26'),
+  ('f3a00d2c-a4d9-5695-96c7-a48246889cec', '22a6febe-e219-5943-a202-f833db2d0c26'),
+  ('0eb41664-2163-5bd5-ab7d-f4e6ae039680', '22a6febe-e219-5943-a202-f833db2d0c26'),
   ('2b75851f-1a7b-5ba0-9c94-0a2a4771cfee', '22a6febe-e219-5943-a202-f833db2d0c26'),
   ('91e83a9f-c320-5cb7-9202-681fdaab023d', 'a9916536-1dd4-5369-b5fc-81c516295106'),
   ('e5fde719-0ce6-5b64-bbdb-e64d398c177f', 'a9916536-1dd4-5369-b5fc-81c516295106'),
@@ -729,7 +722,7 @@ insert into public.word_sound_features (word_id, sound_feature_id) values
   ('11d2b064-938b-5841-89cf-3d4834a52336', '8fa5993d-d556-5f13-b24c-b73766385cb9'),
   ('19f6ebfa-e2ba-56c5-9145-291226bcd05a', '22a6febe-e219-5943-a202-f833db2d0c26'),
   ('e10eeb92-31ca-5d9f-95e4-7e0e5a7782a9', 'a9916536-1dd4-5369-b5fc-81c516295106'),
-  ('85e8cc19-25d9-56ff-86f4-bf716dfc08aa', '8fa5993d-d556-5f13-b24c-b73766385cb9'),
+  ('60a4d97c-de81-5b59-babd-48562f6be6f0', '8fa5993d-d556-5f13-b24c-b73766385cb9'),
   ('974e5e1f-b762-5560-b7c4-35c90c5227ae', '22a6febe-e219-5943-a202-f833db2d0c26'),
   ('652f51c7-e350-5ba9-87c9-b605eb65e41b', 'a9916536-1dd4-5369-b5fc-81c516295106'),
   ('652f51c7-e350-5ba9-87c9-b605eb65e41b', 'f38ed3d8-694a-5137-8766-a6ee38284c41'),
@@ -741,7 +734,7 @@ insert into public.word_sound_features (word_id, sound_feature_id) values
   ('b2b8d7ec-b944-560c-a5bf-5bdc056b7132', 'a9916536-1dd4-5369-b5fc-81c516295106'),
   ('287812e2-e316-58ca-b222-95c3f8ee6e3d', 'a9916536-1dd4-5369-b5fc-81c516295106'),
   ('287812e2-e316-58ca-b222-95c3f8ee6e3d', '8fa5993d-d556-5f13-b24c-b73766385cb9'),
-  ('1521aca5-099a-5871-8341-459036b9bc12', '6671b722-f480-5fc3-9bfb-664d5434341b'),
+  ('14e81817-f804-5aa9-9a91-2be1e3cb7234', '6671b722-f480-5fc3-9bfb-664d5434341b'),
   ('8da7002b-399f-5756-8f9c-8a91698dfbee', '6671b722-f480-5fc3-9bfb-664d5434341b'),
   ('72ccc425-5f84-577d-a4e1-9a57df7fd5bd', 'f38ed3d8-694a-5137-8766-a6ee38284c41'),
   ('5ec64ec3-2e31-5a78-a985-77f8dac64934', '22a6febe-e219-5943-a202-f833db2d0c26'),
@@ -826,15 +819,15 @@ insert into public.groups (id, category_id, slug, name, description, expanded_md
   ('50db485c-2413-54b7-b925-f08b068d922f', 'e28244f1-d460-56bd-8da0-ab08fed59bf2', 'perception', 'perception', 'Senses and sensory verbs.', '', 2);
 
 insert into public.word_groups (word_id, group_id) values
-  ('e25a4cb8-2be1-5255-b5ec-577a4fa81228', 'bcec33d0-aede-5278-9115-c00af619500c'),
+  ('4a0e4b25-a653-5429-976f-fb7542113d1b', 'bcec33d0-aede-5278-9115-c00af619500c'),
   ('d8abb6b9-de37-5da9-b0e0-1ab46663df9a', 'bcec33d0-aede-5278-9115-c00af619500c'),
   ('21fde7d2-0cba-5d69-8158-145255ec887b', 'bcec33d0-aede-5278-9115-c00af619500c'),
   ('385c3f78-c09a-587b-9c5e-393314e9abd4', 'bcec33d0-aede-5278-9115-c00af619500c'),
   ('bf8b909b-6216-5097-bf8b-ba4df8eee5de', 'bcec33d0-aede-5278-9115-c00af619500c'),
   ('a566ed99-f049-5673-9275-8022e5d6d42f', 'bcec33d0-aede-5278-9115-c00af619500c'),
   ('9b70fb83-02e9-52b7-af62-981e060dc544', '6f01e0d2-12d4-5daa-89cd-a635cf1a16cf'),
-  ('352693c2-013f-5a0f-a91f-064199682539', '6f01e0d2-12d4-5daa-89cd-a635cf1a16cf'),
-  ('dc223dd5-2e74-55be-b59f-a7de7a1b1f87', '6f01e0d2-12d4-5daa-89cd-a635cf1a16cf'),
+  ('9254295c-82d8-5f2c-b81c-656b0e2dadc1', '6f01e0d2-12d4-5daa-89cd-a635cf1a16cf'),
+  ('092e7260-a8e2-5821-b487-78c67d5d9a19', '6f01e0d2-12d4-5daa-89cd-a635cf1a16cf'),
   ('2ab47e9d-2024-58ee-8e3b-5d6af200d2bc', '6f01e0d2-12d4-5daa-89cd-a635cf1a16cf'),
   ('f5f0915f-02b4-5c1c-a0c4-2f69cd159b80', '6f01e0d2-12d4-5daa-89cd-a635cf1a16cf'),
   ('c620f301-c818-587a-94ff-66495d841245', '6f01e0d2-12d4-5daa-89cd-a635cf1a16cf'),
@@ -867,12 +860,12 @@ insert into public.word_groups (word_id, group_id) values
   ('420947a2-20ba-529b-9f60-1bca84bcc558', '27bf4b5a-1184-5d7c-b8f5-5338b2084be3'),
   ('72ccc425-5f84-577d-a4e1-9a57df7fd5bd', '27bf4b5a-1184-5d7c-b8f5-5338b2084be3'),
   ('5ec64ec3-2e31-5a78-a985-77f8dac64934', '27bf4b5a-1184-5d7c-b8f5-5338b2084be3'),
-  ('6140783a-25e6-532c-a482-fcaadb9709d0', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
+  ('53507787-8147-5ef3-8cad-ebede0bab50c', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
   ('06edd393-68a3-53c0-8132-19a0294c5697', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
-  ('52e82822-1bfa-5074-8731-1417b39d49f9', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
-  ('8a37edf5-5db5-52de-89a7-8e2c4e053a97', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
-  ('d8d086a3-d2a9-5ffc-b8b3-1ced7b044b1e', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
-  ('79e58561-da7c-55ca-8399-6525ff135e66', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
+  ('8273ba35-3e30-558b-b7d2-104bef853459', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
+  ('2f467885-be3a-5900-80ce-694767994240', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
+  ('cde7369c-0870-5ff9-ad57-c274319db749', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
+  ('9524d160-7326-52aa-8cd5-6272340643cd', '9174b61a-9f66-5109-8f9b-1f4ae557479e'),
   ('3ddf3b64-843b-53bc-a55c-fd14187d21eb', 'a405602b-1d7b-5758-b362-ed8942352a2b'),
   ('6c71ba03-db43-59e7-8657-b7002d2afc97', 'a405602b-1d7b-5758-b362-ed8942352a2b'),
   ('d1804c1c-0d96-5139-92e9-9fbadb751e12', 'a405602b-1d7b-5758-b362-ed8942352a2b'),
@@ -895,24 +888,22 @@ insert into public.relation_types (id, slug, name, forward_label, reverse_label,
   ('d2ee5a02-f57c-53e1-ba29-da72c6d544ea', 'complement', 'complement', 'complements', 'complements', true, true, 'complement'::public.enum_spelling_rule, 'complementary yin/yang pair');
 
 insert into public.word_relations (id, source_word_id, target_word_id, relation_type_id) values
-  ('37ff0873-4af8-564f-8a04-67beabe609af', 'e25a4cb8-2be1-5255-b5ec-577a4fa81228', 'a350b031-259e-5b93-9a4b-003a26f7a39f', '5af922e3-aada-5214-98de-7f71a240ef3d'),
+  ('73abed58-1f7c-501d-8244-c28cb3dcfd6d', '4a0e4b25-a653-5429-976f-fb7542113d1b', 'b0fd4d42-be05-514d-a831-500c0a69be13', '5af922e3-aada-5214-98de-7f71a240ef3d'),
   ('fb6903ed-f408-5999-8c15-9dcdd10236ef', 'd8abb6b9-de37-5da9-b0e0-1ab46663df9a', '087526f0-3d9e-582e-b5ea-3ebfdc9d52ec', '5af922e3-aada-5214-98de-7f71a240ef3d'),
   ('29e06f1e-a436-54a0-a857-c2043151d244', 'e7cec3fc-79ab-5186-adec-d16f502bdd40', 'b81b4ce7-fb4b-5143-9561-6ad8503e389e', '5af922e3-aada-5214-98de-7f71a240ef3d'),
   ('cfff04bc-aa72-5b1a-8710-f4cd2085d043', 'a8b00a75-f1cd-5e4e-8364-17a318e8c2ab', 'cfee5fb5-66ed-5b39-aaa4-7617feb92752', '5af922e3-aada-5214-98de-7f71a240ef3d'),
   ('523acaa7-0e06-56a1-ab62-c0a40662f291', 'd31e84cd-7f1c-5955-9814-c621e423d9e2', 'a4960ef3-3849-5540-8b6a-6a275904609e', '5af922e3-aada-5214-98de-7f71a240ef3d'),
-  ('08c2dfde-aacd-5b7b-9e86-f5a9341b9061', 'e25a4cb8-2be1-5255-b5ec-577a4fa81228', 'd8abb6b9-de37-5da9-b0e0-1ab46663df9a', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('9fc1380c-357b-5e74-b1aa-3ecdeeeaae23', '352693c2-013f-5a0f-a91f-064199682539', 'dc223dd5-2e74-55be-b59f-a7de7a1b1f87', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('e62d85c3-3979-58cf-8536-55856358da87', '0704a540-981a-543d-af58-728900b40b55', '0f6a134e-7518-5826-9275-bdb156416b94', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('a615e542-0be2-5bd9-92fc-0fca066743a5', '4a0e4b25-a653-5429-976f-fb7542113d1b', 'd8abb6b9-de37-5da9-b0e0-1ab46663df9a', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('f20c63cc-a86e-5a79-b6eb-9fed6184645a', '9254295c-82d8-5f2c-b81c-656b0e2dadc1', '092e7260-a8e2-5821-b487-78c67d5d9a19', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('2a7a2a5c-abc2-545d-bc5d-c406ca2d8002', '0704a540-981a-543d-af58-728900b40b55', '161bee72-9052-5ca2-bdb2-22ed016496d8', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('c8ef2702-cd13-5bf0-93cd-63b0312a6af5', '42a29063-dd2a-5ca8-be66-1e70c5d1f7a7', 'c64aed9d-3431-52b4-9c2f-0f739f3e8620', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('b6ed356a-1a6c-51e3-b2f3-2cff858e7157', '14e65695-8cc1-50e5-a3b3-9bc2122425b7', 'e1a0f16f-f9f5-5853-a31d-8d762a4d0f79', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('fad3055f-4a6c-58d1-ae5a-2af1a40ef1a6', '1e02cd4e-038b-5ff4-b63d-29a6e32888ec', '949b658f-1601-538a-b807-f2ee7a25d4a9', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('152583e6-8a8f-5f96-a737-017bb0df1b74', '1f7bcd8d-f217-5ce3-b11f-43baeb20c646', 'd63d7813-f24b-5198-9c1b-7ef667951e00', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('482e4448-7d51-5173-ae64-2b80e5187480', 'ff772b30-b51e-5e7b-8aab-3bd906131af8', '813ae1bd-04ef-5590-83a6-43b14869698f', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('d46968a3-3a17-5075-b64b-0dde02d01eee', '2b12bb5a-78db-5138-9244-f04ce0861f83', 'b74f6091-162f-50c7-8101-a8ef31919fbd', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('7b7d6964-51c9-5c1b-a232-69809d4b0c06', '08ef4a42-b227-52e3-b5f6-7e10b151b9ae', 'dd7679be-81da-50a3-9b5a-db05351b2a45', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('2baef780-1808-5e53-93f6-33201d36b41f', '50ca0dff-c69b-5231-9d31-81ae42ec97bb', '67c930c6-6865-503c-8508-a444b2d505d6', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('8da26394-b5a6-5854-80c5-43029c2fab80', '86ea196a-f489-5250-bb0c-321d7a154763', 'acfc270d-e572-56bc-9ce5-237e7852450c', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('6d5dd475-4a06-5c21-b2c4-8755e76db35e', '5098cc14-0330-5210-a7c7-d78baee9f83e', 'd96f8756-2d11-5379-b518-df0eb58553d9', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('d58dfd8b-056a-57ad-97ce-7b3d51f7015d', '558038c4-3e43-5378-9d34-357287c87405', '97117179-2ee3-53f0-9f8c-992024bb7194', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('bfd26942-c13f-5eac-b39c-5fd02b896964', '92d2e581-945e-5889-bbbe-410453c680b2', '645957af-ad10-5f37-94fa-ca546f2812a1', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('1adebdf8-a7bb-57ef-a7b6-9d514e42ca28', '3996fb67-1d9c-53e7-a9c6-679eaa2db17a', '3e435053-e9dd-5360-b6b2-4d4b5a0b4694', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
@@ -922,17 +913,17 @@ insert into public.word_relations (id, source_word_id, target_word_id, relation_
   ('84c33a27-a146-5bd6-aa6a-5475685aacf0', 'c0c31010-d64e-5611-8566-f6e2bcfaef9a', '1f77c762-9602-5f46-af19-ad658ab1baea', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('f36ff457-16e8-5abf-886d-8f255046e4b2', 'e58fbe61-4a83-5138-ba99-4da7fee40042', 'f0ae6d78-857f-5fba-98f9-a36884ec80ee', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('e215347c-4ed5-5a43-9903-69c847456288', '267afa52-8df6-5768-ba73-c424050cebbb', 'b93d1a5f-1bea-588b-b81a-0da84308e09f', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('e6e826ae-e87f-598b-ab0f-b2799353b6b1', '4ab8bcf6-60e5-54cd-a0b0-7ec325c728b5', '2a6c93fc-4ee1-530c-8f0c-20ea228e96db', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('fe8992e8-f5f4-50be-8b53-4e4cc9394913', 'd8590edf-07e8-5304-9b87-d9a0493a3311', 'aed997b9-df2f-5dee-9f4e-e2e8d3267118', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('9d43737d-55b7-59d9-b42e-e8c164799a12', 'ebf9829c-be14-5c0f-bd60-30b4faeea4cb', '2a6c93fc-4ee1-530c-8f0c-20ea228e96db', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('076ff1a3-777d-580a-afc2-64935e2d52ae', 'f3a00d2c-a4d9-5695-96c7-a48246889cec', '0eb41664-2163-5bd5-ab7d-f4e6ae039680', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('a9c47645-f315-5b0d-a496-199212b8d27f', '6c39d9b6-8fdf-5f80-a245-67ebb3bbf5d5', '79097100-a230-5cb4-8f08-a2e095003c7e', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('5e5042ee-34c1-5cde-8c04-c3aa0c771b53', '85e8cc19-25d9-56ff-86f4-bf716dfc08aa', '652f51c7-e350-5ba9-87c9-b605eb65e41b', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('177b217b-ebd9-50eb-960b-33f669a9a934', '287812e2-e316-58ca-b222-95c3f8ee6e3d', '1521aca5-099a-5871-8341-459036b9bc12', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('188c21bc-21a4-52da-a3ee-1a0e446b32f9', '6140783a-25e6-532c-a482-fcaadb9709d0', '06edd393-68a3-53c0-8132-19a0294c5697', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('7d2bda2f-c5b2-59ba-8782-05f8bfe01d73', '52e82822-1bfa-5074-8731-1417b39d49f9', '8a37edf5-5db5-52de-89a7-8e2c4e053a97', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('b635e71d-76b6-5a69-a01d-93b3df782747', 'd8d086a3-d2a9-5ffc-b8b3-1ced7b044b1e', '79e58561-da7c-55ca-8399-6525ff135e66', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('5ffc0c1d-0fc4-502a-81b9-d450c2987ae2', '57634059-9b79-53ef-9653-843eec495ae2', '2d1b6e9a-eb18-560f-87ee-975df917722b', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('487c1c81-fba8-5fbc-8083-7d0da895fd3c', '60a4d97c-de81-5b59-babd-48562f6be6f0', '652f51c7-e350-5ba9-87c9-b605eb65e41b', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('044413c8-a7e4-5b7d-aaec-695b9e70914b', '287812e2-e316-58ca-b222-95c3f8ee6e3d', '14e81817-f804-5aa9-9a91-2be1e3cb7234', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('d63cbc7c-ad08-5257-8a77-281e035eb78f', '53507787-8147-5ef3-8cad-ebede0bab50c', '06edd393-68a3-53c0-8132-19a0294c5697', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('d0951d9a-45a8-54fd-9430-2ec1b12e4368', '8273ba35-3e30-558b-b7d2-104bef853459', '2f467885-be3a-5900-80ce-694767994240', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('e527f43e-129e-5a7d-b66e-22f6d6bfb00d', 'cde7369c-0870-5ff9-ad57-c274319db749', '9524d160-7326-52aa-8cd5-6272340643cd', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('677611cd-c02b-530b-8d61-a1ebfb977ddf', '7fa6755d-8c3e-58f2-9dc8-5bea06b06fc0', '79cb42a7-a2df-55f2-b9b9-8fc0e971f4b2', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('907fa45a-355f-57bc-9b7a-2c1920d2ffd3', '5ec64ec3-2e31-5a78-a985-77f8dac64934', '94b0bd09-3eeb-57a4-84a0-2a45418f01c2', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('f60d4ffe-278c-50ff-b8f5-116add970918', '73427993-e099-5eeb-b550-439dbc611325', '8ce4a640-cd3d-562d-aa9b-550f2b00850b', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('934b36d0-bcf6-591e-90b2-eeedc6b0999c', '88fc936a-f95a-561e-b983-0112a54f48d9', 'a704ad5d-1d32-52e5-8c3a-f45347b2d498', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('9ce68158-9161-5fc1-9026-5be7066795a2', '6c71ba03-db43-59e7-8657-b7002d2afc97', 'd1804c1c-0d96-5139-92e9-9fbadb751e12', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('542e2904-ff99-549f-a8d1-427f98589ae4', '6de33131-34e9-5ec7-bdce-b895675022a6', '68245a5b-589a-5e76-9180-7b20c095f656', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('40de7135-5013-5597-9af3-e33d2703197e', '71b363c6-d936-527e-b765-46d30b1052b9', 'eb28fd53-1b36-58c1-aaae-228ccb2daf77', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
@@ -940,14 +931,14 @@ insert into public.word_relations (id, source_word_id, target_word_id, relation_
   ('55a85181-c3ee-5cc7-9de9-601b30ecb913', '1f8b8898-36f6-53f3-aeaa-93309e70f281', '75a7c278-e028-58f8-a1dd-eebb02f8d6cb', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('e687a34c-9f45-5bc4-a987-5df0266435c1', 'b96396d8-b3b3-579e-803e-6b8bff7c51ff', '8617a6ef-ccb7-56a2-bfec-573b69e83150', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('00ebb3e7-abcf-5738-ad59-03c384d85db1', 'b38f609c-5b1d-5e7d-b1db-af2ced641e70', 'ebf20177-f66b-529d-8920-6fcbfb6f4d09', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('2ef0b3af-49c7-5b3c-84d3-2a34ca7f1e8b', '78b95650-bc07-5bfb-baa9-428386966629', '7800fc91-aa37-551f-8f7f-1846f3b966e4', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('d8960870-1160-53cf-89a5-4e9cf555365a', '9fd8a145-611f-5fc7-b03c-76004c112200', '0e091c71-d4f9-5179-ba24-1bfe6fd28518', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('49ff2720-0ba6-51ac-947b-50b1e3caf688', '966f40aa-fd37-5429-81bc-a2d668f11328', '67c72c03-fad3-5049-8e76-6961780d76e9', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
-  ('4551d97c-3c15-54c7-8f62-657ea53619d1', 'a350b031-259e-5b93-9a4b-003a26f7a39f', '087526f0-3d9e-582e-b5ea-3ebfdc9d52ec', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('2776854a-3576-5915-a09b-01538dc18640', 'e5930832-3e58-5bb4-af54-cc4092177893', 'a091a4d7-9ebb-5195-96a6-a205255bd13d', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('33ef44b5-113b-5a62-8dc4-8441d5e26f7c', 'ce23a2e3-1a7f-5f00-9b1d-8326170d0510', '163fa73a-7d3d-51ce-b733-bbe08433c1c1', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('853e993e-58c9-5915-af43-e6b68ed7ad0a', '341b55aa-0cec-5ede-bcbe-ceec35a28754', '62fff4a0-f9f2-56c0-894b-2560dfd67248', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
+  ('d0957aa2-b0f0-5850-840a-36d6732fa27f', 'b0fd4d42-be05-514d-a831-500c0a69be13', '087526f0-3d9e-582e-b5ea-3ebfdc9d52ec', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea'),
   ('1eef6c15-e926-5fa3-ab78-5371745c394a', 'b81b4ce7-fb4b-5143-9561-6ad8503e389e', 'cfee5fb5-66ed-5b39-aaa4-7617feb92752', 'd2ee5a02-f57c-53e1-ba29-da72c6d544ea') on conflict do nothing;
 
 insert into public.examples (id, formula_tokens, english, tokipona, ithkuil, sort_order) values
-  ('46642cbe-5b98-5279-84e2-6bc8b8f87b1e', '[{"type":"word","word_id":"50ca0dff-c69b-5231-9d31-81ae42ec97bb"},{"type":"word","word_id":"e25a4cb8-2be1-5255-b5ec-577a4fa81228"},{"type":"word","word_id":"85e8cc19-25d9-56ff-86f4-bf716dfc08aa"},{"type":"word","word_id":"6adf6378-e3a0-5205-b6c0-b9c068de4e7f"},{"type":"word","word_id":"5e5757a1-8196-55c6-b9ee-a09e445b745a"},{"type":"word","word_id":"d8abb6b9-de37-5da9-b0e0-1ab46663df9a"},{"type":"word","word_id":"9d67d8a7-6b86-53d7-8a03-51139cd477be"},{"type":"word","word_id":"71b363c6-d936-527e-b765-46d30b1052b9"},{"type":"word","word_id":"607fda78-f52a-5e90-af3c-6943fe98bfd4"},{"type":"word","word_id":"50ca0dff-c69b-5231-9d31-81ae42ec97bb"},{"type":"word","word_id":"385c3f78-c09a-587b-9c5e-393314e9abd4"}]'::jsonb, 'i gave my friend the book.', '', '', 1),
+  ('46642cbe-5b98-5279-84e2-6bc8b8f87b1e', '[{"type":"word","word_id":"50ca0dff-c69b-5231-9d31-81ae42ec97bb"},{"type":"word","word_id":"4a0e4b25-a653-5429-976f-fb7542113d1b"},{"type":"word","word_id":"60a4d97c-de81-5b59-babd-48562f6be6f0"},{"type":"word","word_id":"6adf6378-e3a0-5205-b6c0-b9c068de4e7f"},{"type":"word","word_id":"5e5757a1-8196-55c6-b9ee-a09e445b745a"},{"type":"word","word_id":"d8abb6b9-de37-5da9-b0e0-1ab46663df9a"},{"type":"word","word_id":"9d67d8a7-6b86-53d7-8a03-51139cd477be"},{"type":"word","word_id":"71b363c6-d936-527e-b765-46d30b1052b9"},{"type":"word","word_id":"607fda78-f52a-5e90-af3c-6943fe98bfd4"},{"type":"word","word_id":"50ca0dff-c69b-5231-9d31-81ae42ec97bb"},{"type":"word","word_id":"385c3f78-c09a-587b-9c5e-393314e9abd4"}]'::jsonb, 'i gave my friend the book.', '', '', 1),
   ('41ba6ce4-4a3f-5930-b54d-6fc5dcfc9078', '[]'::jsonb, 'she ran quickly.', '', '', 2),
   ('aac8b81b-c3cc-508e-a63c-828da2084ac0', '[]'::jsonb, 'the tree is taller than the house.', '', '', 3),
   ('7c54ad54-d15b-568d-97a0-5ce8b2b49b85', '[]'::jsonb, 'i broke the cup.', '', '', 4),
@@ -1025,9 +1016,9 @@ insert into public.example_groups (example_id, group_id) values
   ('8d879ac8-5c9a-54dc-afa0-cdeae4fd598c', '7b09776a-fd09-57b5-b39b-13b51f9d4993') on conflict do nothing;
 
 insert into public.word_examples (id, word_id, example_id, highlight) values
-  ('f31fcb03-b5a2-5bdf-ac97-17786294c9be', 'e25a4cb8-2be1-5255-b5ec-577a4fa81228', '46642cbe-5b98-5279-84e2-6bc8b8f87b1e', 'case.nominative.agent'),
-  ('55c3abfd-1116-5031-bb12-2ce7b9d91a17', 'e25a4cb8-2be1-5255-b5ec-577a4fa81228', '41ba6ce4-4a3f-5930-b54d-6fc5dcfc9078', 'case.nominative.actor'),
-  ('c592c74c-41e8-5317-9b5c-f3c2e7f694bd', 'e25a4cb8-2be1-5255-b5ec-577a4fa81228', 'aac8b81b-c3cc-508e-a63c-828da2084ac0', 'case.nominative.comparee'),
+  ('c1f26ba8-e23b-5aa5-b4d7-bf883f2b094c', '4a0e4b25-a653-5429-976f-fb7542113d1b', '46642cbe-5b98-5279-84e2-6bc8b8f87b1e', 'case.nominative.agent'),
+  ('e62be076-2088-564d-baa7-e2f7b932397b', '4a0e4b25-a653-5429-976f-fb7542113d1b', '41ba6ce4-4a3f-5930-b54d-6fc5dcfc9078', 'case.nominative.actor'),
+  ('7bedd86f-0200-52eb-a40f-641c74b2a33b', '4a0e4b25-a653-5429-976f-fb7542113d1b', 'aac8b81b-c3cc-508e-a63c-828da2084ac0', 'case.nominative.comparee'),
   ('318ea3c9-0659-5e89-8e3b-3ca2d55f3690', 'd8abb6b9-de37-5da9-b0e0-1ab46663df9a', '7c54ad54-d15b-568d-97a0-5ce8b2b49b85', 'case.accusative.patient'),
   ('fd09c634-2acb-5f34-94e8-8c931e7ccf5c', 'd8abb6b9-de37-5da9-b0e0-1ab46663df9a', '46642cbe-5b98-5279-84e2-6bc8b8f87b1e', 'case.accusative.theme.transferred'),
   ('069da4b8-556c-548b-80ce-b6a4dbefd2e3', 'd8abb6b9-de37-5da9-b0e0-1ab46663df9a', '5643f342-c515-576f-8bc7-bc1bd1be229f', 'case.accusative.theme.stimulus'),
@@ -1049,16 +1040,16 @@ insert into public.word_examples (id, word_id, example_id, highlight) values
   ('71419c5b-7263-56b4-9c9b-6dab2dcbd7d0', '9b70fb83-02e9-52b7-af62-981e060dc544', '12e9805c-0bc2-587c-8578-e89a401cac47', 'case.locative.discourse.concurrent'),
   ('964c85b6-1cca-52f5-b77a-fb22721c1169', '2ab47e9d-2024-58ee-8e3b-5d6af200d2bc', '1d95b18d-f527-568b-82b1-034a9f7d31ef', 'case.extent.spatial'),
   ('5349cd6e-b792-5d1a-b095-f1a06d26958f', '2ab47e9d-2024-58ee-8e3b-5d6af200d2bc', 'e682c5ff-729f-57d8-92c3-d007493c8fda', 'case.extent.temporal'),
-  ('a48d6f23-4c41-5ee2-949d-8c7c4ac739d5', '352693c2-013f-5a0f-a91f-064199682539', '26c5fec5-63f4-591e-9345-ee119550c477', 'case.ablative.spatial.origin'),
-  ('c3a29bcf-a879-501a-9d57-65b60a062546', '352693c2-013f-5a0f-a91f-064199682539', '4a961e39-f3d0-54c4-b694-a44aa9912575', 'case.ablative.temporal.start'),
-  ('7bfb506a-52e4-5753-9dc7-c6d9557d8943', '352693c2-013f-5a0f-a91f-064199682539', '190e7b92-6252-5f14-9929-47947ebab656', 'case.ablative.state.origin'),
-  ('e02bc3fa-2538-5aec-95b4-9c267865a02f', '352693c2-013f-5a0f-a91f-064199682539', '72ece87f-330d-5460-8857-ebfa69978b72', 'case.ablative.discourse.sequence'),
-  ('7487f0f4-7e3d-530c-b5de-7c698a4fb722', 'dc223dd5-2e74-55be-b59f-a7de7a1b1f87', '26c5fec5-63f4-591e-9345-ee119550c477', 'case.allative.spatial.destination'),
-  ('fec7ecfb-1bd1-55cd-b3f5-f6a30a92fe16', 'dc223dd5-2e74-55be-b59f-a7de7a1b1f87', '6691d074-6510-573e-99fd-a966339612c5', 'case.allative.spatial.direction'),
-  ('a07d7531-e462-5c6e-be1c-908405d7aa30', 'dc223dd5-2e74-55be-b59f-a7de7a1b1f87', 'd5708e4c-788d-5161-b333-2c7635d3d9f2', 'case.allative.temporal.end'),
-  ('7c5246e2-d79e-55b2-9960-b3f7c8ae2acf', 'dc223dd5-2e74-55be-b59f-a7de7a1b1f87', '190e7b92-6252-5f14-9929-47947ebab656', 'case.allative.state.result'),
-  ('973aa94a-6c29-541f-bf3d-8d09b80ff735', 'dc223dd5-2e74-55be-b59f-a7de7a1b1f87', '375fabec-2964-57fb-aa6d-aaf9d05fda98', 'case.allative.exchange.gain'),
-  ('48f8bdd8-da8e-5335-ae08-2a98e103d115', 'dc223dd5-2e74-55be-b59f-a7de7a1b1f87', '2af5867c-b793-55ba-9fa2-087b7518b611', 'case.allative.discourse.endpoint'),
+  ('a9947e6c-5761-541c-9e74-bce278ff7852', '9254295c-82d8-5f2c-b81c-656b0e2dadc1', '26c5fec5-63f4-591e-9345-ee119550c477', 'case.ablative.spatial.origin'),
+  ('2a36b2e2-792f-5924-9be0-815f25bc23d4', '9254295c-82d8-5f2c-b81c-656b0e2dadc1', '4a961e39-f3d0-54c4-b694-a44aa9912575', 'case.ablative.temporal.start'),
+  ('36bbf7fa-367e-53cf-a9e1-0c07eb539e0d', '9254295c-82d8-5f2c-b81c-656b0e2dadc1', '190e7b92-6252-5f14-9929-47947ebab656', 'case.ablative.state.origin'),
+  ('07992fcd-88fb-5ab2-bc4e-30bc0c4242cb', '9254295c-82d8-5f2c-b81c-656b0e2dadc1', '72ece87f-330d-5460-8857-ebfa69978b72', 'case.ablative.discourse.sequence'),
+  ('97ce1085-6489-5947-be9e-7d9d6fa9931b', '092e7260-a8e2-5821-b487-78c67d5d9a19', '26c5fec5-63f4-591e-9345-ee119550c477', 'case.allative.spatial.destination'),
+  ('e5d73122-2467-5b60-a7d7-a3c0b96f2630', '092e7260-a8e2-5821-b487-78c67d5d9a19', '6691d074-6510-573e-99fd-a966339612c5', 'case.allative.spatial.direction'),
+  ('ce45cd83-6474-5c7b-99e8-8a13bcaf5354', '092e7260-a8e2-5821-b487-78c67d5d9a19', 'd5708e4c-788d-5161-b333-2c7635d3d9f2', 'case.allative.temporal.end'),
+  ('9f06c14e-a928-5598-a30f-c841cb460f92', '092e7260-a8e2-5821-b487-78c67d5d9a19', '190e7b92-6252-5f14-9929-47947ebab656', 'case.allative.state.result'),
+  ('5416f3aa-d302-5421-b7a8-ef8e9d6dadb4', '092e7260-a8e2-5821-b487-78c67d5d9a19', '375fabec-2964-57fb-aa6d-aaf9d05fda98', 'case.allative.exchange.gain'),
+  ('b539e266-906e-56fa-9dd5-3db32b932299', '092e7260-a8e2-5821-b487-78c67d5d9a19', '2af5867c-b793-55ba-9fa2-087b7518b611', 'case.allative.discourse.endpoint'),
   ('15428628-261f-5e8a-abcb-d9358268d46f', 'f5f0915f-02b4-5c1c-a0c4-2f69cd159b80', '41934d57-62ea-5926-a6ba-d8c67c458536', 'case.perlative.spatial.path'),
   ('8522580d-7eb2-596f-8938-c6fa0f5446db', 'f5f0915f-02b4-5c1c-a0c4-2f69cd159b80', 'd11dddf0-6d78-5191-9b35-0aa22554b25e', 'case.perlative.channel'),
   ('213258c6-132f-5120-af93-3e48d6cef605', 'fb3c837d-e263-5faf-8019-164645838de1', '41ba6ce4-4a3f-5930-b54d-6fc5dcfc9078', 'case.manner.quality'),
@@ -1067,8 +1058,8 @@ insert into public.word_examples (id, word_id, example_id, highlight) values
   ('f1dee2db-d68e-5971-a22c-dc4b36b99e26', 'f849d7a9-f3fb-566b-aa1b-18f549e839e5', '5607db84-a840-5b9e-bdbe-b2f21c39b783', 'case.instrumental.means'),
   ('0682d6d6-b4da-56ae-a4b4-2879a98923bc', '0704a540-981a-543d-af58-728900b40b55', 'ef573f1e-24c5-51e4-8b4d-382a1aa2761b', 'case.comitative.companion'),
   ('effaefd7-33fa-5378-af80-6a0be02b7557', '0704a540-981a-543d-af58-728900b40b55', '42e4aa76-b531-5928-bc58-7d5fde899139', 'case.comitative.accompaniment'),
-  ('79e8afb8-181e-59d2-8e48-c282d8940f25', '0f6a134e-7518-5826-9275-bdb156416b94', '578cefc1-87d2-5753-a041-20c7bad7572a', 'case.abessive.absence'),
-  ('3b95de17-a9ed-57cb-ad01-f650b69a0c21', '0f6a134e-7518-5826-9275-bdb156416b94', 'c47e1caf-66a3-56dd-bf04-f92c14094351', 'case.abessive.exclusory'),
+  ('e46c107d-6e9a-52f7-80b5-0e2702a1c214', '161bee72-9052-5ca2-bdb2-22ed016496d8', '578cefc1-87d2-5753-a041-20c7bad7572a', 'case.abessive.absence'),
+  ('4b48d62d-cdd9-5d35-b2e6-f280bee870ef', '161bee72-9052-5ca2-bdb2-22ed016496d8', 'c47e1caf-66a3-56dd-bf04-f92c14094351', 'case.abessive.exclusory'),
   ('f0df4184-d0ca-5b2a-8f3d-b1e59600b7c5', '42a29063-dd2a-5ca8-be66-1e70c5d1f7a7', '5c323e84-314e-5d7b-8ca7-abed24e01dec', 'case.causal.cause'),
   ('0b37720e-855f-581c-af46-d5497e41763f', '42a29063-dd2a-5ca8-be66-1e70c5d1f7a7', '5285ab51-bfea-57c7-aea7-aa5fbff7a2e3', 'case.causal.reciprocity'),
   ('f3bdd1de-aaaa-50c4-a132-0bc405cf93e9', '42a29063-dd2a-5ca8-be66-1e70c5d1f7a7', '403e60af-ffc9-57ca-b87e-527a4d203214', 'case.causal.discourse.consequence'),
@@ -1092,9 +1083,9 @@ insert into public.word_examples (id, word_id, example_id, highlight) values
   ('38bbef30-10ca-5863-9b65-3fe38e500b8a', '116cea31-d265-5ff6-a627-283fb136a6e6', 'e0e94ca7-937b-5c57-8430-2323bdd4a2c8', 'case.consumptive.expenditure'),
   ('44559fe9-1ea3-531e-84c0-9606e67051f5', '116cea31-d265-5ff6-a627-283fb136a6e6', 'ecfef249-40d1-5775-b5fe-1e3f86a0f6cb', 'case.consumptive.trade.away'),
   ('daad6dd0-b0eb-58ec-acd5-01b05c9c279a', '116cea31-d265-5ff6-a627-283fb136a6e6', 'cbf38ed3-d8e7-5fd8-986a-62a9d6ca9f55', 'case.consumptive.sustenance'),
-  ('953f8973-0bc9-57b0-906c-5084fcd217ec', 'e25a4cb8-2be1-5255-b5ec-577a4fa81228', '89912f9c-2725-5d2a-a18b-9f1c073661c4', 'case.nominative.agent'),
+  ('edc1b1ae-bc58-563b-b413-20f785c3bd12', '4a0e4b25-a653-5429-976f-fb7542113d1b', '89912f9c-2725-5d2a-a18b-9f1c073661c4', 'case.nominative.agent'),
   ('7f1be630-eea9-5e63-9449-ad02f6f42843', 'd8abb6b9-de37-5da9-b0e0-1ab46663df9a', '89912f9c-2725-5d2a-a18b-9f1c073661c4', 'case.accusative.theme.stimulus'),
-  ('bc721555-5cc8-55e6-aa12-e1228486adde', 'e25a4cb8-2be1-5255-b5ec-577a4fa81228', '700da99b-b817-5f51-84f5-3e30a8b7c592', 'case.nominative.agent'),
+  ('335e1066-3e9b-5dc8-bc20-c8197d40d01d', '4a0e4b25-a653-5429-976f-fb7542113d1b', '700da99b-b817-5f51-84f5-3e30a8b7c592', 'case.nominative.agent'),
   ('7cf9c493-c3f9-57e4-a214-4a42fecce63a', 'd8abb6b9-de37-5da9-b0e0-1ab46663df9a', '700da99b-b817-5f51-84f5-3e30a8b7c592', 'case.accusative.theme.transferred'),
   ('9855136f-b26c-5862-a877-c735775362ba', '116cea31-d265-5ff6-a627-283fb136a6e6', '700da99b-b817-5f51-84f5-3e30a8b7c592', 'case.consumptive.trade.away') on conflict do nothing;
 

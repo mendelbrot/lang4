@@ -180,3 +180,7 @@ point-dot|form-relation-abstract||point dot|||
 |form-relation-abstract|lax|abundance; high degree concept|||
 |form-relation-abstract|tix|scarcity; low degree concept|||
 |form-relation-abstract|six|opposition; inverse concept|||
+excess|form-relation-abstract||too much; excess|||
+insufficient|form-relation-abstract||not enough; insufficient|||
+abundant|form-relation-abstract||abundant; plenty|||
+scarce|form-relation-abstract||rare; scarce|||
