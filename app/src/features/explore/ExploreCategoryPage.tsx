@@ -39,7 +39,7 @@ export function ExploreCategoryPage() {
     <main className="app-shell">
       <div className="space-y-6">
         {/* Structured category info box */}
-        <section className="rounded-[6px] border border-fg overflow-hidden">
+        <section className="rounded-[6px] border border-fg bg-bg overflow-hidden">
           <div
             className={`grid grid-cols-[1fr_auto_auto] items-stretch ${
               hasBody ? 'border-b border-fg' : ''
@@ -76,7 +76,7 @@ export function ExploreCategoryPage() {
                 <Link
                   key={g.id}
                   to={`/explore/group/${g.slug}`}
-                  className="rounded-[6px] border border-fg px-2.5 py-1 text-sm surface-hover"
+                  className="rounded-[6px] border border-fg bg-bg px-2.5 py-1 text-sm surface-hover"
                 >
                   {g.name}
                 </Link>
@@ -93,7 +93,7 @@ export function ExploreCategoryPage() {
               <Link
                 key={w.id}
                 to={wordUrl(w)}
-                className="flex flex-col items-center rounded-[6px] border border-fg p-1.5 text-center surface-hover"
+                className="flex flex-col items-center rounded-[6px] border border-fg bg-bg p-1.5 text-center surface-hover"
               >
                 {w.spelling ? (
                   <Glyph spelling={w.spelling} className="w-16 h-16" />

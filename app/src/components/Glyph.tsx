@@ -105,7 +105,7 @@ export function Glyph({ spelling, special, className = 'w-8 h-8', ariaLabel }: G
       aria-hidden={special === 'space' ? true : undefined}
       aria-label={special === 'space' ? undefined : label}
     >
-      <rect width="100" height="100" fill="var(--glyph-bg, var(--bg))" />
+      <rect width="100" height="100" fill="var(--glyph-bg, transparent)" />
       <g stroke="var(--glyph-fg, var(--fg))" strokeWidth="6" strokeLinecap="round">
         {coords.map(([x1, y1, x2, y2], idx) => (
           <line key={idx} x1={x1} y1={y1} x2={x2} y2={y2} />

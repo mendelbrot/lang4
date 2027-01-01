@@ -19,7 +19,7 @@ export function ExampleCard({ example, highlights = [] }: ExampleCardProps) {
   const romanized = renderRomanizedFormula(tokens, wordsById, categoriesById)
 
   return (
-    <div className="rounded-[6px] border border-fg overflow-hidden">
+    <div className="rounded-[6px] border border-fg bg-bg overflow-hidden">
       <div className="flex items-start justify-between gap-2 border-b border-fg px-3 py-2">
         <div className="whitespace-pre-wrap">{example.english}</div>
         {isEditor && (

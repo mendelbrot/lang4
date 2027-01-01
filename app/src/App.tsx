@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router'
+import { AmbientBackground } from './components/AmbientBackground'
 import { GlobalNavFab } from './components/GlobalNavFab'
 import { EditorFabs } from './components/EditorFabs'
 import { LandingPage } from './features/landing/LandingPage'
@@ -20,23 +21,26 @@ import { EditPhonemesPage } from './features/edit/EditPhonemesPage'
 export default function App() {
   return (
     <>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/page/:slug" element={<ContentPage />} />
-        <Route path="/search" element={<SearchPage />} />
-        <Route path="/explore" element={<ExploreRootPage />} />
-        <Route path="/explore/category/:slug" element={<ExploreCategoryPage />} />
-        <Route path="/explore/group/:slug" element={<ExploreGroupPage />} />
-        <Route path="/explore/word/:wordKey" element={<ExploreWordPage />} />
-        <Route path="/export" element={<ExportPage />} />
-        <Route path="/signin" element={<SignInPage />} />
-        <Route path="/edit/category/:id" element={<EditCategoryPage />} />
-        <Route path="/edit/group/:id" element={<EditGroupPage />} />
-        <Route path="/edit/word/:id" element={<EditWordPage />} />
-        <Route path="/edit/example/:id" element={<EditExamplePage />} />
-        <Route path="/edit/page/:id" element={<EditPagePage />} />
-        <Route path="/edit/phonemes" element={<EditPhonemesPage />} />
-      </Routes>
+      <AmbientBackground />
+      <div className="relative z-10">
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/page/:slug" element={<ContentPage />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/explore" element={<ExploreRootPage />} />
+          <Route path="/explore/category/:slug" element={<ExploreCategoryPage />} />
+          <Route path="/explore/group/:slug" element={<ExploreGroupPage />} />
+          <Route path="/explore/word/:wordKey" element={<ExploreWordPage />} />
+          <Route path="/export" element={<ExportPage />} />
+          <Route path="/signin" element={<SignInPage />} />
+          <Route path="/edit/category/:id" element={<EditCategoryPage />} />
+          <Route path="/edit/group/:id" element={<EditGroupPage />} />
+          <Route path="/edit/word/:id" element={<EditWordPage />} />
+          <Route path="/edit/example/:id" element={<EditExamplePage />} />
+          <Route path="/edit/page/:id" element={<EditPagePage />} />
+          <Route path="/edit/phonemes" element={<EditPhonemesPage />} />
+        </Routes>
+      </div>
       <GlobalNavFab />
       <EditorFabs />
     </>

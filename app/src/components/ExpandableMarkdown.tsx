@@ -36,7 +36,7 @@ export function ExpandableMarkdown({
   return (
     <div
       className={`${
-        framed ? 'rounded-[6px] border border-fg overflow-hidden' : ''
+        framed ? 'rounded-[6px] border border-fg bg-bg overflow-hidden' : ''
       } ${className}`}
     >
       {title && (

@@ -26,14 +26,16 @@
   --fg-muted: color-mix(in oklab, var(--bg) var(--shade-strong), var(--fg));
   --border-muted: var(--fg-muted);
 
-  --glyph-bg: var(--bg);
+  --glyph-bg: transparent;
   --glyph-fg: var(--fg);
+  --ambient-alpha: 0.16;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: var(--color-white);
   --fg: var(--color-black);
+  --ambient-alpha: 0.28;
 }
 
 @theme {
@@ -270,4 +272,76 @@ details[open] > .toc-summary .toc-name::before {
   display: grid;
   grid-template-columns: repeat(5, var(--nav-cell));
   grid-template-rows: repeat(9, var(--nav-cell));
+}
+
+/* Subtle slow-drifting ambient backdrop built strictly from the 4 muted palette colors */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-blob {
+  position: absolute;
+  width: 75vmax;
+  height: 75vmax;
+  border-radius: 50%;
+  opacity: var(--ambient-alpha);
+  will-change: transform;
+}
+
+.ambient-blob-1 {
+  top: -25vmax;
+  left: -20vmax;
+  background: radial-gradient(circle, var(--color-error) 0%, transparent 65%);
+  animation: ambient-drift-1 29s ease-in-out infinite alternate;
+}
+
+.ambient-blob-2 {
+  top: -15vmax;
+  right: -25vmax;
+  background: radial-gradient(circle, var(--color-info) 0%, transparent 65%);
+  animation: ambient-drift-2 37s ease-in-out infinite alternate;
+}
+
+.ambient-blob-3 {
+  bottom: -25vmax;
+  left: -15vmax;
+  background: radial-gradient(circle, var(--color-success) 0%, transparent 65%);
+  animation: ambient-drift-3 43s ease-in-out infinite alternate;
+}
+
+.ambient-blob-4 {
+  bottom: -20vmax;
+  right: -20vmax;
+  background: radial-gradient(circle, var(--color-warning) 0%, transparent 65%);
+  animation: ambient-drift-4 53s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(28vw, 24vh, 0) scale(1.12); }
+}
+
+@keyframes ambient-drift-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1.05); }
+  100% { transform: translate3d(-26vw, 30vh, 0) scale(0.95); }
+}
+
+@keyframes ambient-drift-3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(30vw, -26vh, 0) scale(1.1); }
+}
+
+@keyframes ambient-drift-4 {
+  0% { transform: translate3d(0, 0, 0) scale(1.08); }
+  100% { transform: translate3d(-28vw, -22vh, 0) scale(0.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-blob {
+    animation: none;
+  }
 }

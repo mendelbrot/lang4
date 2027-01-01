@@ -61,7 +61,7 @@ export function ExploreGroupPage() {
     <main className="app-shell">
       <div className="space-y-6">
         {/* Structured group info box */}
-        <section className="rounded-[6px] border border-fg overflow-hidden">
+        <section className="rounded-[6px] border border-fg bg-bg overflow-hidden">
           <div
             className={`grid grid-cols-[1fr_auto] items-stretch ${
               hasBody ? 'border-b border-fg' : ''
@@ -99,7 +99,7 @@ export function ExploreGroupPage() {
           {categoryBuckets.map(({ category, words: catWords }) => (
             <div
               key={category.id}
-              className="rounded-[6px] border border-fg overflow-hidden"
+              className="rounded-[6px] border border-fg bg-bg overflow-hidden"
             >
               <Link
                 to={`/explore/category/${category.slug}`}
@@ -112,7 +112,7 @@ export function ExploreGroupPage() {
                   <Link
                     key={w.id}
                     to={wordUrl(w)}
-                    className="flex flex-col items-center rounded-[6px] border border-fg p-1.5 text-center surface-hover"
+                    className="flex flex-col items-center rounded-[6px] border border-fg bg-bg p-1.5 text-center surface-hover"
                   >
                     {w.spelling ? (
                       <Glyph spelling={w.spelling} className="w-16 h-16" />

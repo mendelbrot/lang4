@@ -91,7 +91,7 @@ export function ExploreWordPage() {
     <main className="app-shell">
       <div className="space-y-6">
         {/* Main word box (fixed height so the quadrad below stays in place) */}
-        <section className="flex flex-col h-[300px] rounded-[6px] border border-fg overflow-hidden">
+        <section className="flex flex-col h-[300px] rounded-[6px] border border-fg bg-bg overflow-hidden">
           <div className="grid grid-cols-[112px_minmax(84px,auto)_1fr] items-stretch border-b border-fg shrink-0">
             <div className="flex items-center justify-center p-2 border-r border-fg">
               {word.spelling ? (
@@ -150,7 +150,7 @@ export function ExploreWordPage() {
 
         {/* 2x2 Visual relation square (complement horizontal, x_transform vertical) */}
         <section className="space-y-2">
-          <div className="inline-block rounded-[6px] border border-fg overflow-hidden">
+          <div className="inline-block rounded-[6px] border border-fg bg-bg overflow-hidden">
             <h2 className="border-b border-fg px-3 py-2 text-sm leading-snug">
               related words by
               <br />
@@ -223,7 +223,7 @@ export function ExploreWordPage() {
 
         {/* Groups */}
         {groups.length > 0 && (
-          <section className="rounded-[6px] border border-fg overflow-hidden">
+          <section className="rounded-[6px] border border-fg bg-bg overflow-hidden">
             <h2 className="border-b border-fg px-3 py-2 text-sm tracking-wider">
               groups
             </h2>
@@ -255,7 +255,7 @@ export function ExploreWordPage() {
         {/* Examples */}
         {examples.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="inline-block rounded-[6px] border border-fg px-3 py-2 text-sm tracking-wider">
+            <h2 className="inline-block rounded-[6px] border border-fg bg-bg px-3 py-2 text-sm tracking-wider">
               examples
             </h2>
             <div className="space-y-2.5">

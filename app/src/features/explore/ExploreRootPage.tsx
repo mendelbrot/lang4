@@ -28,7 +28,7 @@ export function ExploreRootPage() {
                 <Link
                   key={cat.id}
                   to={`/explore/category/${cat.slug}`}
-                  className="min-w-0 rounded-[6px] border border-fg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
+                  className="min-w-0 rounded-[6px] border border-fg bg-bg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
                 >
                   {cat.name}
                 </Link>
@@ -45,7 +45,7 @@ export function ExploreRootPage() {
                 <Link
                   key={cat.id}
                   to={`/explore/category/${cat.slug}`}
-                  className="min-w-0 rounded-[6px] border border-fg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
+                  className="min-w-0 rounded-[6px] border border-fg bg-bg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
                 >
                   {cat.name}
                 </Link>
@@ -62,7 +62,7 @@ export function ExploreRootPage() {
                 <Link
                   key={g.id}
                   to={`/explore/group/${g.slug}`}
-                  className="min-w-0 rounded-[6px] border border-fg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
+                  className="min-w-0 rounded-[6px] border border-fg bg-bg px-3 py-2.5 text-sm font-semibold truncate surface-hover"
                 >
                   {g.name}
                 </Link>
