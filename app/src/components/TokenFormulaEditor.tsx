@@ -3,7 +3,6 @@ import { ChevronLeft, ChevronRight, Plus, X } from 'lucide-react'
 import { useLexicon } from '../lib/lexicon'
 import { renderRomanizedFormula, type FormulaToken } from '../lib/tokens'
 import type { Tables } from '../lib/database.types'
-import { Glyph } from './Glyph'
 import { ScriptLine } from './ScriptLine'
 import { WordPickerModal } from './WordPickerModal'
 
@@ -63,12 +62,12 @@ export function TokenFormulaEditor({
   return (
     <section className="space-y-2.5 rounded-[6px] border border-fg p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-mono">{label}</span>
+        <span className="text-sm">{label}</span>
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setPickerOpen(true)}
-            className="inline-flex items-center gap-1 rounded-[6px] border border-fg px-2 py-1 text-xs font-mono cursor-pointer surface-hover"
+            className="inline-flex items-center gap-1 rounded-[6px] border border-fg px-2 py-1 text-sm cursor-pointer surface-hover"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>word</span>
@@ -78,7 +77,7 @@ export function TokenFormulaEditor({
               <button
                 type="button"
                 onClick={() => addSpecial('dash')}
-                className="rounded-[6px] border border-fg px-2 py-1 text-xs font-mono cursor-pointer surface-hover"
+                className="rounded-[6px] border border-fg px-2 py-1 text-sm cursor-pointer surface-hover"
                 title="add dash / period"
               >
                 .
@@ -86,7 +85,7 @@ export function TokenFormulaEditor({
               <button
                 type="button"
                 onClick={() => addSpecial('space')}
-                className="rounded-[6px] border border-fg px-2 py-1 text-xs font-mono cursor-pointer surface-hover"
+                className="rounded-[6px] border border-fg px-2 py-1 text-sm cursor-pointer surface-hover"
                 title="add explicit space"
               >
                 _
@@ -94,7 +93,7 @@ export function TokenFormulaEditor({
               <button
                 type="button"
                 onClick={() => addSpecial('newline')}
-                className="rounded-[6px] border border-fg px-2 py-1 text-xs font-mono cursor-pointer surface-hover"
+                className="rounded-[6px] border border-fg px-2 py-1 text-sm cursor-pointer surface-hover"
                 title="add line break"
               >
                 ↵
@@ -105,7 +104,7 @@ export function TokenFormulaEditor({
             <button
               type="button"
               onClick={() => setAddingLiteral((v) => !v)}
-              className="rounded-[6px] border border-fg px-2 py-1 text-xs font-mono cursor-pointer surface-hover"
+              className="rounded-[6px] border border-fg px-2 py-1 text-sm cursor-pointer surface-hover"
             >
               + literal
             </button>
@@ -126,12 +125,12 @@ export function TokenFormulaEditor({
               }
             }}
             placeholder="literal text (e.g. Sam)..."
-            className="flex-1 rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 text-xs font-mono text-fg placeholder:text-fg-muted focus:outline-none"
+            className="flex-1 rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 text-sm text-fg placeholder:text-fg-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={addLiteral}
-            className="rounded-[6px] border border-fg px-2.5 py-1.5 text-xs font-mono cursor-pointer surface-hover"
+            className="rounded-[6px] border border-fg px-2.5 py-1.5 text-sm cursor-pointer surface-hover"
           >
             add
           </button>
@@ -145,7 +144,7 @@ export function TokenFormulaEditor({
           <div className="font-mono text-sm whitespace-pre-wrap">{romanized}</div>
         </div>
       ) : (
-        <p className="text-xs text-fg-muted">{emptyHint}</p>
+        <p className="text-sm text-fg-muted">{emptyHint}</p>
       )}
 
       {/* Editable token chips */}
@@ -167,11 +166,8 @@ export function TokenFormulaEditor({
             return (
               <span
                 key={idx}
-                className="inline-flex items-center gap-1 rounded-[6px] border border-fg px-1.5 py-1 text-xs font-mono"
+                className="inline-flex items-center gap-1 rounded-[6px] border border-fg px-1.5 py-1 text-sm"
               >
-                {tok.type === 'word' && w?.spelling && (
-                  <Glyph spelling={w.spelling} className="w-4 h-4" />
-                )}
                 <span>{chipLabel}</span>
                 <button
                   type="button"

@@ -36,7 +36,7 @@ export function ExampleCard({ example, highlights = [] }: ExampleCardProps) {
 
       <div className="border-b border-fg px-3 py-2 min-h-[48px] flex items-center">
         {tokens.length > 0 && (
-          <ScriptLine tokens={tokens} glyphClassName="w-[34px] h-[34px]" interactive />
+          <ScriptLine tokens={tokens} glyphClassName="w-8 h-8" interactive />
         )}
       </div>
 
@@ -49,7 +49,7 @@ export function ExampleCard({ example, highlights = [] }: ExampleCardProps) {
       </div>
 
       {highlights.length > 0 && (
-        <div className="px-3 py-2 text-xs font-mono space-y-0.5">
+        <div className="px-3 py-2 text-sm space-y-0.5">
           {highlights.map((h) => (
             <div key={h}>{h}</div>
           ))}

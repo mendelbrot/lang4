@@ -89,7 +89,7 @@ export function EditPhonemesPage() {
 
   return (
     <main className="app-shell space-y-5">
-      <h1 className="text-[2rem] font-medium">phonemes</h1>
+      <h1 className="text-3xl font-semibold">phonemes</h1>
 
       <div className="flex gap-2">
         {POSITIONS.map((pos) => (
@@ -100,7 +100,7 @@ export function EditPhonemesPage() {
               setActivePos(pos)
               setEditingId(null)
             }}
-            className={`rounded-[6px] border px-3 py-1.5 text-sm font-mono cursor-pointer surface-hover ${
+            className={`rounded-[6px] border px-3 py-1.5 text-sm cursor-pointer surface-hover ${
               activePos === pos
                 ? 'border-fg surface-active font-semibold'
                 : 'border-fg-muted text-fg-muted'
@@ -131,21 +131,21 @@ export function EditPhonemesPage() {
                   <div className="rounded-[4px] border border-fg overflow-hidden">
                     <PhonemePreview segments={liveSegments} />
                   </div>
-                  <span className="font-mono text-lg font-bold w-6">{p.character}</span>
-                  <span className="font-mono text-xs text-fg-muted truncate">
+                  <span className="font-mono text-xl font-semibold w-6">{p.character}</span>
+                  <span className="font-mono text-sm text-fg-muted truncate">
                     {p.stroke_segments.join('-')}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="font-mono text-xs">
+                  <span className="font-mono text-sm">
                     comp: {comp?.character ?? p.character}
                   </span>
                   {!isEditing && (
                     <button
                       type="button"
                       onClick={() => startEdit(p)}
-                      className="rounded-[6px] border border-fg px-2.5 py-1 text-xs font-mono cursor-pointer surface-hover"
+                      className="rounded-[6px] border border-fg px-2.5 py-1 text-sm cursor-pointer surface-hover"
                     >
                       edit
                     </button>
@@ -161,13 +161,13 @@ export function EditPhonemesPage() {
                     onChange={(e) => setStrokesInput(e.target.value)}
                     placeholder="e.g. 00.10-02.11"
                     aria-label="stroke segments"
-                    className="flex-1 min-w-40 rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 font-mono text-xs text-fg focus:outline-none"
+                    className="flex-1 min-w-40 rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 font-mono text-sm text-fg focus:outline-none"
                   />
                   <select
                     value={complementId}
                     onChange={(e) => setComplementId(e.target.value)}
                     aria-label="complement phoneme"
-                    className="rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 font-mono text-xs text-fg focus:outline-none"
+                    className="rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 font-mono text-sm text-fg focus:outline-none"
                   >
                     {phonemes.map((cand) => (
                       <option key={cand.id} value={cand.id}>
@@ -180,14 +180,14 @@ export function EditPhonemesPage() {
                     type="button"
                     disabled={saving}
                     onClick={() => savePhoneme(p)}
-                    className="rounded-[6px] border border-fg px-3 py-1.5 text-xs font-mono font-semibold cursor-pointer surface-hover"
+                    className="rounded-[6px] border border-fg px-3 py-1.5 text-sm font-semibold cursor-pointer surface-hover"
                   >
                     save
                   </button>
                   <button
                     type="button"
                     onClick={() => setEditingId(null)}
-                    className="rounded-[6px] border border-fg px-3 py-1.5 text-xs font-mono cursor-pointer surface-hover"
+                    className="rounded-[6px] border border-fg px-3 py-1.5 text-sm cursor-pointer surface-hover"
                   >
                     cancel
                   </button>

@@ -10,9 +10,9 @@ export function LandingPage() {
   return (
     <main className="app-shell">
       <div className="min-h-[72px] flex items-center">
-        <ScriptLine text="zir kek pe mim" glyphClassName="w-[68px] h-[68px]" />
+        <ScriptLine text="zir kek pe mim" glyphClassName="w-16 h-16" />
       </div>
-      <h1 className="mt-2 mb-4 text-[2rem] font-medium">
+      <h1 className="mt-2 mb-4 text-3xl font-semibold">
         ZirKekPeMim
       </h1>
 

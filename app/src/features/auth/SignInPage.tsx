@@ -21,7 +21,7 @@ export function SignInPage() {
     <main className="app-shell">
       {user ? (
         <div className="space-y-4">
-          <h1 className="text-[2rem] font-medium">signed in</h1>
+          <h1 className="text-3xl font-semibold">signed in</h1>
           <p className="text-sm text-success">{user.email}</p>
           <button
             type="button"
@@ -33,7 +33,7 @@ export function SignInPage() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <h1 className="text-[2rem] font-medium">sign in</h1>
+          <h1 className="text-3xl font-semibold">sign in</h1>
           <div className="space-y-1">
             <label className="block text-sm" htmlFor="email">
               email

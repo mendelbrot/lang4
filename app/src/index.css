@@ -216,7 +216,7 @@ details[open] > .toc-summary .toc-name::before {
 }
 
 .prose h3 {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 600;
   margin: 16px 0 6px;
 }

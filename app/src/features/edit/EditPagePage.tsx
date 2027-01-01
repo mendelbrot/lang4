@@ -119,14 +119,14 @@ export function EditPagePage() {
 
   return (
     <main className="app-shell">
-      <h1 className="mb-5 text-[2rem] font-medium">
+      <h1 className="mb-5 text-3xl font-semibold">
         {isNew ? 'new page' : `edit page: ${existing?.title ?? ''}`}
       </h1>
 
       <form onSubmit={handleSave} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="pg-title">
+            <label className="block text-sm" htmlFor="pg-title">
               title
             </label>
             <input
@@ -140,7 +140,7 @@ export function EditPagePage() {
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="pg-slug">
+            <label className="block text-sm" htmlFor="pg-slug">
               slug
             </label>
             <input
@@ -158,7 +158,7 @@ export function EditPagePage() {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-mono" htmlFor="pg-pos">
+          <label className="block text-sm" htmlFor="pg-pos">
             position
           </label>
           <select

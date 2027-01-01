@@ -115,9 +115,9 @@ export function InteractiveGlyph({
             style={popupStyle}
             className="fixed z-[600] min-w-36 max-w-[min(240px,calc(100vw-32px))] rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 text-left text-sm text-fg surface-hover"
           >
-            {spelling && <div className="font-mono font-bold">{spelling}</div>}
+            {spelling && <div className="font-mono font-semibold">{spelling}</div>}
             {word.definition[0] && (
-              <div className="text-xs leading-snug">{word.definition[0]}</div>
+              <div className="text-sm leading-snug">{word.definition[0]}</div>
             )}
           </Link>
         )
@@ -129,7 +129,7 @@ export function InteractiveGlyph({
             style={popupStyle}
             className="fixed z-[600] min-w-24 max-w-[min(240px,calc(100vw-32px))] rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 text-left text-sm text-fg"
           >
-            <div className="font-mono font-bold">{spelling ?? ''}</div>
+            <div className="font-mono font-semibold">{spelling ?? ''}</div>
           </div>
         )
     : null

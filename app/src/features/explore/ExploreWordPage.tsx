@@ -89,97 +89,74 @@ export function ExploreWordPage() {
 
   return (
     <main className="app-shell">
-      <h1 className="mb-4 text-[2rem] font-medium">
-        word: {word.spelling ?? word.definition[0] ?? ''}
-      </h1>
       <div className="space-y-6">
-        {/* Main word box */}
-        <section className="rounded-[6px] border border-fg overflow-hidden">
-          <div className="grid grid-cols-[72px_minmax(84px,auto)_1fr_auto] items-stretch border-b border-fg">
+        {/* Main word box (fixed height so the quadrad below stays in place) */}
+        <section className="flex flex-col h-[300px] rounded-[6px] border border-fg overflow-hidden">
+          <div className="grid grid-cols-[112px_minmax(84px,auto)_1fr] items-stretch border-b border-fg shrink-0">
             <div className="flex items-center justify-center p-2 border-r border-fg">
               {word.spelling ? (
-                <Glyph spelling={word.spelling} className="w-12 h-12" />
+                <Glyph spelling={word.spelling} className="w-24 h-24" />
               ) : (
-                <span className="block w-12 h-12" />
+                <span className="block w-24 h-24" />
               )}
             </div>
-            <div className="flex items-center px-3 py-2 border-r border-fg font-mono text-xl font-bold">
+            <div className="flex items-start px-3 py-2 border-r border-fg font-mono text-3xl font-semibold">
               {word.spelling ?? ''}
             </div>
-            <div className="flex items-center px-3 py-2 font-semibold border-r border-fg">
+            <div className="flex items-start px-3 py-2 font-semibold">
               {word.definition[0] ?? ''}
             </div>
-            {category ? (
-              <Link
-                to={`/explore/category/${category.slug}`}
-                className="flex items-center px-3 py-2 font-mono text-sm surface-hover"
-              >
-                {category.name}
-              </Link>
-            ) : (
-              <div className="flex items-center px-3 py-2 font-mono text-sm" />
+          </div>
+
+          {/* Definitions & optional derivation */}
+          <div className="flex-1 min-h-0 overflow-y-auto px-3 py-2.5 space-y-2.5">
+            <div>{word.definition.join(', ')}</div>
+
+            {derivationTokens.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="text-sm">derivation</div>
+                <ScriptLine tokens={derivationTokens} glyphClassName="w-8 h-8" interactive />
+                <div className="font-mono text-sm">
+                  {renderRomanizedFormula(derivationTokens, wordsById, categoriesById)}
+                </div>
+              </div>
             )}
           </div>
 
-          {/* Definitions */}
-          <div className="px-3 py-2.5">{word.definition.join(', ')}</div>
+          {/* Origin & sound features */}
+          <div className="shrink-0 border-t border-fg px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span className="min-h-[1.25em]">
+              {word.origins ? `origin: ${word.origins}` : '\u00A0'}
+            </span>
+            {soundFeatures.length > 0 && (
+              <span>{soundFeatures.map((sf) => sf.name).join(', ')}</span>
+            )}
+          </div>
 
-          {/* Derivation */}
-          {derivationTokens.length > 0 && (
-            <div className="border-t border-fg px-3 py-2.5 space-y-1.5">
-              <div className="text-xs font-mono">derivation</div>
-              <ScriptLine tokens={derivationTokens} glyphClassName="w-7 h-7" interactive />
-              <div className="font-mono text-sm">
-                {renderRomanizedFormula(derivationTokens, wordsById, categoriesById)}
-              </div>
-            </div>
-          )}
-
-          {/* Origins & sound features */}
-          {(word.origins || soundFeatures.length > 0) && (
-            <div className="border-t border-fg px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-              {word.origins && <span>origin: {word.origins}</span>}
-              {soundFeatures.length > 0 && (
-                <span>{soundFeatures.map((sf) => sf.name).join(', ')}</span>
-              )}
-            </div>
-          )}
-
-          {/* Expanded markdown definition */}
-          {word.expanded_md.trim() && (
-            <div className="border-t border-fg">
-              <ExpandableMarkdown source={word.expanded_md} framed={false} />
+          {/* Category */}
+          {category ? (
+            <Link
+              to={`/explore/category/${category.slug}`}
+              className="shrink-0 border-t border-fg px-3 py-2 text-sm surface-hover"
+            >
+              category: {category.name}
+            </Link>
+          ) : (
+            <div className="shrink-0 border-t border-fg px-3 py-2 text-sm">
+              category:
             </div>
           )}
         </section>
 
-        {/* Groups */}
-        {groups.length > 0 && (
-          <section className="space-y-2">
-            <h2 className="text-sm font-mono tracking-wider">groups</h2>
-            <div className="flex flex-wrap gap-2">
-              {groups.map((g) => (
-                <Link
-                  key={g.id}
-                  to={`/explore/group/${g.slug}`}
-                  className="rounded-[6px] border border-fg px-2.5 py-1 text-sm surface-hover"
-                >
-                  {g.name}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
         {/* 2x2 Visual relation square (complement horizontal, x_transform vertical) */}
         <section className="space-y-2">
           <div className="inline-block rounded-[6px] border border-fg overflow-hidden">
-            <h2 className="border-b border-fg px-3 py-2 text-xs font-mono leading-snug">
+            <h2 className="border-b border-fg px-3 py-2 text-sm leading-snug">
               related words by
               <br />
               complement / x-transform
             </h2>
-            <div className="grid grid-cols-2 grid-rows-2 gap-4 p-4">
+            <div className="grid grid-cols-2 grid-rows-2 gap-8 p-4">
               {squareCells.map((cell) => (
                 <div
                   key={cell.key}
@@ -188,14 +165,14 @@ export function ExploreWordPage() {
                   {cell.word ? (
                     cell.isCurrent ? (
                       cell.word.spelling ? (
-                        <Glyph spelling={cell.word.spelling} className="w-12 h-12" />
+                        <Glyph spelling={cell.word.spelling} className="w-16 h-16" />
                       ) : (
-                        <span className="block w-12 h-12" />
+                        <span className="block w-16 h-16" />
                       )
                     ) : (
                       <InteractiveGlyph
                         word={cell.word}
-                        glyphClassName="w-12 h-12"
+                        glyphClassName="w-16 h-16"
                         buttonClassName="border border-fg p-1.5"
                         popupAlign={cell.align}
                         open={openRelKey === cell.key}
@@ -208,7 +185,7 @@ export function ExploreWordPage() {
                       />
                     )
                   ) : (
-                    <span className="block w-12 h-12" aria-hidden="true" />
+                    <span className="block w-16 h-16" aria-hidden="true" />
                   )}
                 </div>
               ))}
@@ -224,7 +201,7 @@ export function ExploreWordPage() {
                     key={relKey}
                     className="flex items-center justify-between gap-3 border-b border-fg px-2 py-2"
                   >
-                    <span className="text-xs font-mono">{rel.label}</span>
+                    <span className="text-sm">{rel.label}</span>
                     <InteractiveGlyph
                       word={rel.otherWord}
                       glyphClassName="w-8 h-8"
@@ -244,11 +221,44 @@ export function ExploreWordPage() {
           )}
         </section>
 
+        {/* Groups */}
+        {groups.length > 0 && (
+          <section className="rounded-[6px] border border-fg overflow-hidden">
+            <h2 className="border-b border-fg px-3 py-2 text-sm tracking-wider">
+              groups
+            </h2>
+            <div className="flex flex-wrap gap-2 p-3">
+              {groups.map((g) => (
+                <Link
+                  key={g.id}
+                  to={`/explore/group/${g.slug}`}
+                  className="rounded-[6px] border border-fg px-2.5 py-1 text-sm surface-hover"
+                >
+                  {g.name}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Expanded markdown definition */}
+        {word.expanded_md.trim() && (
+          <section>
+            <ExpandableMarkdown
+              source={word.expanded_md}
+              title="expanded definition"
+              framed
+            />
+          </section>
+        )}
+
         {/* Examples */}
         {examples.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="text-sm font-mono tracking-wider">examples</h2>
-            <div className="pl-4 sm:pl-8 space-y-2.5">
+            <h2 className="inline-block rounded-[6px] border border-fg px-3 py-2 text-sm tracking-wider">
+              examples
+            </h2>
+            <div className="space-y-2.5">
               {examples.map(({ example, highlights }) => (
                 <ExampleCard
                   key={example.id}

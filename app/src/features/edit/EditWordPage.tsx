@@ -358,7 +358,7 @@ export function EditWordPage() {
 
   return (
     <main className="app-shell">
-      <h1 className="mb-5 text-[2rem] font-medium">
+      <h1 className="mb-5 text-3xl font-semibold">
         {isNew ? 'new word' : `edit word: ${existing?.spelling ?? existing?.definition[0] ?? ''}`}
       </h1>
 
@@ -366,7 +366,7 @@ export function EditWordPage() {
         {/* Category & position */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="w-cat">
+            <label className="block text-sm" htmlFor="w-cat">
               category
             </label>
             <select
@@ -394,7 +394,7 @@ export function EditWordPage() {
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-mono" htmlFor="w-pos">
+            <label className="block text-sm" htmlFor="w-pos">
               position
             </label>
             <select
@@ -418,15 +418,15 @@ export function EditWordPage() {
         {/* Spelling + live glyph + flat random picker */}
         <section className="space-y-2.5 rounded-[6px] border border-fg p-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[6px] border border-fg">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-[6px] border border-fg">
               {spelling.trim() ? (
-                <Glyph spelling={spelling.trim()} className="w-11 h-11" />
+                <Glyph spelling={spelling.trim()} className="w-16 h-16" />
               ) : (
-                <span className="block w-11 h-11" />
+                <span className="block w-16 h-16" />
               )}
             </div>
             <div className="flex-1 space-y-1">
-              <label className="block text-xs font-mono" htmlFor="w-spelling">
+              <label className="block text-sm" htmlFor="w-spelling">
                 spelling ({selectedCategory?.shape ?? ''})
               </label>
               <input
@@ -434,13 +434,13 @@ export function EditWordPage() {
                 type="text"
                 value={spelling}
                 onChange={(e) => setSpelling(e.target.value)}
-                className="w-full rounded-[6px] border border-fg bg-bg px-3 py-2 font-mono text-base font-bold text-fg focus:outline-none"
+                className="w-full rounded-[6px] border border-fg bg-bg px-3 py-2 font-mono text-base font-semibold text-fg focus:outline-none"
               />
             </div>
           </div>
 
           {duplicateWarning && (
-            <p className="text-xs text-warning">{duplicateWarning}</p>
+            <p className="text-sm text-warning">{duplicateWarning}</p>
           )}
 
           {/* Sound feature toggles for weighted sound symbolism */}
@@ -454,7 +454,7 @@ export function EditWordPage() {
                     type="button"
                     title={sf.description}
                     onClick={() => toggleSoundFeature(sf.id)}
-                    className={`rounded-[6px] border px-2 py-0.5 text-xs font-mono cursor-pointer surface-hover ${
+                    className={`rounded-[6px] border px-2 py-0.5 text-sm cursor-pointer surface-hover ${
                       active
                         ? 'border-fg surface-active font-semibold'
                         : 'border-fg-muted text-fg-muted'
@@ -470,7 +470,7 @@ export function EditWordPage() {
           {/* Weighted random candidate picker */}
           <div className="pt-1 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-fg-muted">
+              <span className="text-sm text-fg-muted">
                 available suggestions ({availablePool.length})
               </span>
               <button
@@ -489,7 +489,7 @@ export function EditWordPage() {
                   )
                 }
                 disabled={availablePool.length === 0}
-                className="inline-flex items-center gap-1.5 rounded-[6px] border border-fg px-2.5 py-1 text-xs font-mono cursor-pointer surface-hover disabled:border-fg-muted disabled:text-fg-muted"
+                className="inline-flex items-center gap-1.5 rounded-[6px] border border-fg px-2.5 py-1 text-sm cursor-pointer surface-hover disabled:border-fg-muted disabled:text-fg-muted"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>redraw</span>
@@ -507,8 +507,8 @@ export function EditWordPage() {
                       spelling.trim().toLowerCase() === cand ? 'surface-active' : ''
                     }`}
                   >
-                    <Glyph spelling={cand} className="w-10 h-10" />
-                    <span className="mt-1 font-mono text-xs font-bold">{cand}</span>
+                    <Glyph spelling={cand} className="w-8 h-8" />
+                    <span className="mt-1 font-mono text-sm font-semibold">{cand}</span>
                   </button>
                 ))}
               </div>
@@ -518,7 +518,7 @@ export function EditWordPage() {
 
         {/* Definitions (one per line) */}
         <div className="space-y-1">
-          <label className="block text-xs font-mono" htmlFor="w-defs">
+          <label className="block text-sm" htmlFor="w-defs">
             definitions (one per line; first is primary gloss)
           </label>
           <textarea
@@ -532,7 +532,7 @@ export function EditWordPage() {
 
         {/* Origins */}
         <div className="space-y-1">
-          <label className="block text-xs font-mono" htmlFor="w-origins">
+          <label className="block text-sm" htmlFor="w-origins">
             origins
           </label>
           <input
@@ -557,7 +557,7 @@ export function EditWordPage() {
         {/* Groups (multi-membership toggles) */}
         {allGroups.length > 0 && (
           <section className="space-y-2">
-            <div className="text-xs font-mono">groups</div>
+            <div className="text-sm">groups</div>
             <div className="flex flex-wrap gap-2">
               {allGroups.map((g) => {
                 const active = selectedGroupIds.has(g.id)
@@ -592,7 +592,7 @@ export function EditWordPage() {
         {/* Relations (available once word exists) */}
         {!isNew && existing && (
           <section className="space-y-3 rounded-[6px] border border-fg p-3">
-            <div className="text-xs font-mono">relations</div>
+            <div className="text-sm">relations</div>
 
             {relations.length > 0 && (
               <ul className="m-0 p-0 list-none border-t border-fg">
@@ -620,16 +620,13 @@ export function EditWordPage() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="text-xs font-mono text-fg-muted">
+                          <span className="text-sm text-fg-muted">
                             {rel.label}
                           </span>
-                          {rel.otherWord.spelling && (
-                            <Glyph spelling={rel.otherWord.spelling} className="w-6 h-6" />
-                          )}
-                          <span className="font-mono text-sm font-bold">
+                          <span className="font-mono text-sm font-semibold">
                             {rel.otherWord.spelling ?? ''}
                           </span>
-                          <span className="text-xs truncate">
+                          <span className="text-sm truncate">
                             {rel.otherWord.definition[0] ?? ''}
                           </span>
                         </div>
@@ -644,7 +641,7 @@ export function EditWordPage() {
                       </div>
 
                       {outOfSync && expectedPartner && (
-                        <div className="flex items-center justify-between gap-2 text-xs text-warning">
+                        <div className="flex items-center justify-between gap-2 text-sm text-warning">
                           <span>
                             spelling mismatch: expected partner "{expectedPartner}"
                           </span>
@@ -653,7 +650,7 @@ export function EditWordPage() {
                             onClick={() =>
                               handleSyncPartnerSpelling(rel.otherWord.id, expectedPartner!)
                             }
-                            className="rounded-[4px] border border-warning px-2 py-0.5 font-mono cursor-pointer surface-hover"
+                            className="rounded-[4px] border border-warning px-2 py-0.5 cursor-pointer surface-hover"
                           >
                             sync
                           </button>
@@ -671,7 +668,7 @@ export function EditWordPage() {
                 <select
                   value={newRelTypeId}
                   onChange={(e) => setNewRelTypeId(e.target.value)}
-                  className="rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 text-xs font-mono text-fg focus:outline-none"
+                  className="rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 text-sm font-mono text-fg focus:outline-none"
                 >
                   {relationTypes.map((rt) => (
                     <option key={rt.id} value={rt.id}>
@@ -684,7 +681,7 @@ export function EditWordPage() {
                   <select
                     value={newRelDir}
                     onChange={(e) => setNewRelDir(e.target.value as 'forward' | 'reverse')}
-                    className="rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 text-xs font-mono text-fg focus:outline-none"
+                    className="rounded-[6px] border border-fg bg-bg px-2.5 py-1.5 text-sm font-mono text-fg focus:outline-none"
                   >
                     <option value="forward">{activeRelType.forward_label}</option>
                     <option value="reverse">{activeRelType.reverse_label}</option>
@@ -694,7 +691,7 @@ export function EditWordPage() {
                 <button
                   type="button"
                   onClick={() => setRelPickerOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-[6px] border border-fg px-2.5 py-1.5 text-xs font-mono cursor-pointer surface-hover"
+                  className="inline-flex items-center gap-1 rounded-[6px] border border-fg px-2.5 py-1.5 text-sm cursor-pointer surface-hover"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>pick word</span>

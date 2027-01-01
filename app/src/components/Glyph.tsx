@@ -32,7 +32,7 @@ interface GlyphProps {
   ariaLabel?: string
 }
 
-export function Glyph({ spelling, special, className = 'w-11 h-11', ariaLabel }: GlyphProps) {
+export function Glyph({ spelling, special, className = 'w-8 h-8', ariaLabel }: GlyphProps) {
   const { phonemesByKey, vowels } = useLexicon()
 
   let coords: [number, number, number, number][] = []
