@@ -69,14 +69,16 @@ export function ExploreCategoryPage() {
 
         {/* Groups */}
         {groups.length > 0 && (
-          <section className="space-y-2">
-            <h2 className="text-sm tracking-wider">groups</h2>
-            <div className="flex flex-wrap gap-2">
+          <section className="rounded-[6px] border border-fg bg-bg overflow-hidden">
+            <h2 className="border-b border-fg px-3 py-2 text-sm tracking-wider">
+              groups
+            </h2>
+            <div className="flex flex-wrap gap-2 p-3">
               {groups.map((g) => (
                 <Link
                   key={g.id}
                   to={`/explore/group/${g.slug}`}
-                  className="rounded-[6px] border border-fg bg-bg px-2.5 py-1 text-sm surface-hover"
+                  className="rounded-[6px] border border-fg px-2.5 py-1 text-sm surface-hover"
                 >
                   {g.name}
                 </Link>

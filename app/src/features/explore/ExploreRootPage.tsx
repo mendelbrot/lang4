@@ -22,7 +22,7 @@ export function ExploreRootPage() {
       <div className="space-y-6">
         {functionCats.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="text-sm tracking-wider">function</h2>
+            <h2 className="text-sm tracking-wider">function-primary word categories</h2>
             <div className="grid grid-cols-3 gap-3">
               {functionCats.map((cat) => (
                 <Link
@@ -39,7 +39,7 @@ export function ExploreRootPage() {
 
         {contentCats.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="text-sm tracking-wider">content</h2>
+            <h2 className="text-sm tracking-wider">content-primary word categories</h2>
             <div className="grid grid-cols-3 gap-3">
               {contentCats.map((cat) => (
                 <Link
@@ -56,7 +56,7 @@ export function ExploreRootPage() {
 
         {groups.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="text-sm tracking-wider">groups</h2>
+            <h2 className="text-sm tracking-wider">word groups</h2>
             <div className="grid grid-cols-3 gap-3">
               {groups.map((g) => (
                 <Link

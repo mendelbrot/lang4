@@ -183,7 +183,10 @@ export function GlobalNavFab() {
             {/* (4,0) theme switcher */}
             <button
               type="button"
-              onClick={toggleTheme}
+              onClick={() => {
+                toggleTheme()
+                setOpen(false)
+              }}
               aria-label="toggle color theme"
               title="theme"
               className={`col-start-5 row-start-1 ${squareBtn}`}

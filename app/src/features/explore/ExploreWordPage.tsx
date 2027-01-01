@@ -255,9 +255,7 @@ export function ExploreWordPage() {
         {/* Examples */}
         {examples.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="inline-block rounded-[6px] border border-fg bg-bg px-3 py-2 text-sm tracking-wider">
-              examples
-            </h2>
+            <h2 className="text-sm tracking-wider">examples</h2>
             <div className="space-y-2.5">
               {examples.map(({ example, highlights }) => (
                 <ExampleCard

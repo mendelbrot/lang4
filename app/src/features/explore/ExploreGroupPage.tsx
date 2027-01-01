@@ -37,7 +37,6 @@ export function ExploreGroupPage() {
   const parentCat = categoriesById.get(group.category_id)
   const words = wordsByGroupId.get(group.id) ?? []
   const examples = examplesByGroupId.get(group.id) ?? []
-  const hasBody = Boolean(group.description.trim() || group.expanded_md.trim())
 
   // Partition words by their category, ordered by category.sort_order
   const wordsByCat = new Map<string, { category: Tables<'categories'>; words: Tables<'words'>[] }>()
@@ -62,32 +61,35 @@ export function ExploreGroupPage() {
       <div className="space-y-6">
         {/* Structured group info box */}
         <section className="rounded-[6px] border border-fg bg-bg overflow-hidden">
-          <div
-            className={`grid grid-cols-[1fr_auto] items-stretch ${
-              hasBody ? 'border-b border-fg' : ''
-            }`}
-          >
-            <div className="flex items-center px-3 py-2 font-semibold border-r border-fg">
-              group: {group.name}
-            </div>
-            {parentCat ? (
-              <Link
-                to={`/explore/category/${parentCat.slug}`}
-                className="flex items-center px-3 py-2 text-sm surface-hover"
-              >
-                {parentCat.name}
-              </Link>
-            ) : (
-              <div className="flex items-center px-3 py-2 text-sm" />
-            )}
+          <div className="px-3 py-2 font-semibold border-b border-fg">
+            group: {group.name}
           </div>
 
           {group.description.trim() && (
             <div className="px-3 py-2.5 text-sm">{group.description}</div>
           )}
 
+          {parentCat ? (
+            <Link
+              to={`/explore/category/${parentCat.slug}`}
+              className={`block px-3 py-2 text-sm surface-hover ${
+                group.description.trim() ? 'border-t border-fg' : ''
+              }`}
+            >
+              category: {parentCat.name}
+            </Link>
+          ) : (
+            <div
+              className={`px-3 py-2 text-sm ${
+                group.description.trim() ? 'border-t border-fg' : ''
+              }`}
+            >
+              category:
+            </div>
+          )}
+
           {group.expanded_md.trim() && (
-            <div className={group.description.trim() ? 'border-t border-fg' : ''}>
+            <div className="border-t border-fg">
               <ExpandableMarkdown source={group.expanded_md} framed={false} />
             </div>
           )}
