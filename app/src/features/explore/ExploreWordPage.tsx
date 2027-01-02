@@ -18,7 +18,6 @@ export function ExploreWordPage() {
     groupsByWordId,
     relationsByWordId,
     examplesByWordId,
-    soundFeaturesByWordId,
     loading,
   } = useLexicon()
 
@@ -50,7 +49,6 @@ export function ExploreWordPage() {
     (rel) => rel.relationType.spelling_rule === 'none'
   )
   const examples = examplesByWordId.get(word.id) ?? []
-  const soundFeatures = soundFeaturesByWordId.get(word.id) ?? []
   const derivationTokens = parseFormulaTokens(word.derivation)
 
   // Resolve 2x2 structural relation square (horizontal = complement, vertical = x_transform)
@@ -123,14 +121,11 @@ export function ExploreWordPage() {
             )}
           </div>
 
-          {/* Origin & sound features */}
-          <div className="shrink-0 border-t border-fg px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span className="min-h-[1.25em]">
+          {/* Origin */}
+          <div className="shrink-0 border-t border-fg px-3 py-2 text-sm">
+            <span className="block min-h-[1.25em]">
               {word.origins ? `origin: ${word.origins}` : '\u00A0'}
             </span>
-            {soundFeatures.length > 0 && (
-              <span>{soundFeatures.map((sf) => sf.name).join(', ')}</span>
-            )}
           </div>
 
           {/* Category */}
@@ -149,7 +144,7 @@ export function ExploreWordPage() {
         </section>
 
         {/* 2x2 Visual relation square (complement horizontal, x_transform vertical) */}
-        <section className="space-y-2">
+        <section className="flex flex-col items-end space-y-2">
           <div className="inline-block rounded-[6px] border border-fg bg-bg overflow-hidden">
             <h2 className="border-b border-fg px-3 py-2 text-sm leading-snug">
               related words by
@@ -223,16 +218,14 @@ export function ExploreWordPage() {
 
         {/* Groups */}
         {groups.length > 0 && (
-          <section className="rounded-[6px] border border-fg bg-bg overflow-hidden">
-            <h2 className="border-b border-fg px-3 py-2 text-sm tracking-wider">
-              groups
-            </h2>
-            <div className="flex flex-wrap gap-2 p-3">
+          <section className="space-y-2">
+            <h2 className="text-sm tracking-wider">groups</h2>
+            <div className="flex flex-wrap gap-2">
               {groups.map((g) => (
                 <Link
                   key={g.id}
                   to={`/explore/group/${g.slug}`}
-                  className="rounded-[6px] border border-fg px-2.5 py-1 text-sm surface-hover"
+                  className="rounded-[6px] border border-fg bg-bg px-2.5 py-1 text-sm surface-hover"
                 >
                   {g.name}
                 </Link>

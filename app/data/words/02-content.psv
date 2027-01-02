@@ -171,51 +171,51 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |society|xoc|role; status; capacity|||
 |society|kox|metaphor; analogy; figure of speech|||
 |society|zox|question; inquiry|||
-|form-relation-abstract|tul|size; magnitude; scale; dimension; extent; bulk|toki pona: suli/lili||low
-|form-relation-abstract|wak|time; duration; moment; period; occasion; tempo|toki pona: tenpo||flow
-|form-relation-abstract|rol|center; inside; interior; core; midst|toki pona: insa||
-|form-relation-abstract|yet|front; face; anterior; wall; foremost surface|toki pona: sinpin||high
-|form-relation-abstract|wod|back; rear; behind; posterior|toki pona: monsi||low
-|form-relation-abstract|vum|side; hip; edge; vicinity; adjacency; flank|toki pona: poka||soft
-|form-relation-abstract|wit|top; area above; summit; elevation; upper part|toki pona: sewi||high
-|form-relation-abstract|yud|bottom; area below; base; foundation; downward|toki pona: anpa||low
-|form-relation-abstract|hum|round; circle; sphere; ball; wheel; cycle; loop|toki pona: sike||flow
-|form-relation-abstract|cex|same; similar; equal; parallel; peer; counterpart|toki pona: sama||
-|form-relation-abstract|jox|different; other; altered; distinct; change; variation|toki pona: ante||sharp
-|form-relation-abstract|tar|number; count; quantity; math; rank|toki pona: nanpa||
-|form-relation-abstract|lag|knot|||
-|form-relation-abstract|wis|spiral|||
-|form-relation-abstract|zic|twist|||
-|form-relation-abstract|ber|bend|||
-|form-relation-abstract|sen|order organized|||
-|form-relation-abstract|zom|chaos|||
-|form-relation-abstract|ced|sequence|||
-|form-relation-abstract|bem|level layer|||
-|form-relation-abstract|sep|boundary|||
-|form-relation-abstract|zel|random; chance; luck; probability|||
-|form-relation-abstract|ziv|point dot|||
-|form-relation-abstract|xen|agency; volitional actor concept|||
-|form-relation-abstract|xom|patienthood; undergoer concept|||
-|form-relation-abstract|six|opposition; inverse concept|||
-|form-relation-abstract|tin|too much; excess|||
-|form-relation-abstract|dum|not enough; insufficient|||
-|form-relation-abstract|ves|abundant; abundance; plenty|||
-|form-relation-abstract|foz|rare; scarce; scarcity|||
-|form-relation-abstract|xot|cause; reason; origin of effect|||
-|form-relation-abstract|xed|effect; result; consequence|||
-|form-relation-abstract|xob|goal; purpose; aim; motive|||
-|form-relation-abstract|pex|form; abstraction; abstract structure|||
-|form-relation-abstract|xol|origin; source; starting point|||
-|form-relation-abstract|xer|destination; endpoint; target|||
-|form-relation-abstract|xis|companion; presence; togetherness|||
-|form-relation-abstract|xuz|absence; lack; void|||
-|form-relation-abstract|nix|part; piece; portion|||
-|form-relation-abstract|mux|whole; collective; totality|||
-|form-relation-abstract|xin|place; location; site|||
-|form-relation-abstract|xik|span; extent; distance; duration|||
-|form-relation-abstract|xav|condition; requirement; premise|||
-|form-relation-abstract|xib|obstacle; barrier; hindrance|||
-|form-relation-abstract|xup|help; assistance; aid; support|||
-|form-relation-abstract|kov|true; logical truth; valid|||
-|form-relation-abstract|gef|false; logical falsehood; invalid|||
-|form-relation-abstract|jop|indeterminate; third truth value; undecided; neither true nor false|||
+|abstract|tul|size; magnitude; scale; dimension; extent; bulk|toki pona: suli/lili||low
+|abstract|wak|time; duration; moment; period; occasion; tempo|toki pona: tenpo||flow
+|abstract|rol|center; inside; interior; core; midst|toki pona: insa||
+|abstract|yet|front; face; anterior; wall; foremost surface|toki pona: sinpin||high
+|abstract|wod|back; rear; behind; posterior|toki pona: monsi||low
+|abstract|vum|side; hip; edge; vicinity; adjacency; flank|toki pona: poka||soft
+|abstract|wit|top; area above; summit; elevation; upper part|toki pona: sewi||high
+|abstract|yud|bottom; area below; base; foundation; downward|toki pona: anpa||low
+|abstract|hum|round; circle; sphere; ball; wheel; cycle; loop|toki pona: sike||flow
+|abstract|cex|same; similar; equal; parallel; peer; counterpart|toki pona: sama||
+|abstract|jox|different; other; altered; distinct; change; variation|toki pona: ante||sharp
+|abstract|tar|number; count; quantity; math; rank|toki pona: nanpa||
+|abstract|lag|knot|||
+|abstract|wis|spiral|||
+|abstract|zic|twist|||
+|abstract|ber|bend|||
+|abstract|sen|order organized|||
+|abstract|zom|chaos|||
+|abstract|ced|sequence|||
+|abstract|bem|level layer|||
+|abstract|sep|boundary|||
+|abstract|zel|random; chance; luck; probability|||
+|abstract|ziv|point dot|||
+|abstract|xen|agency; volitional actor concept|||
+|abstract|xom|patienthood; undergoer concept|||
+|abstract|six|opposition; inverse concept|||
+|abstract|tin|too much; excess|||
+|abstract|dum|not enough; insufficient|||
+|abstract|ves|abundant; abundance; plenty|||
+|abstract|foz|rare; scarce; scarcity|||
+|abstract|xot|cause; reason; origin of effect|||
+|abstract|xed|effect; result; consequence|||
+|abstract|xob|goal; purpose; aim; motive|||
+|abstract|pex|form; abstraction; abstract structure|||
+|abstract|xol|origin; source; starting point|||
+|abstract|xer|destination; endpoint; target|||
+|abstract|xis|companion; presence; togetherness|||
+|abstract|xuz|absence; lack; void|||
+|abstract|nix|part; piece; portion|||
+|abstract|mux|whole; collective; totality|||
+|abstract|xin|place; location; site|||
+|abstract|xik|span; extent; distance; duration|||
+|abstract|xav|condition; requirement; premise|||
+|abstract|xib|obstacle; barrier; hindrance|||
+|abstract|xup|help; assistance; aid; support|||
+|abstract|kov|true; logical truth; valid|||
+|abstract|gef|false; logical falsehood; invalid|||
+|abstract|jop|indeterminate; third truth value; undecided; neither true nor false|||
