@@ -1,60 +1,103 @@
 import type { LexiconSnapshot } from './lexicon'
-import { parseFormulaTokens, renderRomanizedFormula } from './tokens'
+import { parseFormulaTokens } from './tokens'
+import { slugify } from './spellingRules'
 
-function escPsv(val: string | null | undefined): string {
+export interface ExportFile {
+  path: string
+  content: string
+}
+
+const WORD_ID_DIRECTIVE_RE = /:word\[([^\]]*)\]\{([^}]*)\}/g
+const ID_ATTR_RE = /\bid=(?:"([^"]+)"|'([^']+)'|([^\s}]+))/
+
+function psvCell(val: string | null | undefined): string {
   if (!val) return ''
-  return val.replace(/\|/g, '\\|').replace(/\r?\n/g, '\\n')
+  return val.replace(/\r?\n/g, ' ').replace(/\|/g, '/').trim()
 }
 
-function sectionHeader(title: string): string {
-  const rule = '='.repeat(80)
-  return `${rule}\n## ${title}\n${rule}`
+function makePsv(header: string[], rows: string[][]): string {
+  const lines = [header.join('|')]
+  for (const r of rows) {
+    lines.push(r.map(psvCell).join('|'))
+  }
+  return lines.join('\n') + '\n'
 }
 
-function mdEntry(label: string, body: string): string {
-  return `--- [${label}] ---\n${body.trim()}\n`
+function serializeFormula(
+  raw: unknown,
+  wordKeyById: Map<string, string>
+): string {
+  const tokens = parseFormulaTokens(raw)
+  if (tokens.length === 0) return ''
+  const parts: string[] = []
+  for (const tok of tokens) {
+    if (tok.type === 'word') {
+      const k = wordKeyById.get(tok.word_id)
+      if (k) parts.push(k)
+    } else if (tok.type === 'special') {
+      if (tok.value === 'dash') parts.push('$D')
+      else if (tok.value === 'space') parts.push('$S')
+      else if (tok.value === 'newline') parts.push('$N')
+    } else if (tok.type === 'literal' && tok.text.trim()) {
+      parts.push(tok.text.trim())
+    }
+  }
+  return parts.join(' ')
 }
 
-function wordLabel(w: { spelling: string | null; definition: string[] } | undefined): string {
-  if (!w) return ''
-  return w.spelling || w.definition[0] || ''
+function convertMdIdsToKeys(
+  md: string,
+  wordKeyById: Map<string, string>
+): string {
+  if (!md.trim()) return ''
+  return (
+    md
+      .trim()
+      .replace(WORD_ID_DIRECTIVE_RE, (full, label: string, rawAttrs: string) => {
+        const idMatch = ID_ATTR_RE.exec(rawAttrs)
+        if (!idMatch) return full
+        const wid = (idMatch[1] || idMatch[2] || idMatch[3] || '').trim()
+        const wkey = wordKeyById.get(wid)
+        if (!wkey) return full
+        const rest = rawAttrs.replace(ID_ATTR_RE, '').trim()
+        if (label.trim() === wkey && !rest) {
+          return `:word[${wkey}]`
+        }
+        const attrs = `key="${wkey}"${rest ? ` ${rest}` : ''}`
+        return `:word[${label}]{${attrs}}`
+      }) + '\n'
+  )
+}
+
+function fileBanner(relPath: string): string {
+  const middle = `# ${relPath} #`
+  const border = '#'.repeat(middle.length)
+  return `${border}\n${middle}\n${border}`
 }
 
 /**
- * Shared plain-text export formatter used by both the /export page
- * and `npm run export:lang` (writing app/export/data.txt).
- *
- * Mixed format:
- * - Stats summary (total, by category type, by category)
- * - PSV for structured table rows (no UUIDs, deterministic sort order)
- * - Raw Markdown sections referenced by row name (UUIDs inside markdown directives kept)
+ * Exact inverse of app/scripts/generate_seed.py.
+ * Converts a LexiconSnapshot into the ordered list of PSV and Markdown files
+ * matching app/data/ with zero UUIDs.
  */
-export function formatLanguageExport(snapshot: LexiconSnapshot): string {
+export function buildExportFiles(snapshot: LexiconSnapshot): ExportFile[] {
+  const files: ExportFile[] = []
+
+  const soundFeaturesById = new Map(snapshot.sound_features.map((sf) => [sf.id, sf]))
+  const phonemesById = new Map(snapshot.phonemes.map((p) => [p.id, p]))
   const categoriesById = new Map(snapshot.categories.map((c) => [c.id, c]))
   const groupsById = new Map(snapshot.groups.map((g) => [g.id, g]))
-  const wordsById = new Map(snapshot.words.map((w) => [w.id, w]))
   const relTypesById = new Map(snapshot.relation_types.map((rt) => [rt.id, rt]))
-  const phonemesById = new Map(snapshot.phonemes.map((p) => [p.id, p]))
-  const soundFeaturesById = new Map(snapshot.sound_features.map((sf) => [sf.id, sf]))
+
   const featureNamesByPhonemeId = new Map<string, string[]>()
-  const phonemeCharsByFeatureId = new Map<string, Set<string>>()
   for (const psf of snapshot.phoneme_sound_features) {
     const name = soundFeaturesById.get(psf.sound_feature_id)?.name
-    if (name) {
-      const list = featureNamesByPhonemeId.get(psf.phoneme_id) ?? []
-      list.push(name)
-      featureNamesByPhonemeId.set(psf.phoneme_id, list)
-    }
-    const ch = phonemesById.get(psf.phoneme_id)?.character
-    if (ch) {
-      let chars = phonemeCharsByFeatureId.get(psf.sound_feature_id)
-      if (!chars) {
-        chars = new Set()
-        phonemeCharsByFeatureId.set(psf.sound_feature_id, chars)
-      }
-      chars.add(ch)
-    }
+    if (!name) continue
+    const list = featureNamesByPhonemeId.get(psf.phoneme_id) ?? []
+    list.push(name)
+    featureNamesByPhonemeId.set(psf.phoneme_id, list)
   }
+
   const featureNamesByWordId = new Map<string, string[]>()
   for (const wsf of snapshot.word_sound_features) {
     const name = soundFeaturesById.get(wsf.sound_feature_id)?.name
@@ -73,126 +116,6 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
   )
   const catOrder = new Map(sortedCats.map((c, i) => [c.id, i]))
 
-  const out: string[] = ['# zirkekpemim data export', '']
-
-  // 0. Stats
-  out.push(sectionHeader('stats'))
-  const countByCategoryId = new Map<string, number>()
-  const countByType = new Map<string, number>([
-    ['function', 0],
-    ['content', 0],
-  ])
-  for (const w of snapshot.words) {
-    countByCategoryId.set(w.category_id, (countByCategoryId.get(w.category_id) ?? 0) + 1)
-    const cat = categoriesById.get(w.category_id)
-    if (cat) {
-      countByType.set(cat.type, (countByType.get(cat.type) ?? 0) + 1)
-    }
-  }
-  out.push(`total_words: ${snapshot.words.length}`)
-  out.push('')
-  out.push('### by category type')
-  out.push('type|words')
-  out.push(`function|${countByType.get('function') ?? 0}`)
-  out.push(`content|${countByType.get('content') ?? 0}`)
-  out.push('')
-  out.push('### by category')
-  out.push('category|type|words')
-  for (const c of sortedCats) {
-    out.push([escPsv(c.name), c.type, String(countByCategoryId.get(c.id) ?? 0)].join('|'))
-  }
-  out.push('')
-
-  // 0.5 Sound Features
-  out.push(sectionHeader('table: sound_features'))
-  out.push('name|opposite|phonemes|description')
-  const sortedSF = [...snapshot.sound_features].sort((a, b) => a.name.localeCompare(b.name))
-  for (const sf of sortedSF) {
-    const opp = sf.opposite_feature_id ? soundFeaturesById.get(sf.opposite_feature_id)?.name ?? '' : ''
-    const chars = Array.from(phonemeCharsByFeatureId.get(sf.id) ?? []).sort().join(',')
-    out.push([escPsv(sf.name), escPsv(opp), escPsv(chars), escPsv(sf.description)].join('|'))
-  }
-  out.push('')
-
-  // 1. Phonemes
-  out.push(sectionHeader('table: phonemes'))
-  out.push('position|character|stroke_segments|complement|sound_features')
-  const posRank: Record<string, number> = { onset: 0, vowel: 1, coda: 2 }
-  const sortedPhonemes = [...snapshot.phonemes].sort(
-    (a, b) => posRank[a.position] - posRank[b.position] || a.character.localeCompare(b.character)
-  )
-  for (const p of sortedPhonemes) {
-    const comp = phonemesById.get(p.complement_phoneme_id)?.character ?? ''
-    const pFeats = (featureNamesByPhonemeId.get(p.id) ?? []).sort()
-    out.push(
-      [
-        p.position,
-        escPsv(p.character),
-        escPsv(p.stroke_segments.join('-')),
-        escPsv(comp),
-        escPsv(pFeats.join(',')),
-      ].join('|')
-    )
-  }
-  out.push('')
-
-  // 2. Categories + expanded_md
-  out.push(sectionHeader('table: categories'))
-  out.push('slug|name|type|shape|sort_order|description')
-  for (const c of sortedCats) {
-    out.push(
-      [
-        escPsv(c.slug),
-        escPsv(c.name),
-        c.type,
-        c.shape,
-        String(c.sort_order),
-        escPsv(c.description),
-      ].join('|')
-    )
-  }
-  const catMds = sortedCats.filter((c) => c.expanded_md.trim())
-  if (catMds.length > 0) {
-    out.push('', '### markdown: categories.expanded_md')
-    for (const c of catMds) {
-      out.push(mdEntry(`category: ${c.name}`, c.expanded_md))
-    }
-  }
-  out.push('')
-
-  // 3. Groups + expanded_md
-  out.push(sectionHeader('table: groups'))
-  out.push('category|slug|name|sort_order|description')
-  const sortedGroups = [...snapshot.groups].sort(
-    (a, b) =>
-      (catOrder.get(a.category_id) ?? 999) - (catOrder.get(b.category_id) ?? 999) ||
-      a.sort_order - b.sort_order ||
-      a.slug.localeCompare(b.slug)
-  )
-  for (const g of sortedGroups) {
-    const catName = categoriesById.get(g.category_id)?.name ?? ''
-    out.push(
-      [
-        escPsv(catName),
-        escPsv(g.slug),
-        escPsv(g.name),
-        String(g.sort_order),
-        escPsv(g.description),
-      ].join('|')
-    )
-  }
-  const groupMds = sortedGroups.filter((g) => g.expanded_md.trim())
-  if (groupMds.length > 0) {
-    out.push('', '### markdown: groups.expanded_md')
-    for (const g of groupMds) {
-      out.push(mdEntry(`group: ${g.name}`, g.expanded_md))
-    }
-  }
-  out.push('')
-
-  // 4. Words + expanded_md
-  out.push(sectionHeader('table: words'))
-  out.push('category|spelling|definition|origins|derivation|sound_tags|sort_order')
   const sortedWords = [...snapshot.words].sort(
     (a, b) =>
       (catOrder.get(a.category_id) ?? 999) - (catOrder.get(b.category_id) ?? 999) ||
@@ -200,166 +123,310 @@ export function formatLanguageExport(snapshot: LexiconSnapshot): string {
       (a.spelling ?? '').localeCompare(b.spelling ?? '') ||
       a.id.localeCompare(b.id)
   )
+
+  // Assign deterministic, unique human-readable word keys (spelling when coined, slugified gloss when uncoined)
+  const wordKeyById = new Map<string, string>()
+  const usedWordKeys = new Set<string>()
   for (const w of sortedWords) {
-    const catName = categoriesById.get(w.category_id)?.name ?? ''
-    const derivTokens = parseFormulaTokens(w.derivation)
-    const derivText =
-      derivTokens.length > 0
-        ? renderRomanizedFormula(derivTokens, wordsById, categoriesById)
-        : ''
-    out.push(
-      [
-        escPsv(catName),
-        escPsv(w.spelling),
-        escPsv(w.definition.join('; ')),
-        escPsv(w.origins),
-        escPsv(derivText),
-        escPsv((featureNamesByWordId.get(w.id) ?? []).sort().join(',')),
-        String(w.sort_order),
-      ].join('|')
-    )
-  }
-  const wordMds = sortedWords.filter((w) => w.expanded_md.trim())
-  if (wordMds.length > 0) {
-    out.push('', '### markdown: words.expanded_md')
-    for (const w of wordMds) {
-      out.push(mdEntry(`word: ${wordLabel(w)}`, w.expanded_md))
+    const sp = w.spelling?.trim().toLowerCase() ?? ''
+    if (sp) {
+      wordKeyById.set(w.id, sp)
+      usedWordKeys.add(sp)
     }
   }
-  out.push('')
-
-  // 5. Word Groups
-  out.push(sectionHeader('table: word_groups'))
-  out.push('word|group')
-  const sortedWordGroups = [...snapshot.word_groups].sort((a, b) => {
-    const ga = groupsById.get(a.group_id)?.name ?? ''
-    const gb = groupsById.get(b.group_id)?.name ?? ''
-    const wa = wordLabel(wordsById.get(a.word_id))
-    const wb = wordLabel(wordsById.get(b.word_id))
-    return ga.localeCompare(gb) || wa.localeCompare(wb)
-  })
-  for (const wg of sortedWordGroups) {
-    const w = wordsById.get(wg.word_id)
-    const g = groupsById.get(wg.group_id)
-    out.push([escPsv(wordLabel(w)), escPsv(g?.name ?? '')].join('|'))
+  for (const w of sortedWords) {
+    if (wordKeyById.has(w.id)) continue
+    const base = slugify(w.definition[0] ?? '') || 'word'
+    let candidate = base
+    let n = 2
+    while (usedWordKeys.has(candidate)) {
+      candidate = `${base}-${n}`
+      n++
+    }
+    wordKeyById.set(w.id, candidate)
+    usedWordKeys.add(candidate)
   }
-  out.push('')
 
-  // 6. Relation Types
-  out.push(sectionHeader('table: relation_types'))
-  out.push('slug|name|forward_label|reverse_label|is_symmetric|is_one_to_one|spelling_rule|description')
-  const sortedRelTypes = [...snapshot.relation_types].sort((a, b) => a.slug.localeCompare(b.slug))
-  for (const rt of sortedRelTypes) {
-    out.push(
+  // 1. 01-sound-features.psv
+  const sortedSF = [...snapshot.sound_features].sort((a, b) => a.name.localeCompare(b.name))
+  files.push({
+    path: '01-sound-features.psv',
+    content: makePsv(
+      ['name', 'opposite', 'description'],
+      sortedSF.map((sf) => [
+        sf.name,
+        sf.opposite_feature_id ? soundFeaturesById.get(sf.opposite_feature_id)?.name ?? '' : '',
+        sf.description,
+      ])
+    ),
+  })
+
+  // 2. 02-phonemes.psv
+  const posRank: Record<string, number> = { onset: 0, vowel: 1, coda: 2 }
+  const sortedPhonemes = [...snapshot.phonemes].sort(
+    (a, b) => posRank[a.position] - posRank[b.position] || a.character.localeCompare(b.character)
+  )
+  files.push({
+    path: '02-phonemes.psv',
+    content: makePsv(
+      ['position', 'character', 'stroke_segments', 'complement', 'sound_features'],
+      sortedPhonemes.map((p) => [
+        p.position,
+        p.character,
+        p.stroke_segments.join('-'),
+        phonemesById.get(p.complement_phoneme_id)?.character ?? '',
+        (featureNamesByPhonemeId.get(p.id) ?? []).sort().join(','),
+      ])
+    ),
+  })
+
+  // 3. 03-categories.psv
+  files.push({
+    path: '03-categories.psv',
+    content: makePsv(
+      ['slug', 'name', 'type', 'shape', 'description'],
+      sortedCats.map((c) => [c.slug, c.name, c.type, c.shape, c.description])
+    ),
+  })
+
+  // 4. 04-groups.psv
+  const sortedGroups = [...snapshot.groups].sort(
+    (a, b) =>
+      (catOrder.get(a.category_id) ?? 999) - (catOrder.get(b.category_id) ?? 999) ||
+      a.sort_order - b.sort_order ||
+      a.slug.localeCompare(b.slug)
+  )
+  files.push({
+    path: '04-groups.psv',
+    content: makePsv(
+      ['slug', 'name', 'category', 'description'],
+      sortedGroups.map((g) => [
+        g.slug,
+        g.name,
+        categoriesById.get(g.category_id)?.slug ?? '',
+        g.description,
+      ])
+    ),
+  })
+
+  // 5. 05-relation-types.psv
+  const sortedRelTypes = [...snapshot.relation_types].sort((a, b) =>
+    a.slug.localeCompare(b.slug)
+  )
+  files.push({
+    path: '05-relation-types.psv',
+    content: makePsv(
       [
-        escPsv(rt.slug),
-        escPsv(rt.name),
-        escPsv(rt.forward_label),
-        escPsv(rt.reverse_label),
+        'slug',
+        'name',
+        'forward_label',
+        'reverse_label',
+        'is_symmetric',
+        'is_one_to_one',
+        'spelling_rule',
+        'description',
+      ],
+      sortedRelTypes.map((rt) => [
+        rt.slug,
+        rt.name,
+        rt.forward_label,
+        rt.reverse_label,
         String(rt.is_symmetric),
         String(rt.is_one_to_one),
         rt.spelling_rule,
-        escPsv(rt.description),
-      ].join('|')
-    )
-  }
-  out.push('')
-
-  // 7. Word Relations
-  out.push(sectionHeader('table: word_relations'))
-  out.push('source|relation_type|target')
-  const sortedRels = [...snapshot.word_relations].sort((a, b) => {
-    const ta = relTypesById.get(a.relation_type_id)?.slug ?? ''
-    const tb = relTypesById.get(b.relation_type_id)?.slug ?? ''
-    const sa = wordLabel(wordsById.get(a.source_word_id))
-    const sb = wordLabel(wordsById.get(b.source_word_id))
-    const xa = wordLabel(wordsById.get(a.target_word_id))
-    const xb = wordLabel(wordsById.get(b.target_word_id))
-    return ta.localeCompare(tb) || sa.localeCompare(sb) || xa.localeCompare(xb)
+        rt.description,
+      ])
+    ),
   })
-  for (const r of sortedRels) {
-    const src = wordsById.get(r.source_word_id)
-    const tgt = wordsById.get(r.target_word_id)
-    const rt = relTypesById.get(r.relation_type_id)
-    out.push([escPsv(wordLabel(src)), escPsv(rt?.slug ?? ''), escPsv(wordLabel(tgt))].join('|'))
-  }
-  out.push('')
 
-  // 8. Examples (ordered by sort_order, sequential export key e001, e002, ...)
-  out.push(sectionHeader('table: examples'))
-  out.push('key|zirkekpemim|english|tokipona|ithkuil|sort_order')
+  // 6. 06-examples.psv
   const sortedExamples = [...snapshot.examples].sort(
-    (a, b) => a.sort_order - b.sort_order || a.english.localeCompare(b.english) || a.id.localeCompare(b.id)
+    (a, b) =>
+      a.sort_order - b.sort_order ||
+      a.english.localeCompare(b.english) ||
+      a.id.localeCompare(b.id)
   )
-  const exampleKeyById = new Map<string, string>()
+  const exKeyById = new Map<string, string>()
+  const exRows: string[][] = []
   sortedExamples.forEach((ex, idx) => {
-    const key = `e${String(idx + 1).padStart(3, '0')}`
-    exampleKeyById.set(ex.id, key)
-    const tokens = parseFormulaTokens(ex.formula_tokens)
-    const romanized = renderRomanizedFormula(tokens, wordsById, categoriesById)
-    out.push(
-      [
-        key,
-        escPsv(romanized),
-        escPsv(ex.english),
-        escPsv(ex.tokipona),
-        escPsv(ex.ithkuil),
-        String(ex.sort_order),
-      ].join('|')
-    )
+    const key = `e${String(idx + 1).padStart(4, '0')}`
+    exKeyById.set(ex.id, key)
+    exRows.push([
+      key,
+      serializeFormula(ex.formula_tokens, wordKeyById),
+      ex.english,
+      ex.tokipona,
+      ex.ithkuil,
+    ])
   })
-  out.push('')
-
-  // 9. Word Examples
-  out.push(sectionHeader('table: word_examples'))
-  out.push('word|example|highlight')
-  const sortedWE = [...snapshot.word_examples].sort((a, b) => {
-    const ea = exampleKeyById.get(a.example_id) ?? ''
-    const eb = exampleKeyById.get(b.example_id) ?? ''
-    const wa = wordLabel(wordsById.get(a.word_id))
-    const wb = wordLabel(wordsById.get(b.word_id))
-    return ea.localeCompare(eb) || wa.localeCompare(wb) || a.highlight.localeCompare(b.highlight)
+  files.push({
+    path: '06-examples.psv',
+    content: makePsv(['key', 'formula', 'english', 'tokipona', 'ithkuil'], exRows),
   })
-  for (const we of sortedWE) {
-    const w = wordsById.get(we.word_id)
-    const exKey = exampleKeyById.get(we.example_id) ?? ''
-    out.push([escPsv(wordLabel(w)), exKey, escPsv(we.highlight)].join('|'))
-  }
-  out.push('')
 
-  // 10. Example Groups
-  out.push(sectionHeader('table: example_groups'))
-  out.push('example|group')
-  const sortedEG = [...snapshot.example_groups].sort((a, b) => {
-    const ga = groupsById.get(a.group_id)?.name ?? ''
-    const gb = groupsById.get(b.group_id)?.name ?? ''
-    const ea = exampleKeyById.get(a.example_id) ?? ''
-    const eb = exampleKeyById.get(b.example_id) ?? ''
-    return ga.localeCompare(gb) || ea.localeCompare(eb)
-  })
-  for (const eg of sortedEG) {
-    const exKey = exampleKeyById.get(eg.example_id) ?? ''
-    const gName = groupsById.get(eg.group_id)?.name ?? ''
-    out.push([exKey, escPsv(gName)].join('|'))
-  }
-  out.push('')
-
-  // 10. Pages + body_md
-  out.push(sectionHeader('table: pages'))
-  out.push('slug|title|sort_order')
+  // 7. 07-pages.psv
   const sortedPages = [...snapshot.pages].sort(
     (a, b) => a.sort_order - b.sort_order || a.slug.localeCompare(b.slug)
   )
-  for (const pg of sortedPages) {
-    out.push([escPsv(pg.slug), escPsv(pg.title), String(pg.sort_order)].join('|'))
+  files.push({
+    path: '07-pages.psv',
+    content: makePsv(
+      ['slug', 'title'],
+      sortedPages.map((pg) => [pg.slug, pg.title])
+    ),
+  })
+
+  // 8. words/01-function.psv & words/02-content.psv
+  const wordHeader = [
+    'key',
+    'category',
+    'spelling',
+    'definitions',
+    'origins',
+    'derivation',
+    'sound_features',
+  ]
+  const funcRows: string[][] = []
+  const contRows: string[][] = []
+  for (const w of sortedWords) {
+    const cat = categoriesById.get(w.category_id)
+    if (!cat) continue
+    const sp = w.spelling?.trim().toLowerCase() ?? ''
+    const keyCol = sp ? '' : wordKeyById.get(w.id) ?? ''
+    const row = [
+      keyCol,
+      cat.slug,
+      sp,
+      w.definition.join('; '),
+      w.origins,
+      serializeFormula(w.derivation, wordKeyById),
+      (featureNamesByWordId.get(w.id) ?? []).sort().join(','),
+    ]
+    if (cat.type === 'function') funcRows.push(row)
+    else contRows.push(row)
   }
-  const pageMds = sortedPages.filter((p) => p.body_md.trim())
-  if (pageMds.length > 0) {
-    out.push('', '### markdown: pages.body_md')
-    for (const pg of pageMds) {
-      out.push(mdEntry(`page: ${pg.title}`, pg.body_md))
-    }
+  files.push({ path: 'words/01-function.psv', content: makePsv(wordHeader, funcRows) })
+  files.push({ path: 'words/02-content.psv', content: makePsv(wordHeader, contRows) })
+
+  // 9. bridge-tables/*
+  const wordOrder = new Map(sortedWords.map((w, i) => [w.id, i]))
+  const groupOrder = new Map(sortedGroups.map((g, i) => [g.id, i]))
+
+  const sortedWG = [...snapshot.word_groups].sort(
+    (a, b) =>
+      (groupOrder.get(a.group_id) ?? 999) - (groupOrder.get(b.group_id) ?? 999) ||
+      (wordOrder.get(a.word_id) ?? 999) - (wordOrder.get(b.word_id) ?? 999)
+  )
+  files.push({
+    path: 'bridge-tables/word-groups.psv',
+    content: makePsv(
+      ['word', 'group'],
+      sortedWG
+        .map((wg) => [
+          wordKeyById.get(wg.word_id) ?? '',
+          groupsById.get(wg.group_id)?.slug ?? '',
+        ])
+        .filter(([w, g]) => Boolean(w && g))
+    ),
+  })
+
+  const sortedRels = [...snapshot.word_relations].sort((a, b) => {
+    const ta = relTypesById.get(a.relation_type_id)?.slug ?? ''
+    const tb = relTypesById.get(b.relation_type_id)?.slug ?? ''
+    return (
+      ta.localeCompare(tb) ||
+      (wordOrder.get(a.source_word_id) ?? 999) - (wordOrder.get(b.source_word_id) ?? 999) ||
+      (wordOrder.get(a.target_word_id) ?? 999) - (wordOrder.get(b.target_word_id) ?? 999)
+    )
+  })
+  files.push({
+    path: 'bridge-tables/word-relations.psv',
+    content: makePsv(
+      ['source', 'relation_type', 'target'],
+      sortedRels
+        .map((r) => [
+          wordKeyById.get(r.source_word_id) ?? '',
+          relTypesById.get(r.relation_type_id)?.slug ?? '',
+          wordKeyById.get(r.target_word_id) ?? '',
+        ])
+        .filter(([s, rt, t]) => Boolean(s && rt && t))
+    ),
+  })
+
+  const sortedWE = [...snapshot.word_examples].sort((a, b) => {
+    const ea = exKeyById.get(a.example_id) ?? ''
+    const eb = exKeyById.get(b.example_id) ?? ''
+    return (
+      ea.localeCompare(eb) ||
+      (wordOrder.get(a.word_id) ?? 999) - (wordOrder.get(b.word_id) ?? 999) ||
+      a.highlight.localeCompare(b.highlight)
+    )
+  })
+  files.push({
+    path: 'bridge-tables/word-examples.psv',
+    content: makePsv(
+      ['example', 'word', 'highlight'],
+      sortedWE
+        .map((we) => [
+          exKeyById.get(we.example_id) ?? '',
+          wordKeyById.get(we.word_id) ?? '',
+          we.highlight,
+        ])
+        .filter(([e, w]) => Boolean(e && w))
+    ),
+  })
+
+  const sortedEG = [...snapshot.example_groups].sort((a, b) => {
+    const ga = groupOrder.get(a.group_id) ?? 999
+    const gb = groupOrder.get(b.group_id) ?? 999
+    const ea = exKeyById.get(a.example_id) ?? ''
+    const eb = exKeyById.get(b.example_id) ?? ''
+    return ga - gb || ea.localeCompare(eb)
+  })
+  files.push({
+    path: 'bridge-tables/example-groups.psv',
+    content: makePsv(
+      ['example', 'group'],
+      sortedEG
+        .map((eg) => [
+          exKeyById.get(eg.example_id) ?? '',
+          groupsById.get(eg.group_id)?.slug ?? '',
+        ])
+        .filter(([e, g]) => Boolean(e && g))
+    ),
+  })
+
+  // 10. markdown/*
+  for (const pg of sortedPages) {
+    const body = convertMdIdsToKeys(pg.body_md, wordKeyById)
+    if (body) files.push({ path: `markdown/pages/${pg.slug}.md`, content: body })
+  }
+  for (const c of sortedCats) {
+    const body = convertMdIdsToKeys(c.expanded_md, wordKeyById)
+    if (body) files.push({ path: `markdown/categories/${c.slug}.md`, content: body })
+  }
+  for (const g of sortedGroups) {
+    const body = convertMdIdsToKeys(g.expanded_md, wordKeyById)
+    if (body) files.push({ path: `markdown/groups/${g.slug}.md`, content: body })
+  }
+  for (const w of sortedWords) {
+    const body = convertMdIdsToKeys(w.expanded_md, wordKeyById)
+    const wkey = wordKeyById.get(w.id)
+    if (body && wkey) files.push({ path: `markdown/words/${wkey}.md`, content: body })
   }
 
-  return out.join('\n').trimEnd() + '\n'
+  return files
+}
+
+/**
+ * Formats all exported app/data/ files into a single plaintext document
+ * for the /export page, separated by boxed filename headers.
+ */
+export function formatLanguageExport(snapshot: LexiconSnapshot): string {
+  const files = buildExportFiles(snapshot)
+  return (
+    files
+      .map((f) => `${fileBanner(f.path)}\n\n${f.content.trimEnd()}`)
+      .join('\n\n') + '\n'
+  )
 }

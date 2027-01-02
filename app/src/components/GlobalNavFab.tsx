@@ -15,6 +15,7 @@ import {
 import { useLexicon } from '../lib/lexicon'
 import { useTheme } from '../lib/theme'
 import { wordUrl } from '../lib/wordUrl'
+import { AmbientBackground } from './AmbientBackground'
 
 export function GlobalNavFab() {
   const [open, setOpen] = useState(false)
@@ -128,7 +129,7 @@ export function GlobalNavFab() {
   }
 
   const squareBtn =
-    'place-self-center inline-flex h-16 w-16 max-h-full max-w-full items-center justify-center rounded-[6px] border border-fg cursor-pointer icon-btn disabled:border-fg-muted disabled:text-fg-muted disabled:cursor-default'
+    'place-self-center inline-flex h-16 w-16 max-h-full max-w-full items-center justify-center rounded-[6px] border border-fg cursor-pointer icon-btn nav-btn disabled:border-fg-muted disabled:text-fg-muted disabled:cursor-default'
   const iconClass = 'h-10 w-10'
 
   return (
@@ -150,36 +151,9 @@ export function GlobalNavFab() {
           aria-modal="true"
           aria-label="navigation menu"
         >
+          <AmbientBackground />
           {/* 9 rows x 5 columns proportional square-cell grid (0-indexed x=col, y=row) */}
-          <div className="nav-menu-grid">
-            {/* (0,0) back */}
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false)
-                navigate(-1)
-              }}
-              aria-label="back"
-              title="back"
-              className={`col-start-1 row-start-1 ${squareBtn}`}
-            >
-              <ArrowLeft className={iconClass} />
-            </button>
-
-            {/* (1,0) forward */}
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false)
-                navigate(1)
-              }}
-              aria-label="forward"
-              title="forward"
-              className={`col-start-2 row-start-1 ${squareBtn}`}
-            >
-              <ArrowRight className={iconClass} />
-            </button>
-
+          <div className="nav-menu-grid relative z-10">
             {/* (4,0) theme switcher */}
             <button
               type="button"
@@ -200,8 +174,17 @@ export function GlobalNavFab() {
             </div>
 
             {/* Row y=2 (all 5 columns combined): orientation heading */}
-            <div className="col-start-1 col-span-5 row-start-3 flex items-center justify-center px-2 text-3xl font-semibold truncate">
-              {orientation}
+            <div className="col-start-1 col-span-5 row-start-3 flex flex-col items-center justify-center px-2 font-semibold text-center leading-tight">
+              {orientation.includes(': ') ? (
+                <>
+                  <span>{orientation.slice(0, orientation.indexOf(': ') + 1)}</span>
+                  <span className="truncate max-w-full">
+                    {orientation.slice(orientation.indexOf(': ') + 2)}
+                  </span>
+                </>
+              ) : (
+                <span className="truncate max-w-full">{orientation}</span>
+              )}
             </div>
 
             {/* (1,4) home */}
@@ -273,6 +256,20 @@ export function GlobalNavFab() {
               <SquareChevronRight className={iconClass} />
             </button>
 
+            {/* (1,8) back */}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false)
+                navigate(-1)
+              }}
+              aria-label="back"
+              title="back"
+              className={`col-start-2 row-start-9 ${squareBtn}`}
+            >
+              <ArrowLeft className={iconClass} />
+            </button>
+
             {/* (2,8) close x */}
             <button
               type="button"
@@ -282,6 +279,20 @@ export function GlobalNavFab() {
               className={`col-start-3 row-start-9 ${squareBtn}`}
             >
               <X className={iconClass} />
+            </button>
+
+            {/* (3,8) forward */}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false)
+                navigate(1)
+              }}
+              aria-label="forward"
+              title="forward"
+              className={`col-start-4 row-start-9 ${squareBtn}`}
+            >
+              <ArrowRight className={iconClass} />
             </button>
           </div>
         </div>

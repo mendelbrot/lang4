@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from 'react'
 import { supabase } from './supabase'
+import { useAuth } from '../features/auth/AuthContext'
+import { getLocalLexiconSnapshot } from './loadLocalData'
 import type { Tables } from './database.types'
 
 export interface LexiconSnapshot {
@@ -162,11 +164,20 @@ export async function fetchLexiconSnapshot(): Promise<LexiconSnapshot> {
 }
 
 export function LexiconProvider({ children }: { children: ReactNode }) {
-  const [snapshot, setSnapshot] = useState<LexiconSnapshot | null>(null)
-  const [loading, setLoading] = useState(true)
+  const { isEditor } = useAuth()
+  const [snapshot, setSnapshot] = useState<LexiconSnapshot | null>(() =>
+    getLocalLexiconSnapshot()
+  )
+  const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const reload = useCallback(async () => {
+    if (!isEditor) {
+      setSnapshot(getLocalLexiconSnapshot())
+      setLoading(false)
+      setError(null)
+      return
+    }
     setLoading(true)
     setError(null)
     try {
@@ -177,7 +188,7 @@ export function LexiconProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [isEditor])
 
   useEffect(() => {
     reload()

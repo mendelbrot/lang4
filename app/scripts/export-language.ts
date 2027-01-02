@@ -1,14 +1,15 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { config } from 'dotenv'
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from '../src/lib/database.types'
 import type { LexiconSnapshot } from '../src/lib/lexicon'
-import { formatLanguageExport } from '../src/lib/exportLanguage'
+import { buildExportFiles } from '../src/lib/exportLanguage'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const appRoot = resolve(__dirname, '..')
+const dataRoot = resolve(appRoot, 'data')
 
 config({ path: resolve(appRoot, '.env.local') })
 
@@ -21,6 +22,21 @@ if (!supabaseUrl || !supabaseKey) {
 }
 
 const supabase = createClient<Database>(supabaseUrl, supabaseKey)
+
+function cleanStaleFiles(dir: string, ext: string, keepAbsPaths: Set<string>): number {
+  if (!existsSync(dir)) return 0
+  let removed = 0
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = resolve(dir, entry.name)
+    if (entry.isDirectory()) {
+      removed += cleanStaleFiles(full, ext, keepAbsPaths)
+    } else if (entry.name.endsWith(ext) && !keepAbsPaths.has(full)) {
+      unlinkSync(full)
+      removed++
+    }
+  }
+  return removed
+}
 
 async function main() {
   const [
@@ -93,11 +109,26 @@ async function main() {
     pages: pages.data ?? [],
   }
 
-  const text = formatLanguageExport(snapshot)
-  const outPath = resolve(appRoot, 'export', 'data.txt')
-  mkdirSync(dirname(outPath), { recursive: true })
-  writeFileSync(outPath, text, 'utf-8')
-  console.log(`Wrote ${outPath} (${text.length.toLocaleString()} bytes)`)
+  const files = buildExportFiles(snapshot)
+  const writtenPaths = new Set<string>()
+
+  for (const f of files) {
+    const absPath = resolve(dataRoot, f.path)
+    mkdirSync(dirname(absPath), { recursive: true })
+    writeFileSync(absPath, f.content, 'utf-8')
+    writtenPaths.add(absPath)
+  }
+
+  // Remove stale markdown files or extra words/*.psv files that no longer exist in DB
+  const removedMd = cleanStaleFiles(resolve(dataRoot, 'markdown'), '.md', writtenPaths)
+  const removedWords = cleanStaleFiles(resolve(dataRoot, 'words'), '.psv', writtenPaths)
+
+  console.log(
+    `Exported ${files.length} files to ${dataRoot}` +
+      (removedMd + removedWords > 0
+        ? ` (removed ${removedMd + removedWords} stale files)`
+        : '')
+  )
 }
 
 main()

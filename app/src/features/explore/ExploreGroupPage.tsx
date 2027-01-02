@@ -95,21 +95,18 @@ export function ExploreGroupPage() {
           )}
         </section>
 
-        {/* Words grouped in boxes by category */}
-        <section className="space-y-3">
+        {/* Words grouped by category */}
+        <section className="space-y-4">
           <h2 className="text-sm tracking-wider">words</h2>
           {categoryBuckets.map(({ category, words: catWords }) => (
-            <div
-              key={category.id}
-              className="rounded-[6px] border border-fg bg-bg overflow-hidden"
-            >
+            <div key={category.id} className="space-y-2">
               <Link
                 to={`/explore/category/${category.slug}`}
-                className="block border-b border-fg px-3 py-2 text-sm font-semibold surface-hover"
+                className="inline-block rounded-[6px] border border-fg bg-bg px-2.5 py-1 text-sm surface-hover"
               >
-                {category.name}
+                category: {category.name}
               </Link>
-              <div className="p-2.5 grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2.5">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2.5">
                 {catWords.map((w) => (
                   <Link
                     key={w.id}

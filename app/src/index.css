@@ -91,9 +91,11 @@ a {
   transition: color 120ms ease;
 }
 
-.text-link:hover,
-.prose a:hover {
-  color: var(--fg-hover);
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover,
+  .prose a:hover {
+    color: var(--fg-hover);
+  }
 }
 
 .text-link:active,
@@ -108,8 +110,10 @@ a {
   transition: color 120ms ease;
 }
 
-.icon-btn:not(:disabled):hover {
-  color: var(--fg-hover);
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:not(:disabled):hover {
+    color: var(--fg-hover);
+  }
 }
 
 .icon-btn:not(:disabled):active {
@@ -120,6 +124,10 @@ a {
   color: var(--fg-muted);
   border-color: var(--fg-muted);
   cursor: default;
+}
+
+.nav-btn:not(:disabled) {
+  background-color: var(--bg);
 }
 
 code {
@@ -134,16 +142,18 @@ code {
   transition: background-color 120ms ease;
 }
 
-.surface-hover:hover {
-  background-color: var(--bg-hover);
+@media (hover: hover) and (pointer: fine) {
+  .surface-hover:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .surface-hover:hover svg {
+    --glyph-bg: var(--bg-hover);
+  }
 }
 
 .surface-hover:active {
   background-color: var(--bg-active);
-}
-
-.surface-hover:hover svg {
-  --glyph-bg: var(--bg-hover);
 }
 
 .surface-hover:active svg {
@@ -239,7 +249,12 @@ details[open] > .toc-summary .toc-name::before {
   transition: border-color 120ms ease;
 }
 
-.fab-circle:hover,
+@media (hover: hover) and (pointer: fine) {
+  .fab-circle:hover {
+    border-color: var(--fg);
+  }
+}
+
 .fab-circle:focus-visible,
 .fab-circle:active {
   border-color: var(--fg);

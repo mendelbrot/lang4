@@ -99,7 +99,7 @@ export function WordSearchList({
           {filteredWords.map((w) => {
             const rowContent = (
               <>
-                <span className="flex items-center gap-2.5 min-w-0">
+                <span className="flex items-start gap-2.5 min-w-0">
                   {w.spelling ? (
                     <Glyph spelling={w.spelling} className="w-16 h-16" />
                   ) : (
@@ -121,14 +121,14 @@ export function WordSearchList({
                   <button
                     type="button"
                     onClick={() => onSelectWord(w)}
-                    className="grid w-full grid-cols-[140px_1fr] items-center gap-3 px-2 py-2.5 text-left cursor-pointer surface-hover"
+                    className="grid w-full grid-cols-[140px_1fr] items-start gap-3 px-2 py-2.5 text-left cursor-pointer surface-hover"
                   >
                     {rowContent}
                   </button>
                 ) : (
                   <Link
                     to={wordUrl(w)}
-                    className="grid grid-cols-[140px_1fr] items-center gap-3 px-2 py-2.5 surface-hover"
+                    className="grid grid-cols-[140px_1fr] items-start gap-3 px-2 py-2.5 surface-hover"
                   >
                     {rowContent}
                   </Link>

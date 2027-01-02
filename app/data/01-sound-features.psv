@@ -1,6 +1,6 @@
 name|opposite|description
-soft|sharp|rounded, smooth, gentle, yielding
-sharp|soft|pointy, angular, crisp, forceful
+flow||flowing, airy, liquid, continuous motion
 high|low|high, small, bright, light, quick
 low|high|low, big, heavy, dark, grounded
-flow||flowing, airy, liquid, continuous motion
+sharp|soft|pointy, angular, crisp, forceful
+soft|sharp|rounded, smooth, gentle, yielding
