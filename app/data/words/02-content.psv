@@ -1,16 +1,16 @@
 key|category|spelling|definitions|origins|derivation|sound_features
 |natural-world|roc|thing; phenomenon; object; matter; substance|toki pona: ijo||soft
 |natural-world|nom|water; liquid; fluid; wet substance; beverage|toki pona: telo||flow,soft
-|natural-world|wur|rock; stone; metal; hard mineral; solid object|toki pona: kiwen||sharp,low
-|natural-world|mon|clay; dough; paste; powder; semi-solid; clinging form|toki pona: ko||soft,low
+|natural-world|wur|rock; stone; metal; hard mineral; solid object|toki pona: kiwen||low,sharp
+|natural-world|mon|clay; dough; paste; powder; semi-solid; clinging form|toki pona: ko||low,soft
 |natural-world|nuv|air; wind; gas; atmosphere; invisible agent; spirit|toki pona: kon||flow
 |natural-world|yiv|fire; heat source; chemical reaction; cooking element|toki pona: seli||flow,high
 |natural-world|sam|earth; land; soil; ground; world; territory; outdoors|toki pona: ma||low,soft
-|natural-world|yaf|sun; light; brightness; glow; radiance; light source|toki pona: suno||high,flow
+|natural-world|yaf|sun; light; brightness; glow; radiance; light source|toki pona: suno||flow,high
 |natural-world|lif|bump; hill; mountain; protuberance; nose; button|toki pona: nena||low
 |natural-world|ruv|hole; pit; cave; doorway; window; orifice; loop|toki pona: lupa||flow,low
 |natural-world|yok|grain; cereal; bread; pasta; rice; staple food|toki pona: pan||soft
-|natural-world|ler|medicine; cure; remedy; medical treatment; balm|toki pona: misikeke||soft,flow
+|natural-world|ler|medicine; cure; remedy; medical treatment; balm|toki pona: misikeke||flow,soft
 |natural-world|til|star|||high
 |natural-world|wav|moon|||high,soft
 |natural-world|rek|lightning spark|||high,sharp
@@ -18,16 +18,16 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |natural-world|jej|mountain|||
 |natural-world|zux|nature; physical world; natural realm|||
 |biology|zil|body; physical form; torso; organism; physical state|toki pona: sijelo||soft
-|biology|nev|plant; vegetation; herb; grass; leaf; foliage|toki pona: kasi||soft,flow
+|biology|nev|plant; vegetation; herb; grass; leaf; foliage|toki pona: kasi||flow,soft
 |biology|not|tree|||soft
 |biology|dan|flower|||soft
 |biology|vic|bush|||
 |biology|cut|grass|||soft
 |biology|yun|fruit; vegetable; edible plant part; berry; nut|toki pona: kili||soft
-|biology|mag|fungus; mushroom; mold; lichen; spore-bearer|toki pona: soko||soft,low
-|biology|won|land animal; mammal; beast; fuzzy creature|toki pona: soweli||soft,flow
-|biology|fen|bird; flying creature; winged animal|toki pona: waso||high,flow
-|biology|wad|reptile; amphibian; scaly or creeping animal|toki pona: akesi||sharp,low
+|biology|mag|fungus; mushroom; mold; lichen; spore-bearer|toki pona: soko||low,soft
+|biology|won|land animal; mammal; beast; fuzzy creature|toki pona: soweli||flow,soft
+|biology|fen|bird; flying creature; winged animal|toki pona: waso||flow,high
+|biology|wad|reptile; amphibian; scaly or creeping animal|toki pona: akesi||low,sharp
 |biology|yom|fish; marine animal; aquatic creature|toki pona: kala||flow,soft
 |biology|jar|bug; insect; ant; spider; small arthropod|toki pona: pipi||high,sharp
 |biology|sor|head; skull; upper extremity; leading part|toki pona: lawa||low
@@ -38,7 +38,7 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |biology|von|heartbeating; heart; pulse organ; core vitality|toki pona: pilin||soft
 |biology|bel|skin; bark; peel; shell; hide; outer membrane|toki pona: selo||flow,soft
 |biology|nos|eat; drink; consume; swallow; ingest; nourishment|toki pona: moku||soft
-|biology|lib|sleep; rest; slumber; dormant state|toki pona: lape||soft,flow
+|biology|lib|sleep; rest; slumber; dormant state|toki pona: lape||flow,soft
 |biology|yam|sex; sexual or intimate bodily union; mate|toki pona: unpa||soft
 |biology|lan|dead; dying; death; lifeless; fatal|toki pona: moli||low,soft
 |biology|mav|female; woman; feminine; maternal|toki pona: meli||soft
@@ -53,7 +53,7 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |biology|jeg|antenna|||
 |biology|wud|bone|||
 |biology|ver|heartbeating|||flow
-|biology|for|breathing|||soft,flow
+|biology|for|breathing|||flow,soft
 |biology|bon|digesting metabolize|||soft
 |biology|nox|life; living organism; biology|||
 |motion|rex|move; motion; travel; go; shift; kinetic displacement|toki pona: tawa||flow
@@ -62,12 +62,12 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |motion|yic|do; act; work; make; build; construct; labor|toki pona: pali||sharp
 |motion|zin|give; send; emit; release; put; provide; transfer|toki pona: pana||flow
 |motion|nob|have; hold; carry; contain; grasp; retain|toki pona: jo||soft
-|motion|sum|take; seize; grab; capture; catch; appropriate|toki pona: lanpan||sharp,high
+|motion|sum|take; seize; grab; capture; catch; appropriate|toki pona: lanpan||high,sharp
 |motion|sir|hunt; forage; search for; pursue; gather|toki pona: alasa||flow,sharp
-|motion|rab|split; cut; slice; divide; sever; chop; piece|toki pona: kipisi||sharp,high
+|motion|rab|split; cut; slice; divide; sever; chop; piece|toki pona: kipisi||high,sharp
 |motion|mac|break; damage; shatter; botch; harm; disrupt|toki pona: pakala||sharp
 |motion|hiv|fight; battle; struggle; compete; collide; challenge|toki pona: utala||sharp
-|motion|yex|open; begin; start; turn on; initiate; unlock|toki pona: open||sharp,flow
+|motion|yex|open; begin; start; turn on; initiate; unlock|toki pona: open||flow,sharp
 |motion|wox|finish; end; close; complete; stop; extinguish|toki pona: pini||low
 |motion|bub|crawl|||low
 |motion|vuf|walk|||
@@ -88,7 +88,7 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |artifact|wom|indoor space; room; house; building; shelter; chamber|toki pona: tomo||low
 |artifact|lom|flat surface; horizontal surface; table; bed; floor; platform; stage|toki pona: supa||
 |artifact|wir|cloth; fabric; clothing; textile; curtain; privacy layer|toki pona: len||flow,soft
-|artifact|yip|flat object; flat thin object; page; book; card; document; screen|toki pona: lipu||soft,high
+|artifact|yip|flat object; flat thin object; page; book; card; document; screen|toki pona: lipu||high,soft
 |artifact|kal|cord; string; rope; thread; hair; wire; filament|toki pona: linja||flow,soft
 |artifact|mud|rod; stick; branch; pole; shaft; long rigid object|toki pona: palisa||sharp
 |artifact|kek|block; cube; square; brick; angular polyhedron; step|toki pona: leko||sharp
@@ -110,37 +110,37 @@ key|category|spelling|definitions|origins|derivation|sound_features
 |artifact|yov|ornament gem|||
 |artifact|rox|artifact; creation; human-made object|||
 |sense|ran|see; look; watch; observe; examine; visual perception|toki pona: lukin||high
-|sense|wev|hear; listen; auditory perception; attend to sound|toki pona: kute||high,flow
+|sense|wev|hear; listen; auditory perception; attend to sound|toki pona: kute||flow,high
 |sense|lel|sound; noise; voice; resonance; acoustic vibration|toki pona: kalama||flow
 |sense|mul|color; hue; pigment; dye; chromatic quality|toki pona: kule||flow
-|sense|fur|white; pale; light-colored; bleached|toki pona: walo||soft,flow
+|sense|fur|white; pale; light-colored; bleached|toki pona: walo||flow,soft
 |sense|vil|black; dark; unlit; shadow-colored|toki pona: pimeja||low
 |sense|zog|grey|||
-|sense|cat|red; crimson; warm-hued; scarlet|toki pona: loje||sharp,high
-|sense|den|yellow; amber; golden; sunlit-hued|toki pona: jelo||high,flow
+|sense|cat|red; crimson; warm-hued; scarlet|toki pona: loje||high,sharp
+|sense|den|yellow; amber; golden; sunlit-hued|toki pona: jelo||flow,high
 |sense|tom|blue; cool-hued; azure|toki pona: laso||flow,soft
 |sense|yan|green; viridian|||
 |sense|wam|magenta; violet; purple|||
 |sense|jad|cyan|||
 |sense|zed|taste|||
-|sense|mev|sweet; fragrant; pleasant-tasting; cute; gentle|toki pona: suwi||soft,high
+|sense|mev|sweet; fragrant; pleasant-tasting; cute; gentle|toki pona: suwi||high,soft
 |sense|zal|salty|||
-|sense|mut|spice; seasoning; ornament; extra sensory zest|toki pona: namako||sharp,flow
-|sense|ras|disgusting; foul; toxic; rotting; unsanitary; filthy|toki pona: jaki||sharp,low
+|sense|mut|spice; seasoning; ornament; extra sensory zest|toki pona: namako||flow,sharp
+|sense|ras|disgusting; foul; toxic; rotting; unsanitary; filthy|toki pona: jaki||low,sharp
 |sense|lig|new; fresh; young; novel; unspoiled|toki pona: sin||high,sharp
 |sense|yef|strange; unusual; eccentric; altered; intoxicated|toki pona: nasa||flow
 |sense|lor|strong; powerful; intense; energetic; forceful|toki pona: wawa||low
 |sense|ged|feel-touch|||soft
 |sense|mug|warm|||
-|sense|nik|cold; cool; frigid; chilled; raw/uncooked|toki pona: lete||sharp,high
+|sense|nik|cold; cool; frigid; chilled; raw/uncooked|toki pona: lete||high,sharp
 |sense|wiz|harmony|||
 |sense|kux|sense; perception; sensory experience|||
 |mind|fum|feel; emotion; experience; intuition; internal state|toki pona: pilin||soft
 |mind|pom|know; understand; skill; wisdom; cognition; memory|toki pona: sona||
 |mind|wor|control; lead; guide; plan; regulate; govern; decide|toki pona: lawa||low
 |mind|sun|love; affection; compassion; care; deep respect|toki pona: olin||soft
-|mind|zar|fear; terror; horror; dread; monster; alarm|toki pona: monsuta||sharp,low
-|mind|mim|play; game; art; recreation; amusement; humor|toki pona: musi||soft,high
+|mind|zar|fear; terror; horror; dread; monster; alarm|toki pona: monsuta||low,sharp
+|mind|mim|play; game; art; recreation; amusement; humor|toki pona: musi||high,soft
 |mind|miv|sacred; awe-inspiring; transcendent; spiritual; lofty|toki pona: sewi||flow,high
 |mind|keg|bad; harmful; negative; defective; problematic|toki pona: ike||sharp
 |mind|gok|good; positive; harmonious; beneficial; simple; valid|toki pona: pona||soft
